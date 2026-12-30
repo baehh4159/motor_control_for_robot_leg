@@ -1,0 +1,4119 @@
+(kicad_symbol_lib
+  (version 20220914)
+  (generator circuit_studio)
+  (symbol "XT30_M"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "XT30_M"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "AMASS XT30PW-M, pin 1 = minus, pin 2 = plus"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "KiCad 7 Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "XT30_M_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -2.54) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "XT30_M_1_1"
+      (pin passive line
+        (at 10.16 2.54 180)
+        (length 5.08)
+        (name "-"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 10.16 0 180)
+        (length 5.08)
+        (name "+"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "TVS_SMB_BI"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "D"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "TVS_SMB_BI"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SMB"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "TVS_SMB_BI"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "TVS_SMB_BI_0_1"
+      (polyline
+        (pts (xy -1.524 2.286) (xy 1.524 2.286) (xy 0 0) (xy -1.524 2.286))
+        (stroke (width 0.254) (type default) (color 0 0 255 1))
+        (fill (type color) (color 0 0 255 1))
+      )
+      (polyline
+        (pts (xy -1.524 -2.286) (xy 1.524 -2.286) (xy 0 0) (xy -1.524 -2.286))
+        (stroke (width 0.254) (type default) (color 0 0 255 1))
+        (fill (type color) (color 0 0 255 1))
+      )
+      (polyline (pts (xy -1.524 0) (xy 1.524 0)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.524 0) (xy -1.524 -0.635)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.524 0) (xy 1.524 0.635)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "TVS_SMB_BI_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.794)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.794)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CAP_0603"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "C"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CAP_0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "CAP_0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CAP_0603_0_1"
+      (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "CAP_0603_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 4.318)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 4.318)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CAP_1206"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "C"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CAP_1206"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C1206"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "CAP_1206"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CAP_1206_0_1"
+      (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "CAP_1206_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 4.318)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 4.318)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CSD19502Q5B"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "Q"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CSD19502Q5B"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SON8_TI_Q5B"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "80V 4.1mohm N-MOSFET"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI SLPS413B"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CSD19502Q5B_0_1"
+      (polyline (pts (xy -2.032 -1.524) (xy -2.032 1.524)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.159) (xy -1.27 0.889)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 0.635) (xy -1.27 -0.635)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 -0.889) (xy -1.27 -2.159)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 1.524) (xy 0 1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 0 1.524) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 -1.524) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 0 -2.54) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 0) (xy 0 0)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 0 0) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline
+        (pts (xy -1.143 0) (xy -0.4318 0.381) (xy -0.4318 -0.381) (xy -1.143 0))
+        (stroke (width 0.1016) (type default) (color 0 0 255 1))
+        (fill (type color) (color 0 0 255 1))
+      )
+      (polyline (pts (xy 0 2.032) (xy 1.524 2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.524 2.032) (xy 1.524 -2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.524 -2.032) (xy 0 -2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline
+        (pts (xy 0.9652 -0.508) (xy 2.0828 -0.508) (xy 1.524 0.508) (xy 0.9652 -0.508))
+        (stroke (width 0.1016) (type default) (color 0 0 255 1))
+        (fill (type color) (color 0 0 255 1))
+      )
+      (polyline (pts (xy 0.9652 0.508) (xy 2.0828 0.508)) (stroke (width 0.381) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "CSD19502Q5B_1_1"
+      (pin input line
+        (at -5.08 0 0)
+        (length 3.048)
+        (name "G"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "D"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "S"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "S"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "S"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "LM74700"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "LM74700"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23-6"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "ideal diode controller 3.2-65V"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI SNOSD17G DBV"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "LM74700_0_1"
+      (rectangle (start -12.7 7.62) (end 12.7 -5.08) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "LM74700_1_1"
+      (pin passive line
+        (at -20.32 2.54 0)
+        (length 7.62)
+        (name "VCAP"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 20.32 -2.54 180)
+        (length 7.62)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -20.32 -2.54 0)
+        (length 7.62)
+        (name "EN"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 20.32 2.54 180)
+        (length 7.62)
+        (name "CATHODE"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at 20.32 5.08 180)
+        (length 7.62)
+        (name "GATE"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -20.32 5.08 0)
+        (length 7.62)
+        (name "ANODE"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CAP_0402"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "C"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CAP_0402"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C0402"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "CAP_0402"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CAP_0402_0_1"
+      (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "CAP_0402_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 4.318)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 4.318)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "LMR51610"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "LMR51610"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23-6"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "4-65V 1A synchronous buck"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI SLUSEY1B DBV"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "LMR51610_0_1"
+      (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "LMR51610_1_1"
+      (pin passive line
+        (at 15.24 5.08 180)
+        (length 7.62)
+        (name "CB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -15.24 -5.08 0)
+        (length 7.62)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at 15.24 -5.08 180)
+        (length 7.62)
+        (name "FB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -15.24 0 0)
+        (length 7.62)
+        (name "EN"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -15.24 5.08 0)
+        (length 7.62)
+        (name "VIN"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_out line
+        (at 15.24 2.54 180)
+        (length 7.62)
+        (name "SW"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CAP_1210"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "C"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CAP_1210"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C1210"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "CAP_1210"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CAP_1210_0_1"
+      (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "CAP_1210_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 4.318)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 4.318)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "IND_XAL60"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "L"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "IND_XAL60"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:L_XAL6060"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "IND_XAL60"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "Coilcraft Document 887-1"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "IND_XAL60_0_1"
+      (arc (start 0 2.54) (mid -0.635 1.905) (end 0 1.27) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (arc (start 0 1.27) (mid -0.635 0.635) (end 0 0) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (arc (start 0 0) (mid -0.635 -0.635) (end 0 -1.27) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (arc (start 0 -1.27) (mid -0.635 -1.905) (end 0 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "IND_XAL60_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "RES_0402"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "R"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "RES_0402"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:R0402"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "RES_0402"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "RES_0402_0_1"
+      (rectangle (start -1.016 2.54) (end 1.016 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "RES_0402_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "TLV76733"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "TLV76733"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:WSON6_DRV0006A"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "3.3V 1A LDO, 16V input"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI SLVSE84D DRV"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "TLV76733_0_1"
+      (rectangle (start -7.62 10.16) (end 7.62 -7.62) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "TLV76733_1_1"
+      (pin power_out line
+        (at 15.24 7.62 180)
+        (length 7.62)
+        (name "OUT"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at 15.24 5.08 180)
+        (length 7.62)
+        (name "SNS"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 15.24 0 180)
+        (length 7.62)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -15.24 2.54 0)
+        (length 7.62)
+        (name "EN"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 15.24 -2.54 180)
+        (length 7.62)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -15.24 7.62 0)
+        (length 7.62)
+        (name "IN"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 15.24 -5.08 180)
+        (length 7.62)
+        (name "EP"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CAP_0805"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "C"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CAP_0805"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C0805"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "CAP_0805"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CAP_0805_0_1"
+      (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "CAP_0805_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 4.318)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 4.318)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "TLV3012"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "TLV3012"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23-6"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "push-pull comparator with 1.242V reference"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI TLV3012 Table 5-1 DBV"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "TLV3012_0_1"
+      (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "TLV3012_1_1"
+      (pin output line
+        (at 15.24 0 180)
+        (length 7.62)
+        (name "OUT"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 15.24 -5.08 180)
+        (length 7.62)
+        (name "V-"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -15.24 0 0)
+        (length 7.62)
+        (name "IN+"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -15.24 -2.54 0)
+        (length 7.62)
+        (name "IN-"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at -15.24 -5.08 0)
+        (length 7.62)
+        (name "REF"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -15.24 5.08 0)
+        (length 7.62)
+        (name "V+"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "RES_0603"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "R"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "RES_0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:R0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "RES_0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "RES_0603_0_1"
+      (rectangle (start -1.016 2.54) (end 1.016 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "RES_0603_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "BAT54C"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "D"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "BAT54C"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "dual Schottky, common cathode"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "BAT54C SOT-23: 1/2 anode, 3 cathode"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "BAT54C_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -2.54) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "BAT54C_1_1"
+      (pin passive line
+        (at -10.16 2.54 0)
+        (length 5.08)
+        (name "A1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at -10.16 0 0)
+        (length 5.08)
+        (name "A2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 10.16 2.54 180)
+        (length 5.08)
+        (name "K"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "UCC27517A"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "UCC27517A"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23-5"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "4A low-side gate driver"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI SLUSBQ0C DBV"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "UCC27517A_0_1"
+      (rectangle (start -7.62 7.62) (end 7.62 -5.08) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "UCC27517A_1_1"
+      (pin power_in line
+        (at -15.24 5.08 0)
+        (length 7.62)
+        (name "VDD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 15.24 -2.54 180)
+        (length 7.62)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -15.24 0 0)
+        (length 7.62)
+        (name "IN+"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -15.24 -2.54 0)
+        (length 7.62)
+        (name "IN-"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at 15.24 0 180)
+        (length 7.62)
+        (name "OUT"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "IRLR3110Z"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "Q"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "IRLR3110Z"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:TO-252-2"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "100V 14mohm logic-level N-MOSFET"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "Infineon IRLR3110ZPbF"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "IRLR3110Z_0_1"
+      (polyline (pts (xy -2.032 -1.524) (xy -2.032 1.524)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.159) (xy -1.27 0.889)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 0.635) (xy -1.27 -0.635)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 -0.889) (xy -1.27 -2.159)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 1.524) (xy 0 1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 0 1.524) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 -1.524) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 0 -2.54) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 0) (xy 0 0)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 0 0) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline
+        (pts (xy -1.143 0) (xy -0.4318 0.381) (xy -0.4318 -0.381) (xy -1.143 0))
+        (stroke (width 0.1016) (type default) (color 0 0 255 1))
+        (fill (type color) (color 0 0 255 1))
+      )
+      (polyline (pts (xy 0 2.032) (xy 1.524 2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.524 2.032) (xy 1.524 -2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.524 -2.032) (xy 0 -2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline
+        (pts (xy 0.9652 -0.508) (xy 2.0828 -0.508) (xy 1.524 0.508) (xy 0.9652 -0.508))
+        (stroke (width 0.1016) (type default) (color 0 0 255 1))
+        (fill (type color) (color 0 0 255 1))
+      )
+      (polyline (pts (xy 0.9652 0.508) (xy 2.0828 0.508)) (stroke (width 0.381) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "IRLR3110Z_1_1"
+      (pin input line
+        (at -5.08 0 0)
+        (length 3.048)
+        (name "G"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "D"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "S"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "BRAKE_RES"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "BRAKE_RES"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "screw terminal for the brake resistor"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "KiCad 7 TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "BRAKE_RES_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -2.54) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "BRAKE_RES_1_1"
+      (pin passive line
+        (at 10.16 2.54 180)
+        (length 5.08)
+        (name "VM"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 10.16 0 180)
+        (length 5.08)
+        (name "SW"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "DIODE_SMC"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "D"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "DIODE_SMC"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SMC"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "DIODE_SMC"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "DIODE_SMC_0_1"
+      (polyline
+        (pts (xy -1.524 -1.27) (xy 1.524 -1.27) (xy 0 1.27) (xy -1.524 -1.27))
+        (stroke (width 0.254) (type default) (color 0 0 255 1))
+        (fill (type color) (color 0 0 255 1))
+      )
+      (polyline (pts (xy -1.524 1.27) (xy 1.524 1.27)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "DIODE_SMC_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 3.81)
+        (name "K"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 3.81)
+        (name "A"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "STM32G474RET6"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "STM32G474RET6"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:LQFP-64_10x10mm_P0.5mm"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "Cortex-M4 170MHz 512KB/128KB LQFP64"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "STM32_open_pin_data/STM32G474R(B-C-E)Tx"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "STM32G474RET6_0_1"
+      (rectangle (start -20.32 55.88) (end 20.32 -55.88) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "STM32G474RET6_1_1"
+      (pin power_in line
+        (at -27.94 53.34 0)
+        (length 7.62)
+        (name "VBAT"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 20.32 180)
+        (length 7.62)
+        (name "PC13"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 17.78 180)
+        (length 7.62)
+        (name "PC14-OSC32_IN"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 15.24 180)
+        (length 7.62)
+        (name "PC15-OSC32_OUT"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 5.08 180)
+        (length 7.62)
+        (name "PF0-OSC_IN"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 2.54 180)
+        (length 7.62)
+        (name "PF1-OSC_OUT"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 33.02 0)
+        (length 7.62)
+        (name "PG10-NRST"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 53.34 180)
+        (length 7.62)
+        (name "PC0"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "8"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 50.8 180)
+        (length 7.62)
+        (name "PC1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "9"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 48.26 180)
+        (length 7.62)
+        (name "PC2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "10"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 45.72 180)
+        (length 7.62)
+        (name "PC3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "11"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 27.94 0)
+        (length 7.62)
+        (name "PA0"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "12"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 25.4 0)
+        (length 7.62)
+        (name "PA1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "13"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 22.86 0)
+        (length 7.62)
+        (name "PA2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "14"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 27.94 -43.18 180)
+        (length 7.62)
+        (name "VSS"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "15"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -27.94 50.8 0)
+        (length 7.62)
+        (name "VDD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "16"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 20.32 0)
+        (length 7.62)
+        (name "PA3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "17"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 17.78 0)
+        (length 7.62)
+        (name "PA4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "18"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 15.24 0)
+        (length 7.62)
+        (name "PA5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "19"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 12.7 0)
+        (length 7.62)
+        (name "PA6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "20"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 10.16 0)
+        (length 7.62)
+        (name "PA7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "21"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 43.18 180)
+        (length 7.62)
+        (name "PC4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "22"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 40.64 180)
+        (length 7.62)
+        (name "PC5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "23"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -15.24 0)
+        (length 7.62)
+        (name "PB0"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "24"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -17.78 0)
+        (length 7.62)
+        (name "PB1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "25"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -20.32 0)
+        (length 7.62)
+        (name "PB2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "26"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 27.94 -53.34 180)
+        (length 7.62)
+        (name "VSSA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "27"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at -27.94 38.1 0)
+        (length 7.62)
+        (name "VREF+"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "28"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -27.94 40.64 0)
+        (length 7.62)
+        (name "VDDA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "29"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -40.64 0)
+        (length 7.62)
+        (name "PB10"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "30"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 27.94 -45.72 180)
+        (length 7.62)
+        (name "VSS"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "31"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -27.94 48.26 0)
+        (length 7.62)
+        (name "VDD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "32"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -43.18 0)
+        (length 7.62)
+        (name "PB11"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "33"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -45.72 0)
+        (length 7.62)
+        (name "PB12"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "34"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -48.26 0)
+        (length 7.62)
+        (name "PB13"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "35"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -50.8 0)
+        (length 7.62)
+        (name "PB14"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "36"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -53.34 0)
+        (length 7.62)
+        (name "PB15"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "37"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 38.1 180)
+        (length 7.62)
+        (name "PC6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "38"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 35.56 180)
+        (length 7.62)
+        (name "PC7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "39"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 33.02 180)
+        (length 7.62)
+        (name "PC8"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "40"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 30.48 180)
+        (length 7.62)
+        (name "PC9"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "41"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 7.62 0)
+        (length 7.62)
+        (name "PA8"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "42"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 5.08 0)
+        (length 7.62)
+        (name "PA9"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "43"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 2.54 0)
+        (length 7.62)
+        (name "PA10"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "44"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 0 0)
+        (length 7.62)
+        (name "PA11"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "45"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -2.54 0)
+        (length 7.62)
+        (name "PA12"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "46"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 27.94 -48.26 180)
+        (length 7.62)
+        (name "VSS"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "47"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -27.94 45.72 0)
+        (length 7.62)
+        (name "VDD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "48"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -5.08 0)
+        (length 7.62)
+        (name "PA13"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "49"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -7.62 0)
+        (length 7.62)
+        (name "PA14"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "50"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -10.16 0)
+        (length 7.62)
+        (name "PA15"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "51"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 27.94 180)
+        (length 7.62)
+        (name "PC10"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "52"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 25.4 180)
+        (length 7.62)
+        (name "PC11"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "53"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 22.86 180)
+        (length 7.62)
+        (name "PC12"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "54"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 27.94 10.16 180)
+        (length 7.62)
+        (name "PD2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "55"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -22.86 0)
+        (length 7.62)
+        (name "PB3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "56"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -25.4 0)
+        (length 7.62)
+        (name "PB4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "57"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -27.94 0)
+        (length 7.62)
+        (name "PB5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "58"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -30.48 0)
+        (length 7.62)
+        (name "PB6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "59"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -33.02 0)
+        (length 7.62)
+        (name "PB7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "60"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -35.56 0)
+        (length 7.62)
+        (name "PB8-BOOT0"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "61"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -27.94 -38.1 0)
+        (length 7.62)
+        (name "PB9"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "62"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 27.94 -50.8 180)
+        (length 7.62)
+        (name "VSS"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "63"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -27.94 43.18 0)
+        (length 7.62)
+        (name "VDD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "64"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "FERRITE_0603"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "FB"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "FERRITE_0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:FB0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "FERRITE_0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "FERRITE_0603_0_1"
+      (rectangle (start -1.27 2.54) (end 1.27 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type color) (color 208 208 208 1)))
+    )
+    (symbol "FERRITE_0603_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "XTAL_3225"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "Y"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "XTAL_3225"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:XTAL3225"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "4-pin crystal, 1/3 crystal, 2/4 case"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TXC 7M series 3225: 1/3 crystal, 2/4 GND"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "XTAL_3225_0_1"
+      (rectangle (start -2.54 2.54) (end 2.54 -2.54) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+      (polyline (pts (xy -1.524 1.27) (xy -1.524 -1.27)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.524 1.27) (xy 1.524 -1.27)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (rectangle (start -0.762 1.524) (end 0.762 -1.524) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type color) (color 255 255 255 1)))
+      (polyline (pts (xy -2.54 0) (xy -1.524 0)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.524 0) (xy 2.54 0)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "XTAL_3225_1_1"
+      (pin passive line
+        (at -5.08 0 0)
+        (length 2.54)
+        (name "X1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at -2.54 -5.08 90)
+        (length 2.54)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 5.08 0 180)
+        (length 2.54)
+        (name "X2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 2.54 -5.08 90)
+        (length 2.54)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "DRV8323S"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "DRV8323S"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:WQFN40_RTA0040B"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "6-60V 3-phase smart gate driver, 3 CSA, SPI"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI SLVSDJ3D RTA"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "DRV8323S_0_1"
+      (rectangle (start -15.24 38.1) (end 15.24 -38.1) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "DRV8323S_1_1"
+      (pin passive line
+        (at -22.86 25.4 0)
+        (length 7.62)
+        (name "CPL"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at -22.86 27.94 0)
+        (length 7.62)
+        (name "CPH"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at -22.86 22.86 0)
+        (length 7.62)
+        (name "VCP"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -22.86 35.56 0)
+        (length 7.62)
+        (name "VM"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 33.02 0)
+        (length 7.62)
+        (name "VDRAIN"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at 22.86 35.56 180)
+        (length 7.62)
+        (name "GHA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 22.86 33.02 180)
+        (length 7.62)
+        (name "SHA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at 22.86 30.48 180)
+        (length 7.62)
+        (name "GLA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "8"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at 22.86 25.4 180)
+        (length 7.62)
+        (name "SPA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "9"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at 22.86 22.86 180)
+        (length 7.62)
+        (name "SNA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "10"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at 22.86 2.54 180)
+        (length 7.62)
+        (name "SNB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "11"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at 22.86 5.08 180)
+        (length 7.62)
+        (name "SPB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "12"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at 22.86 10.16 180)
+        (length 7.62)
+        (name "GLB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "13"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 22.86 12.7 180)
+        (length 7.62)
+        (name "SHB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "14"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at 22.86 15.24 180)
+        (length 7.62)
+        (name "GHB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "15"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at 22.86 -5.08 180)
+        (length 7.62)
+        (name "GHC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "16"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 22.86 -7.62 180)
+        (length 7.62)
+        (name "SHC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "17"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at 22.86 -10.16 180)
+        (length 7.62)
+        (name "GLC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "18"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at 22.86 -15.24 180)
+        (length 7.62)
+        (name "SPC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "19"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at 22.86 -17.78 180)
+        (length 7.62)
+        (name "SNC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "20"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at -22.86 -35.56 0)
+        (length 7.62)
+        (name "SOC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "21"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at -22.86 -33.02 0)
+        (length 7.62)
+        (name "SOB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "22"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin output line
+        (at -22.86 -30.48 0)
+        (length 7.62)
+        (name "SOA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "23"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -22.86 15.24 0)
+        (length 7.62)
+        (name "VREF"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "24"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin open_collector line
+        (at -22.86 -25.4 0)
+        (length 7.62)
+        (name "nFAULT"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "25"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin open_collector line
+        (at -22.86 -22.86 0)
+        (length 7.62)
+        (name "SDO"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "26"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 -20.32 0)
+        (length 7.62)
+        (name "SDI"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "27"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 -17.78 0)
+        (length 7.62)
+        (name "SCLK"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "28"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 -15.24 0)
+        (length 7.62)
+        (name "nSCS"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "29"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 -7.62 0)
+        (length 7.62)
+        (name "ENABLE"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "30"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 -10.16 0)
+        (length 7.62)
+        (name "CAL"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "31"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 22.86 -27.94 180)
+        (length 7.62)
+        (name "AGND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "32"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_out line
+        (at -22.86 17.78 0)
+        (length 7.62)
+        (name "DVDD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "33"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 10.16 0)
+        (length 7.62)
+        (name "INHA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "34"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 7.62 0)
+        (length 7.62)
+        (name "INLA"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "35"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 5.08 0)
+        (length 7.62)
+        (name "INHB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "36"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 2.54 0)
+        (length 7.62)
+        (name "INLB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "37"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 0 0)
+        (length 7.62)
+        (name "INHC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "38"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -22.86 -2.54 0)
+        (length 7.62)
+        (name "INLC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "39"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 22.86 -30.48 180)
+        (length 7.62)
+        (name "PGND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "40"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 22.86 -33.02 180)
+        (length 7.62)
+        (name "EP"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "41"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "RES_2512"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "R"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "RES_2512"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:R2512"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "RES_2512"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "RES_2512_0_1"
+      (rectangle (start -1.016 2.54) (end 1.016 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "RES_2512_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "NET_TIE"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "NT"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "NET_TIE"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:NETTIE2_0.5"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "net tie (copper bridge on the PCB)"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "NET_TIE_0_1"
+      (rectangle (start -1.524 2.032) (end 1.524 0.254) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type color) (color 0 0 255 1)))
+      (rectangle (start -1.524 -0.254) (end 1.524 -2.032) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type color) (color 0 0 255 1)))
+    )
+    (symbol "NET_TIE_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 3.048)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 3.048)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CAPPOL_D10"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "C"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CAPPOL_D10"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:CP_D10_P5"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "CAPPOL_D10"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CAPPOL_D10_0_1"
+      (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -2.286 2.286) (xy -1.27 2.286)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy -1.778 1.778) (xy -1.778 2.794)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "CAPPOL_D10_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 4.318)
+        (name "+"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 4.318)
+        (name "-"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "MR30_M"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "MR30_M"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:AMASS_MR30PW-M_1x03_P3.50mm_Horizontal"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "AMASS MR30PW-M motor connector"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "KiCad 7 Connector_AMASS:AMASS_MR30PW-M_1x03_P3.50mm_Horizontal"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "MR30_M_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "MR30_M_1_1"
+      (pin passive line
+        (at 10.16 2.54 180)
+        (length 5.08)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 10.16 0 180)
+        (length 5.08)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 10.16 -2.54 180)
+        (length 5.08)
+        (name "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "RES_1206"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "R"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "RES_1206"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:R1206"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "RES_1206"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "RES_1206_0_1"
+      (rectangle (start -1.016 2.54) (end 1.016 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "RES_1206_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "ENC8"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "ENC8"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "JST PH 8-pin: encoder SPI and motor thermistor"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "KiCad 7 Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "ENC8_0_1"
+      (rectangle (start -7.62 12.7) (end 7.62 -10.16) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "ENC8_1_1"
+      (pin passive line
+        (at 12.7 10.16 180)
+        (length 5.08)
+        (name "3V3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 7.62 180)
+        (length 5.08)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 5.08 180)
+        (length 5.08)
+        (name "CS"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 2.54 180)
+        (length 5.08)
+        (name "SCK"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 0 180)
+        (length 5.08)
+        (name "MISO"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 -2.54 180)
+        (length 5.08)
+        (name "MOSI"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 -5.08 180)
+        (length 5.08)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 -7.62 180)
+        (length 5.08)
+        (name "NTC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "8"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "TPD4E1U06"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "D"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "TPD4E1U06"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23-6"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "4-channel ESD array 5.5V"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI SLVSBQ9E Table 4-1 DBV"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "TPD4E1U06_0_1"
+      (rectangle (start -7.62 7.62) (end 7.62 -5.08) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "TPD4E1U06_1_1"
+      (pin bidirectional line
+        (at -15.24 5.08 0)
+        (length 7.62)
+        (name "D1+"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at 15.24 -2.54 180)
+        (length 7.62)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -15.24 0 0)
+        (length 7.62)
+        (name "D2+"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -15.24 -2.54 0)
+        (length 7.62)
+        (name "D2-"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin no_connect line
+        (at 15.24 2.54 180)
+        (length 7.62)
+        (name "NC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at -15.24 2.54 0)
+        (length 7.62)
+        (name "D1-"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "TCAN3413"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "TCAN3413"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOIC8"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "3.3V CAN FD transceiver, 8Mbps, +/-58V bus fault"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "TI SLLSFS8A Table 5-1"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "TCAN3413_0_1"
+      (rectangle (start -10.16 12.7) (end 10.16 -10.16) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "TCAN3413_1_1"
+      (pin input line
+        (at -17.78 2.54 0)
+        (length 7.62)
+        (name "TXD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -17.78 -7.62 0)
+        (length 7.62)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -17.78 10.16 0)
+        (length 7.62)
+        (name "VCC"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin tri_state line
+        (at -17.78 0 0)
+        (length 7.62)
+        (name "RXD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin power_in line
+        (at -17.78 7.62 0)
+        (length 7.62)
+        (name "VIO"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 17.78 0 180)
+        (length 7.62)
+        (name "CANL"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin bidirectional line
+        (at 17.78 7.62 180)
+        (length 7.62)
+        (name "CANH"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin input line
+        (at -17.78 -2.54 0)
+        (length 7.62)
+        (name "STB"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "8"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "SOLDER_JUMPER"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "JP"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "SOLDER_JUMPER"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SJ_OPEN"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "SOLDER_JUMPER"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "SOLDER_JUMPER_0_1"
+      (rectangle (start -1.524 2.032) (end 1.524 0.254) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type color) (color 0 0 255 1)))
+      (rectangle (start -1.524 -0.254) (end 1.524 -2.032) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type color) (color 0 0 255 1)))
+    )
+    (symbol "SOLDER_JUMPER_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 3.048)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 3.048)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "RES_0805"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "R"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "RES_0805"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:R0805"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "RES_0805"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "RES_0805_0_1"
+      (rectangle (start -1.016 2.54) (end 1.016 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "RES_0805_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 2.54)
+        (name "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PESD2CANFD24V-T"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "D"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "PESD2CANFD24V-T"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "24V CAN FD ESD diode"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "Nexperia PESD2CANFD24V-T v.4"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "PESD2CANFD24V-T_0_1"
+      (rectangle (start -7.62 5.08) (end 7.62 -2.54) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "PESD2CANFD24V-T_1_1"
+      (pin passive line
+        (at -12.7 2.54 0)
+        (length 5.08)
+        (name "IO1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at -12.7 0 0)
+        (length 5.08)
+        (name "IO2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 0 180)
+        (length 5.08)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "FOOT3"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "FOOT3"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "JST PH 3-pin: load cell amplifier"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "KiCad 7 Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "FOOT3_0_1"
+      (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "FOOT3_1_1"
+      (pin passive line
+        (at 12.7 2.54 180)
+        (length 5.08)
+        (name "3V3A"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 0 180)
+        (length 5.08)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 -2.54 180)
+        (length 5.08)
+        (name "SIG"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CAN3"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CAN3"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "JST PH 3-pin: CAN FD bus"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "KiCad 7 Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CAN3_0_1"
+      (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "CAN3_1_1"
+      (pin passive line
+        (at 12.7 2.54 180)
+        (length 5.08)
+        (name "CANH"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 0 180)
+        (length 5.08)
+        (name "CANL"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 -2.54 180)
+        (length 5.08)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "DEBUG7"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "DEBUG7"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:PinHeader_1x07_P2.54mm_Vertical"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "SWD + UART 2.54 mm header"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "KiCad 7 Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "DEBUG7_0_1"
+      (rectangle (start -7.62 10.16) (end 7.62 -10.16) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "DEBUG7_1_1"
+      (pin passive line
+        (at 12.7 7.62 180)
+        (length 5.08)
+        (name "3V3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 5.08 180)
+        (length 5.08)
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 2.54 180)
+        (length 5.08)
+        (name "SWDIO"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 0 180)
+        (length 5.08)
+        (name "SWCLK"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "4"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 -2.54 180)
+        (length 5.08)
+        (name "NRST"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "5"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 -5.08 180)
+        (length 5.08)
+        (name "TX"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "6"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 12.7 -7.62 180)
+        (length 5.08)
+        (name "RX"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "7"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "CHASSIS_HOLE"
+    (pin_names (offset 1))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "H"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "CHASSIS_HOLE"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:MountingHole_3.2mm_M3_Pad_Via"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "M3 plated mounting hole, chassis"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "KiCad 7 MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "CHASSIS_HOLE_0_1"
+      (rectangle (start -5.08 2.54) (end 5.08 -2.54) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+    )
+    (symbol "CHASSIS_HOLE_1_1"
+      (pin passive line
+        (at 10.16 0 180)
+        (length 5.08)
+        (name "CH"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "LED_0603"
+    (pin_numbers hide)
+    (pin_names (offset 1) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "D"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "LED_0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:LED0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "ki_description" "LED_0603"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Source" "generic"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (symbol "LED_0603_0_1"
+      (polyline
+        (pts (xy -1.524 -1.27) (xy 1.524 -1.27) (xy 0 1.27) (xy -1.524 -1.27))
+        (stroke (width 0.254) (type default) (color 0 0 255 1))
+        (fill (type color) (color 255 0 0 1))
+      )
+      (polyline (pts (xy -1.524 1.27) (xy 1.524 1.27)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.778 -0.254) (xy 3.048 1.016)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 3.048 1.016) (xy 2.54 0.889)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 3.048 1.016) (xy 2.921 0.508)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 1.778 0.762) (xy 3.048 2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 3.048 2.032) (xy 2.54 1.905)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      (polyline (pts (xy 3.048 2.032) (xy 2.921 1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+    )
+    (symbol "LED_0603_1_1"
+      (pin passive line
+        (at 0 5.08 270)
+        (length 3.81)
+        (name "K"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+      (pin passive line
+        (at 0 -5.08 90)
+        (length 3.81)
+        (name "A"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "2"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PWR_gnd_GND"
+    (power)
+    (pin_numbers hide)
+    (pin_names (offset 0) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Value" "GND"
+      (at 0 190 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (symbol "PWR_gnd_GND_0_1"
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -2.54 2.54) (xy 2.54 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -1.524 3.302) (xy 1.524 3.302)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -0.762 4.064) (xy 0.762 4.064)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+    )
+    (symbol "PWR_gnd_GND_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "GND"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PWR_bar_VIN_RAW"
+    (power)
+    (pin_numbers hide)
+    (pin_names (offset 0) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Value" "VIN_RAW"
+      (at 0 190 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (symbol "PWR_bar_VIN_RAW_0_1"
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+    )
+    (symbol "PWR_bar_VIN_RAW_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "VIN_RAW"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PWR_bar_VM"
+    (power)
+    (pin_numbers hide)
+    (pin_names (offset 0) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Value" "VM"
+      (at 0 190 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (symbol "PWR_bar_VM_0_1"
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+    )
+    (symbol "PWR_bar_VM_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "VM"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PWR_bar_5V"
+    (power)
+    (pin_numbers hide)
+    (pin_names (offset 0) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Value" "5V"
+      (at 0 190 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (symbol "PWR_bar_5V_0_1"
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+    )
+    (symbol "PWR_bar_5V_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "5V"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PWR_bar_3V3"
+    (power)
+    (pin_numbers hide)
+    (pin_names (offset 0) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Value" "3V3"
+      (at 0 190 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (symbol "PWR_bar_3V3_0_1"
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+    )
+    (symbol "PWR_bar_3V3_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "3V3"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PWR_bar_3V3A"
+    (power)
+    (pin_numbers hide)
+    (pin_names (offset 0) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Value" "3V3A"
+      (at 0 190 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (symbol "PWR_bar_3V3A_0_1"
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+    )
+    (symbol "PWR_bar_3V3A_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "3V3A"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PWR_bar_DRV_DVDD"
+    (power)
+    (pin_numbers hide)
+    (pin_names (offset 0) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Value" "DRV_DVDD"
+      (at 0 190 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (symbol "PWR_bar_DRV_DVDD_0_1"
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+    )
+    (symbol "PWR_bar_DRV_DVDD_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "DRV_DVDD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+  (symbol "PWR_bar_DRV2_DVDD"
+    (power)
+    (pin_numbers hide)
+    (pin_names (offset 0) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Value" "DRV2_DVDD"
+      (at 0 190 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (symbol "PWR_bar_DRV2_DVDD_0_1"
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+    )
+    (symbol "PWR_bar_DRV2_DVDD_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "DRV2_DVDD"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+        (number "1"
+          (effects (font (size 1.273048 1.273048)) (justify left bottom))
+        )
+      )
+    )
+  )
+)

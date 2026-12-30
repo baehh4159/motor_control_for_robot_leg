@@ -1,0 +1,110 @@
+﻿Comment,Designator,Footprint,LCSC Part #,Quantity,MPN,Manufacturer,Description,Specs
+100nF,C1,C0603,,1,,,,Block=IN; Dielectric=X7R; Rating=100V
+1uF,C2,C1206,,1,,,,Block=IN; Dielectric=X7R; Rating=100V
+100nF,C3,C0402,,1,,,,Block=ID; Dielectric=X7R; Rating=25V
+100nF,C4,C0603,,1,,,,Block=ID; Dielectric=X7R; Rating=100V
+1uF,C5,C1206,,1,,,,Block=ID; Dielectric=X7R; Rating=100V
+2.2uF,C6,C1210,,1,,,,Block=BUCK; Dielectric=X7R; Rating=100V
+100nF,C7,C0603,,1,,,,Block=BUCK; Dielectric=X7R; Rating=100V
+100nF,C8,C0402,,1,,,,Block=BUCK; Dielectric=X7R; Rating=25V
+22uF,C9,C1206,,1,,,,Block=BUCK; Dielectric=X7R; Rating=16V
+10uF,C10,C0805,,1,,,,Block=LDO; Dielectric=X7R; Rating=10V
+100nF,C11,C0402,,1,,,,Block=LDO; Dielectric=X7R; Rating=10V
+10uF,C12,C0805,,1,,,,Block=LDO; Dielectric=X7R; Rating=6.3V
+100nF,C13,C0402,,1,,,,Block=LDO; Dielectric=X7R; Rating=6.3V
+1nF,C14,C0402,,1,,,,Block=BR; Dielectric=C0G; Rating=50V
+100nF,"C15,C16",C0402,,2,,,,Block=BR; Dielectric=X7R; Rating=16V
+1uF,C17,C0603,,1,,,,Block=BR; Dielectric=X7R; Rating=16V
+100nF,"C18,C19,C20,C21,C22,C24,C26,C30",C0402,,8,,,,Block=MCU; Dielectric=X7R; Rating=16V
+10uF,C23,C0805,,1,,,,Block=MCU; Dielectric=X7R; Rating=16V
+1uF,"C25,C27",C0603,,2,,,,Block=MCU; Dielectric=X7R; Rating=16V
+12pF,"C28,C29",C0402,,2,,,,Block=MCU; Dielectric=C0G; Rating=50V
+220pF,"C31,C32,C33,C34,C35,C36",C0402,,6,,,,Block=ISF; Dielectric=C0G; Rating=50V
+100nF,"C37,C39,C41,C49",C0603,,4,,,,Block=DRV; Dielectric=X7R; Rating=100V
+4.7uF,"C38,C40,C42",C1210,,3,,,,Block=DRV; Dielectric=X7R; Rating=100V
+220uF,"C43,C44",CP_D10_P5,,2,,,,Block=DRV; Rating=63V; Spec=low ESR
+47nF,C45,C0603,,1,,,,Block=DRV; Dielectric=X7R; Rating=100V
+1uF,C46,C0603,,1,,,,Block=DRV; Dielectric=X7R; Rating=25V
+1uF,C47,C0603,,1,,,,Block=DRV; Dielectric=X7R; Rating=10V
+100nF,C48,C0402,,1,,,,Block=DRV; Dielectric=X7R; Rating=16V
+10uF,C50,C1210,,1,,,,Block=DRV; Dielectric=X7R; Rating=100V
+100nF,"C54,C56",C0402,,2,,,,Block=ENC; Dielectric=X7R; Rating=16V
+10uF,C55,C0805,,1,,,,Block=ENC; Dielectric=X7R; Rating=16V
+100nF,"C57,C59,C61,C69",C0603,,4,,,,Block=DRV2; Dielectric=X7R; Rating=100V
+4.7uF,"C58,C60,C62",C1210,,3,,,,Block=DRV2; Dielectric=X7R; Rating=100V
+220uF,"C63,C64",CP_D10_P5,,2,,,,Block=DRV2; Rating=63V; Spec=low ESR
+47nF,C65,C0603,,1,,,,Block=DRV2; Dielectric=X7R; Rating=100V
+1uF,C66,C0603,,1,,,,Block=DRV2; Dielectric=X7R; Rating=25V
+1uF,C67,C0603,,1,,,,Block=DRV2; Dielectric=X7R; Rating=10V
+100nF,C68,C0402,,1,,,,Block=DRV2; Dielectric=X7R; Rating=16V
+10uF,C70,C1210,,1,,,,Block=DRV2; Dielectric=X7R; Rating=100V
+100nF,"C74,C76",C0402,,2,,,,Block=ENC2; Dielectric=X7R; Rating=16V
+10uF,C75,C0805,,1,,,,Block=ENC2; Dielectric=X7R; Rating=16V
+4.7nF,C77,C0402,,1,,,,Block=CAN; Dielectric=X7R; Rating=50V
+100nF,"C78,C79",C0402,,2,,,,Block=CAN; Dielectric=X7R; Rating=16V
+1uF,C80,C0603,,1,,,,Block=CAN; Dielectric=X7R; Rating=16V
+10nF,C81,C0402,,1,,,,Block=IO; Dielectric=X7R; Rating=50V
+1uF,C82,C0603,,1,,,,Block=IO; Dielectric=X7R; Rating=16V
+1nF,C83,C0805,,1,,,,Block=IO; Dielectric=C0G; Rating=100V
+10nF,C84,C0402,,1,,,,Block=SNS; Dielectric=X7R; Rating=50V
+100nF,"C85,C86",C0402,,2,,,,Block=SNS; Dielectric=X7R; Rating=16V
+SMBJ51CA,D1,SMB,,1,SMBJ51CA,Littelfuse,,Block=IN; Vclamp=82.4V; Vrwm=51V
+BAT54C,D2,SOT23,,1,BAT54C,Nexperia,,Block=BR
+SS510C 100V 5A,D3,SMC,,1,SS510C,,,Block=BR; Spec=Schottky 100V 5A SMC
+TPD4E1U06DBVR,"D4,D5,D7",SOT23-6,,3,TPD4E1U06DBVR,TI,,Block=ENC
+PESD2CANFD24V-T,D6,SOT23,,1,PESD2CANFD24V-T,Nexperia,,Block=CAN
+GREEN,D8,LED0603,,1,,,,Block=SNS; Color=GREEN; Spec=0603
+RED,D9,LED0603,,1,,,,Block=SNS; Color=RED; Spec=0603
+BLUE,D10,LED0603,,1,,,,Block=SNS; Color=BLUE; Spec=0603
+600R@100MHz,FB1,FB0603,,1,,,,Block=MCU; Spec=600R 0603
+600R@100MHz,FB2,FB0603,,1,,,,Block=ENC; Spec=600R 0603
+600R@100MHz,FB3,FB0603,,1,,,,Block=ENC2; Spec=600R 0603
+600R@100MHz,FB4,FB0603,,1,,,,Block=IO; Spec=600R 0603
+XT30PW-M,J1,AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,,1,XT30PW-M,AMASS,,Block=IN; Edge=any
+"MKDS 1,5/2-5,08",J2,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",,1,1715721,Phoenix Contact,,Block=BR; Edge=any
+MR30PW-M,"J3,J5",AMASS_MR30PW-M_1x03_P3.50mm_Horizontal,,2,MR30PW-M,AMASS,,Block=MO; Edge=any
+B8B-PH-K,"J4,J6",JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,,2,B8B-PH-K-S(LF)(SN),JST,,Block=ENC; Edge=any
+B3B-PH-K,"J7,J8",JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,,2,B3B-PH-K-S(LF)(SN),JST,,Block=IO; Edge=any
+HDR 1x7 2.54mm,J9,PinHeader_1x07_P2.54mm_Vertical,,1,,,,Block=IO; Edge=any
+33uH,L1,L_XAL6060,,1,XAL6060-333MEC,Coilcraft,,Block=BUCK; DCR=105mohm; Irms=3.6A; Isat=3.7A
+CSD19502Q5B,"Q1,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q13,Q14",SON8_TI_Q5B,,13,CSD19502Q5B,TI,,Block=ID; Rdson=4.1mohm; ThetaJA=50
+IRLR3110ZPbF,Q2,TO-252-2,,1,IRLR3110ZPbF,Infineon,,Block=BR
+115k,R1,R0402,,1,,,,Block=BUCK; Tolerance=1%
+22.1k,R2,R0402,,1,,,,Block=BUCK; Tolerance=1%
+100k,R3,R0603,,1,,,,Block=BR; Tolerance=1%
+2.43k,R4,R0402,,1,,,,Block=BR; Tolerance=1%
+249k,R5,R0402,,1,,,,Block=BR; Tolerance=1%
+10k,R6,R0402,,1,,,,Block=BR; Tolerance=1%
+10,R7,R0603,,1,,,,Block=BR; Tolerance=1%
+10k,R8,R0402,,1,,,,Block=MCU; Tolerance=1%
+330,"R9,R10,R11,R12,R13,R14",R0402,,6,,,,Block=ISF; Tolerance=1%
+6mR,"R15,R16,R17",R2512,,3,,,,"Block=DRV; Power=2W; Spec=저 TCR, 4단자 배선; Tolerance=1%"
+10k,R18,R0402,,1,,,,Block=DRV; Tolerance=1%
+5.1k,R19,R0402,,1,,,,Block=DRV; Tolerance=1%
+47,"R23,R24,R25,R26",R0402,,4,,,,Block=ENC; Tolerance=1%
+1k,R27,R0402,,1,,,,Block=ENC; Tolerance=1%
+10k,R28,R0402,,1,,,,Block=ENC; Tolerance=1%
+6mR,"R29,R30,R31",R2512,,3,,,,"Block=DRV2; Power=2W; Spec=저 TCR, 4단자 배선; Tolerance=1%"
+10k,R32,R0402,,1,,,,Block=DRV2; Tolerance=1%
+47,"R37,R38,R39,R40",R0402,,4,,,,Block=ENC2; Tolerance=1%
+1k,R41,R0402,,1,,,,Block=ENC2; Tolerance=1%
+10k,R42,R0402,,1,,,,Block=ENC2; Tolerance=1%
+60.4,"R43,R44",R0805,,2,,,,Block=CAN; Tolerance=1%
+1k,R45,R0402,,1,,,,Block=IO; Tolerance=1%
+100,"R46,R47",R0402,,2,,,,Block=IO; Tolerance=1%
+1M,R48,R0805,,1,,,,Block=IO; Tolerance=1%
+100k,R49,R0603,,1,,,,Block=SNS; Tolerance=1%
+5.6k,R50,R0402,,1,,,,Block=SNS; Tolerance=1%
+10k,"R51,R53",R0402,,2,,,,Block=SNS; Tolerance=1%
+NTC 10k B3435,"R52,R54",R0603,,2,NCU18XH103F6SRB,Murata,,Block=SNS; Type=NTC
+680,"R55,R56",R0402,,2,,,,Block=SNS; Tolerance=1%
+1k,R57,R0402,,1,,,,Block=SNS; Tolerance=1%
+LM74700QDBVRQ1,U1,SOT23-6,,1,LM74700QDBVRQ1,TI,ideal diode controller 3.2-65V,Block=ID
+LMR51610XDBVR,U2,SOT23-6,,1,LMR51610XDBVR,TI,4-65V 1A synchronous buck,Amps_VM=0.189; Block=BUCK; Efficiency=0.88; ThetaJA=95; Topology=buck
+TLV76733DRVR,U3,WSON6_DRV0006A,,1,TLV76733DRVR,TI,"3.3V 1A LDO, 16V input",Amps_5V=0.35; Block=LDO; ThetaJA=77.7; Vdo=1.4V
+TLV3012AIDBVR,U4,SOT23-6,,1,TLV3012AIDBVR,TI,push-pull comparator with 1.242V reference,Block=BR
+UCC27517ADBVR,U5,SOT23-5,,1,UCC27517ADBVR,TI,4A low-side gate driver,Block=BR; InputTol=3.3V tolerant input
+STM32G474RET6,U6,LQFP-64_10x10mm_P0.5mm,,1,STM32G474RET6,ST,Cortex-M4 170MHz 512KB/128KB LQFP64,Block=MCU
+DRV8323SRTAR,"U7,U8",WQFN40_RTA0040B,,2,DRV8323SRTAR,TI,"6-60V 3-phase smart gate driver, 3 CSA, SPI",Amps_VM=10; Block=DRV; Icc_VM=25mA; Vmax_VM=60V; Vmin_VM=6V
+TCAN3413DR,U9,SOIC8,,1,TCAN3413DR,TI,"3.3V CAN FD transceiver, 8Mbps, +/-58V bus fault",Amps_3V3=0.06; Block=CAN; Icc_VCC=60mA; ThetaJA=114.4
+24MHz CL=10pF,Y1,XTAL3225,,1,7M-24.000MEEQ-T,TXC,,Block=MCU; CL=10pF

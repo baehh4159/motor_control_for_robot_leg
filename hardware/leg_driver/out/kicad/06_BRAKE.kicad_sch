@@ -1,0 +1,1944 @@
+(kicad_sch
+  (version 20230121)
+  (generator circuit_studio)
+  (uuid 92958246-bc88-4c95-a290-bcebbee7daa2)
+  (paper "User" 403.86 292.1)
+  (title_block (title "Two-motor FOC driver for a one-leg robot - REGENERATIVE BRAKE") (date "") (rev "A"))
+  (lib_symbols
+    (symbol "LEG-DRV2:TLV3012"
+      (pin_names (offset 1))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "TLV3012"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:SOT23-6"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "push-pull comparator with 1.242V reference"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "TI TLV3012 Table 5-1 DBV"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "TLV3012_0_1"
+        (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+      )
+      (symbol "TLV3012_1_1"
+        (pin output line
+          (at 15.24 0 180)
+          (length 7.62)
+          (name "OUT"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin power_in line
+          (at 15.24 -5.08 180)
+          (length 7.62)
+          (name "V-"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin input line
+          (at -15.24 0 0)
+          (length 7.62)
+          (name "IN+"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "3"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin input line
+          (at -15.24 -2.54 0)
+          (length 7.62)
+          (name "IN-"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "4"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin output line
+          (at -15.24 -5.08 0)
+          (length 7.62)
+          (name "REF"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "5"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin power_in line
+          (at -15.24 5.08 0)
+          (length 7.62)
+          (name "V+"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "6"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:RES_0603"
+      (pin_numbers hide)
+      (pin_names (offset 1) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "RES_0603"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:R0603"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "RES_0603"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "generic"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "RES_0603_0_1"
+        (rectangle (start -1.016 2.54) (end 1.016 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      )
+      (symbol "RES_0603_1_1"
+        (pin passive line
+          (at 0 5.08 270)
+          (length 2.54)
+          (name "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 2.54)
+          (name "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:RES_0402"
+      (pin_numbers hide)
+      (pin_names (offset 1) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "RES_0402"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:R0402"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "RES_0402"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "generic"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "RES_0402_0_1"
+        (rectangle (start -1.016 2.54) (end 1.016 -2.54) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+      )
+      (symbol "RES_0402_1_1"
+        (pin passive line
+          (at 0 5.08 270)
+          (length 2.54)
+          (name "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 2.54)
+          (name "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:CAP_0402"
+      (pin_numbers hide)
+      (pin_names (offset 1) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "CAP_0402"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:C0402"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "CAP_0402"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "generic"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "CAP_0402_0_1"
+        (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      )
+      (symbol "CAP_0402_1_1"
+        (pin passive line
+          (at 0 5.08 270)
+          (length 4.318)
+          (name "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 4.318)
+          (name "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:BAT54C"
+      (pin_names (offset 1))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "BAT54C"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:SOT23"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "dual Schottky, common cathode"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "BAT54C SOT-23: 1/2 anode, 3 cathode"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "BAT54C_0_1"
+        (rectangle (start -5.08 5.08) (end 5.08 -2.54) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+      )
+      (symbol "BAT54C_1_1"
+        (pin passive line
+          (at -10.16 2.54 0)
+          (length 5.08)
+          (name "A1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at -10.16 0 0)
+          (length 5.08)
+          (name "A2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 10.16 2.54 180)
+          (length 5.08)
+          (name "K"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "3"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:UCC27517A"
+      (pin_names (offset 1))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "UCC27517A"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:SOT23-5"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "4A low-side gate driver"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "TI SLUSBQ0C DBV"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "UCC27517A_0_1"
+        (rectangle (start -7.62 7.62) (end 7.62 -5.08) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+      )
+      (symbol "UCC27517A_1_1"
+        (pin power_in line
+          (at -15.24 5.08 0)
+          (length 7.62)
+          (name "VDD"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin power_in line
+          (at 15.24 -2.54 180)
+          (length 7.62)
+          (name "GND"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin input line
+          (at -15.24 0 0)
+          (length 7.62)
+          (name "IN+"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "3"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin input line
+          (at -15.24 -2.54 0)
+          (length 7.62)
+          (name "IN-"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "4"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin output line
+          (at 15.24 0 180)
+          (length 7.62)
+          (name "OUT"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "5"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:IRLR3110Z"
+      (pin_numbers hide)
+      (pin_names (offset 1) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "IRLR3110Z"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:TO-252-2"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "100V 14mohm logic-level N-MOSFET"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "Infineon IRLR3110ZPbF"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "IRLR3110Z_0_1"
+        (polyline (pts (xy -2.032 -1.524) (xy -2.032 1.524)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy -1.27 2.159) (xy -1.27 0.889)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy -1.27 0.635) (xy -1.27 -0.635)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy -1.27 -0.889) (xy -1.27 -2.159)) (stroke (width 0.508) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy -1.27 1.524) (xy 0 1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy 0 1.524) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy -1.27 -1.524) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy 0 -2.54) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy -1.27 0) (xy 0 0)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy 0 0) (xy 0 -1.524)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline
+          (pts (xy -1.143 0) (xy -0.4318 0.381) (xy -0.4318 -0.381) (xy -1.143 0))
+          (stroke (width 0.1016) (type default) (color 0 0 255 1))
+          (fill (type color) (color 0 0 255 1))
+        )
+        (polyline (pts (xy 0 2.032) (xy 1.524 2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy 1.524 2.032) (xy 1.524 -2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy 1.524 -2.032) (xy 0 -2.032)) (stroke (width 0.254) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline
+          (pts (xy 0.9652 -0.508) (xy 2.0828 -0.508) (xy 1.524 0.508) (xy 0.9652 -0.508))
+          (stroke (width 0.1016) (type default) (color 0 0 255 1))
+          (fill (type color) (color 0 0 255 1))
+        )
+        (polyline (pts (xy 0.9652 0.508) (xy 2.0828 0.508)) (stroke (width 0.381) (type default) (color 0 0 255 1)) (fill (type none)))
+      )
+      (symbol "IRLR3110Z_1_1"
+        (pin input line
+          (at -5.08 0 0)
+          (length 3.048)
+          (name "G"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 0 5.08 270)
+          (length 2.54)
+          (name "D"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 2.54)
+          (name "S"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "3"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:BRAKE_RES"
+      (pin_names (offset 1))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "BRAKE_RES"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "screw terminal for the brake resistor"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "KiCad 7 TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "BRAKE_RES_0_1"
+        (rectangle (start -5.08 5.08) (end 5.08 -2.54) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
+      )
+      (symbol "BRAKE_RES_1_1"
+        (pin passive line
+          (at 10.16 2.54 180)
+          (length 5.08)
+          (name "VM"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 10.16 0 180)
+          (length 5.08)
+          (name "SW"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:DIODE_SMC"
+      (pin_numbers hide)
+      (pin_names (offset 1) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "DIODE_SMC"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:SMC"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "DIODE_SMC"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "generic"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "DIODE_SMC_0_1"
+        (polyline
+          (pts (xy -1.524 -1.27) (xy 1.524 -1.27) (xy 0 1.27) (xy -1.524 -1.27))
+          (stroke (width 0.254) (type default) (color 0 0 255 1))
+          (fill (type color) (color 0 0 255 1))
+        )
+        (polyline (pts (xy -1.524 1.27) (xy 1.524 1.27)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      )
+      (symbol "DIODE_SMC_1_1"
+        (pin passive line
+          (at 0 5.08 270)
+          (length 3.81)
+          (name "K"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 3.81)
+          (name "A"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:CAP_0603"
+      (pin_numbers hide)
+      (pin_names (offset 1) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Value" "CAP_0603"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom))
+      )
+      (property "Footprint" "LEG-DRV2:C0603"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "ki_description" "CAP_0603"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (property "Source" "generic"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+      )
+      (symbol "CAP_0603_0_1"
+        (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+        (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.762) (type default) (color 0 0 255 1)) (fill (type none)))
+      )
+      (symbol "CAP_0603_1_1"
+        (pin passive line
+          (at 0 5.08 270)
+          (length 4.318)
+          (name "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 4.318)
+          (name "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "2"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:PWR_bar_5V"
+      (power)
+      (pin_numbers hide)
+      (pin_names (offset 0) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (property "Value" "5V"
+        (at 0 190 0)
+        (effects (font (size 1.273048 1.273048)))
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (symbol "PWR_bar_5V_0_1"
+        (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+        (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      )
+      (symbol "PWR_bar_5V_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0)
+          hide
+          (name "5V"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:PWR_bar_VM"
+      (power)
+      (pin_numbers hide)
+      (pin_names (offset 0) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (property "Value" "VM"
+        (at 0 190 0)
+        (effects (font (size 1.273048 1.273048)))
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (symbol "PWR_bar_VM_0_1"
+        (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+        (polyline (pts (xy -1.27 2.54) (xy 1.27 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      )
+      (symbol "PWR_bar_VM_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0)
+          hide
+          (name "VM"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+    (symbol "LEG-DRV2:PWR_gnd_GND"
+      (power)
+      (pin_numbers hide)
+      (pin_names (offset 0) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (property "Value" "GND"
+        (at 0 190 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects (font (size 1.273048 1.273048)) hide)
+      )
+      (symbol "PWR_gnd_GND_0_1"
+        (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+        (polyline (pts (xy -2.54 2.54) (xy 2.54 2.54)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+        (polyline (pts (xy -1.524 3.302) (xy 1.524 3.302)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+        (polyline (pts (xy -0.762 4.064) (xy 0.762 4.064)) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type none)))
+      )
+      (symbol "PWR_gnd_GND_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0)
+          hide
+          (name "GND"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+          (number "1"
+            (effects (font (size 1.273048 1.273048)) (justify left bottom))
+          )
+        )
+      )
+    )
+  )
+  (wire (pts (xy 63.5 71.12) (xy 58.42 71.12)) (stroke (width 0) (type default)) (uuid 96fabaad-da27-4c19-a76d-13241ba61791))
+  (wire (pts (xy 63.5 78.74) (xy 58.42 78.74)) (stroke (width 0) (type default)) (uuid d6a0af51-fd5d-4455-a913-f78e0e55bc41))
+  (wire (pts (xy 58.42 78.74) (xy 58.42 81.28)) (stroke (width 0) (type default)) (uuid d60875df-7f71-48fa-a7db-400e971a9500))
+  (wire (pts (xy 58.42 81.28) (xy 63.5 81.28)) (stroke (width 0) (type default)) (uuid 2ce8494a-6d34-4cba-a6b8-0a35cf6c97e6))
+  (wire (pts (xy 48.26 81.28) (xy 48.768 81.28)) (stroke (width 0) (type default)) (uuid 4085706e-ed69-487c-a8ec-b094f98e1b33))
+  (wire (pts (xy 48.768 81.28) (xy 58.42 81.28)) (stroke (width 0) (type default)) (uuid a448ee20-d2cb-4ce5-ad90-da599c99df2c))
+  (wire (pts (xy 63.5 76.2) (xy 53.34 76.2)) (stroke (width 0) (type default)) (uuid fe67f249-3b69-42fb-af64-9ead41602bb9))
+  (wire (pts (xy 53.34 76.2) (xy 38.1 76.2)) (stroke (width 0) (type default)) (uuid 4128d46d-983b-4aa5-a1fb-0a7c798a35a3))
+  (wire (pts (xy 38.1 76.2) (xy 27.178 76.2)) (stroke (width 0) (type default)) (uuid e385110b-9c57-4a7c-ab65-765cf7814a72))
+  (wire (pts (xy 27.178 76.2) (xy 25.4 76.2)) (stroke (width 0) (type default)) (uuid 61130fb6-fd99-45c8-a686-f4de84ba4584))
+  (wire (pts (xy 25.4 73.66) (xy 25.4 76.2)) (stroke (width 0) (type default)) (uuid 65e317f7-a88e-4ae8-a3f8-4184fdd8e584))
+  (wire (pts (xy 25.4 78.74) (xy 25.4 76.2)) (stroke (width 0) (type default)) (uuid 428d26b5-3dd6-4dcc-aa93-e87f5c2ee7b8))
+  (wire (pts (xy 38.1 78.74) (xy 38.1 76.2)) (stroke (width 0) (type default)) (uuid 498a775c-466f-464e-a542-3c9a92d464e2))
+  (wire (pts (xy 93.98 81.28) (xy 96.52 81.28)) (stroke (width 0) (type default)) (uuid 0dea955f-c06b-4379-a8f5-ed4238896eca))
+  (wire (pts (xy 96.52 81.28) (xy 96.52 83.82)) (stroke (width 0) (type default)) (uuid e9b10943-a0c7-49b4-a54d-f78a9d901b79))
+  (wire (pts (xy 93.98 76.2) (xy 98.298 76.2)) (stroke (width 0) (type default)) (uuid 3042e6bc-0ca3-41e9-a989-76ddc0d1cf5b))
+  (wire (pts (xy 98.298 76.2) (xy 116.84 76.2)) (stroke (width 0) (type default)) (uuid cbf30a6d-3b8c-4188-a5d1-e1d8be0be867))
+  (wire (pts (xy 116.84 76.2) (xy 127 76.2)) (stroke (width 0) (type default)) (uuid 23d9838e-1086-49af-a3ca-429f919cdf3f))
+  (wire (pts (xy 127 78.74) (xy 119.38 78.74)) (stroke (width 0) (type default)) (uuid 2e11d382-a88d-47df-ae0c-77197af99a04))
+  (wire (pts (xy 119.38 78.74) (xy 119.38 96.52)) (stroke (width 0) (type default)) (uuid 850cc4dd-9282-4a0d-a4eb-78dc4ff4b03b))
+  (wire (pts (xy 119.38 96.52) (xy 114.3 96.52)) (stroke (width 0) (type default)) (uuid 32fc85ea-212b-4a6d-a82d-c3f5ac0ac6a3))
+  (wire (pts (xy 101.6 58.42) (xy 53.34 58.42)) (stroke (width 0) (type default)) (uuid 3b263e29-29e6-45e6-af10-e52cfff2ea8c))
+  (wire (pts (xy 53.34 58.42) (xy 53.34 76.2)) (stroke (width 0) (type default)) (uuid f385be71-a8f6-44e7-a076-26f774826260))
+  (wire (pts (xy 111.76 58.42) (xy 116.84 58.42)) (stroke (width 0) (type default)) (uuid 349b7903-db4e-4618-a052-a807dcac177e))
+  (wire (pts (xy 116.84 58.42) (xy 116.84 76.2)) (stroke (width 0) (type default)) (uuid 14f9c58b-0140-44ef-a371-24985204226c))
+  (wire (pts (xy 147.32 76.2) (xy 165.1 76.2)) (stroke (width 0) (type default)) (uuid c0187240-2dc8-479a-aec2-a8489813c794))
+  (wire (pts (xy 165.1 81.28) (xy 165.1 76.2)) (stroke (width 0) (type default)) (uuid 6161b245-d3a0-41ff-affc-3fc31be92428))
+  (wire (pts (xy 187.96 71.12) (xy 182.88 71.12)) (stroke (width 0) (type default)) (uuid 93430c8a-4499-44a8-abae-d969a910509a))
+  (wire (pts (xy 165.1 76.2) (xy 168.148 76.2)) (stroke (width 0) (type default)) (uuid 28fbe6a2-b3cd-4343-a439-b831e4372f13))
+  (wire (pts (xy 168.148 76.2) (xy 187.96 76.2)) (stroke (width 0) (type default)) (uuid 23900da1-ff49-454a-a9a6-341e8dcde1db))
+  (wire (pts (xy 187.96 78.74) (xy 185.42 78.74)) (stroke (width 0) (type default)) (uuid 728e9f43-3138-4361-af28-6dc233b5fae2))
+  (wire (pts (xy 185.42 78.74) (xy 185.42 83.82)) (stroke (width 0) (type default)) (uuid b721afc8-c24a-407f-ae03-0b36e75d1f45))
+  (wire (pts (xy 218.44 78.74) (xy 220.98 78.74)) (stroke (width 0) (type default)) (uuid f6901239-2785-474a-a9e4-40ff36b61088))
+  (wire (pts (xy 220.98 78.74) (xy 220.98 83.82)) (stroke (width 0) (type default)) (uuid 5cf0143e-87c5-460a-a10d-81146ddac8a8))
+  (wire (pts (xy 218.44 76.2) (xy 220.218 76.2)) (stroke (width 0) (type default)) (uuid 5063b527-7874-4253-a781-d84a82918cab))
+  (wire (pts (xy 220.218 76.2) (xy 231.14 76.2)) (stroke (width 0) (type default)) (uuid ce54dc2c-a31b-4edd-a653-92ebb1d0d626))
+  (wire (pts (xy 241.3 76.2) (xy 244.348 76.2)) (stroke (width 0) (type default)) (uuid 9c3364dd-aa83-4d08-abc1-77909687838a))
+  (wire (pts (xy 244.348 76.2) (xy 259.08 76.2)) (stroke (width 0) (type default)) (uuid 1b1f1fa2-8a31-47c0-aa19-999c834aa7b4))
+  (wire (pts (xy 264.16 81.28) (xy 264.16 86.36)) (stroke (width 0) (type default)) (uuid 86cb55b5-fa1d-44f8-a437-55ef48ebe020))
+  (wire (pts (xy 264.16 71.12) (xy 264.16 55.88)) (stroke (width 0) (type default)) (uuid 2b475dda-0834-4150-a4cf-f835ea9afdea))
+  (wire (pts (xy 264.16 55.88) (xy 267.208 55.88)) (stroke (width 0) (type default)) (uuid 6787b15e-3352-433b-a030-ee6e901d553b))
+  (wire (pts (xy 267.208 55.88) (xy 289.56 55.88)) (stroke (width 0) (type default)) (uuid 7ccec839-92ed-44e1-aa52-de3c4b36a982))
+  (wire (pts (xy 289.56 55.88) (xy 314.96 55.88)) (stroke (width 0) (type default)) (uuid b27866e0-ebfd-4e5a-a04e-4147b744480e))
+  (wire (pts (xy 289.56 48.26) (xy 289.56 55.88)) (stroke (width 0) (type default)) (uuid 66948a03-c1cb-4e5d-a587-0f13fd536a2d))
+  (wire (pts (xy 289.56 38.1) (xy 289.56 33.02)) (stroke (width 0) (type default)) (uuid 3a14b402-ad66-415d-afb0-6c213822c814))
+  (wire (pts (xy 314.96 58.42) (xy 312.42 58.42)) (stroke (width 0) (type default)) (uuid abdf941d-bbb4-4cab-a5b0-0f8280a781c5))
+  (wire (pts (xy 312.42 58.42) (xy 312.42 33.02)) (stroke (width 0) (type default)) (uuid 8e48c034-4c01-48e5-aa9a-238f60282012))
+  (wire (pts (xy 312.42 33.02) (xy 289.56 33.02)) (stroke (width 0) (type default)) (uuid 6513c887-e1d8-4833-a30d-f5ca178f04da))
+  (wire (pts (xy 134.62 114.3) (xy 154.94 114.3)) (stroke (width 0) (type default)) (uuid 133f44f2-5297-4d00-ab1b-a5c020700a75))
+  (wire (pts (xy 154.94 114.3) (xy 175.26 114.3)) (stroke (width 0) (type default)) (uuid 6032e24d-3cd5-4449-a0ef-43572330d2b7))
+  (wire (pts (xy 134.62 124.46) (xy 154.94 124.46)) (stroke (width 0) (type default)) (uuid 42c8cf40-f4dd-45e5-afe9-ea0d8d467a74))
+  (wire (pts (xy 154.94 124.46) (xy 175.26 124.46)) (stroke (width 0) (type default)) (uuid 327ecc3b-f546-4bc1-a45b-7970e74ccdee))
+  (junction (at 58.42 81.28) (diameter 0) (color 0 0 0 0) (uuid c7d3fe59-bc06-4bfc-a28c-92c47b9be423))
+  (junction (at 53.34 76.2) (diameter 0) (color 0 0 0 0) (uuid f7c18751-5d18-4aec-a8be-cb704f153be4))
+  (junction (at 38.1 76.2) (diameter 0) (color 0 0 0 0) (uuid 62f0b093-0acc-4556-a44c-57d6c530368a))
+  (junction (at 25.4 76.2) (diameter 0) (color 0 0 0 0) (uuid c886bf12-d82c-4e59-abd0-0472601ff777))
+  (junction (at 116.84 76.2) (diameter 0) (color 0 0 0 0) (uuid 2007b0ff-8ef4-4422-aca5-c7c9e8239198))
+  (junction (at 165.1 76.2) (diameter 0) (color 0 0 0 0) (uuid fe29636b-9a96-4c0a-aeac-3bf243bbbac4))
+  (junction (at 289.56 55.88) (diameter 0) (color 0 0 0 0) (uuid ccd4cdd6-20f3-4469-ac25-17594c73d0ce))
+  (junction (at 154.94 114.3) (diameter 0) (color 0 0 0 0) (uuid 9e016b16-46c0-4a2a-a4f5-03ff68e363e5))
+  (junction (at 154.94 124.46) (diameter 0) (color 0 0 0 0) (uuid 655f4da1-b7c8-472a-aff1-5a3b60e2b0c4))
+  (label "BR_REF"
+    (at 48.768 81.28 0)
+    (fields_autoplaced)
+    (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    (uuid c89008a0-58d5-46a9-a6ea-30f806805bca)
+  )
+  (label "BR_VSNS"
+    (at 27.178 76.2 0)
+    (fields_autoplaced)
+    (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    (uuid c89008a0-94f2-4038-a0f8-b7689dd71de9)
+  )
+  (label "BR_OVP"
+    (at 98.298 76.2 0)
+    (fields_autoplaced)
+    (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    (uuid c89008a0-dcd0-4f07-a8db-d924139287ff)
+  )
+  (label "BR_DRV"
+    (at 168.148 76.2 0)
+    (fields_autoplaced)
+    (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    (uuid c89008a0-7735-4e96-a320-12cc862948ee)
+  )
+  (label "BR_GO"
+    (at 220.218 76.2 0)
+    (fields_autoplaced)
+    (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    (uuid 783802e7-e29f-4500-a138-26b9cad648fe)
+  )
+  (label "BR_G"
+    (at 244.348 76.2 0)
+    (fields_autoplaced)
+    (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    (uuid 783802e7-d4d3-4911-a076-64188d855822)
+  )
+  (label "BR_SW"
+    (at 267.208 55.88 0)
+    (fields_autoplaced)
+    (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    (uuid 783802e7-5489-4222-ad39-065c88db1c28)
+  )
+  (global_label "BRAKE"
+    (shape input)
+    (at 114.3 96.52 180)
+    (fields_autoplaced)
+    (effects (font (size 1.273048 1.273048)) (justify right))
+    (uuid 89ba424f-32c4-4f45-aa1b-55965cd08268)
+  )
+  (rectangle
+    (start 12.7 12.7)
+    (end 342.9 134.62)
+    (stroke (width 0.1016) (type default) (color 96 96 96 1))
+    (fill (type none))
+    (uuid a804378e-d79f-414a-a1de-f99211bd5c1f)
+  )
+  (text "REGEN BRAKE  ON 52.9 V / OFF 50.8 V"
+    (at 15.24 17.78 0)
+    (effects (font (size 1.792224 1.792224) bold (color 0 0 128 1)) (justify left bottom))
+    (uuid bf3f48d5-edce-484d-a430-c96dd5f965af)
+  )
+  (text "Von = 1.242 x (1 + 100k / (2.43k || 249k)) = 52.9 V, Voff = 50.8 V, runs without firmware\nExternal resistor 10 ohm / 50 W: 5.3 A, 280 W peak at 53 V. MCU can brake earlier (24 V supply)."
+    (at 15.24 19.558 0)
+    (effects (font (size 1.13792 1.13792) (color 64 64 64 1)) (justify left top))
+    (uuid 6d937965-9e17-4bbd-a0aa-b05373ca5be4)
+  )
+  (symbol
+    (lib_id "LEG-DRV2:CAP_0402")
+    (at 38.1 83.82 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 48c64079-58d1-412b-a03c-5052d581ce21)
+    (property "Reference" "C14"
+      (at 40.894 83.566 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "1nF"
+      (at 40.894 86.106 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C0402"
+      (at 38.1 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 38.1 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Rating" "50V"
+      (at 38.1 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Dielectric" "C0G"
+      (at 38.1 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 38.1 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 815c4c4b-ac99-4e09-af0d-3594b1643554))
+    (pin "2" (uuid cc8dd28e-5b88-4ea8-ac51-79759546bd89))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "C14") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:CAP_0402")
+    (at 134.62 119.38 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 8c87a3db-c264-4aa9-a0a5-bcd86eb557ca)
+    (property "Reference" "C15"
+      (at 137.414 119.126 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "100nF"
+      (at 137.414 121.666 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C0402"
+      (at 134.62 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 134.62 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Rating" "16V"
+      (at 134.62 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Dielectric" "X7R"
+      (at 134.62 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 134.62 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid f9d3e1e5-47dc-4b45-a2c1-c54b22a37bf8))
+    (pin "2" (uuid fe0faa76-08e6-487d-a0ee-3d0749380aac))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "C15") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:CAP_0402")
+    (at 154.94 119.38 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid b8f486aa-71b4-468b-ae81-2e514d12a1f3)
+    (property "Reference" "C16"
+      (at 157.734 119.126 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "100nF"
+      (at 157.734 121.666 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C0402"
+      (at 154.94 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 154.94 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Rating" "16V"
+      (at 154.94 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Dielectric" "X7R"
+      (at 154.94 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 154.94 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 4b51b1d6-769f-4084-ac08-9aef8d2d1a38))
+    (pin "2" (uuid 768a5d55-1040-41a9-a608-25e6934ac792))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "C16") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:CAP_0603")
+    (at 175.26 119.38 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid b0153e94-654f-4845-ad78-eb401db355e1)
+    (property "Reference" "C17"
+      (at 178.054 119.126 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "1uF"
+      (at 178.054 121.666 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:C0603"
+      (at 175.26 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 175.26 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Rating" "16V"
+      (at 175.26 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Dielectric" "X7R"
+      (at 175.26 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 175.26 119.38 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 6d2990c7-fe87-418f-a38b-7408ccac3013))
+    (pin "2" (uuid 5745c00c-2fa2-43a7-aa74-9a46200465a7))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "C17") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:BAT54C")
+    (at 137.16 78.74 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 74fd4a43-678e-447b-a477-7afdd7b70e0d)
+    (property "Reference" "D2"
+      (at 132.08 73.152 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "BAT54C"
+      (at 132.08 84.074 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23"
+      (at 137.16 78.74 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 137.16 78.74 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "MPN" "BAT54C"
+      (at 137.16 78.74 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Manufacturer" "Nexperia"
+      (at 137.16 78.74 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 137.16 78.74 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid ba9d768a-cfd8-453c-a3fb-70f0b1fc5367))
+    (pin "2" (uuid 1d7801c2-1080-43aa-a4bd-8a2631c0f645))
+    (pin "3" (uuid 6c79c76c-db76-4f3f-ad2a-30b9ec5aa97b))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "D2") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:DIODE_SMC")
+    (at 289.56 43.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid fe145a52-6c86-4bbb-ac67-22c05cfbde68)
+    (property "Reference" "D3"
+      (at 291.846 42.926 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "SS510C 100V 5A"
+      (at 291.846 45.466 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SMC"
+      (at 289.56 43.18 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 289.56 43.18 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "MPN" "SS510C"
+      (at 289.56 43.18 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Spec" "Schottky 100V 5A SMC"
+      (at 289.56 43.18 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 289.56 43.18 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 50b59b75-556f-42ce-a71c-7c1d7b5ae396))
+    (pin "2" (uuid 7188e36d-765b-4330-ab37-a38f8a7ba690))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "D3") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:BRAKE_RES")
+    (at 325.12 55.88 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid a620fa2c-e95d-43af-a9a3-b2bddb16f30d)
+    (property "Reference" "J2"
+      (at 321.160282 52.195476 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Value" "MKDS 1,5/2-5,08"
+      (at 328.442117 63.117476 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" "LEG-DRV2:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+      (at 325.12 55.88 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" "~"
+      (at 325.12 55.88 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "MPN" "1715721"
+      (at 325.12 55.88 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Manufacturer" "Phoenix Contact"
+      (at 325.12 55.88 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Edge" "any"
+      (at 325.12 55.88 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Block" "BR"
+      (at 325.12 55.88 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (pin "1" (uuid f8e51a85-dec4-4116-a13c-d4bc6c33eea6))
+    (pin "2" (uuid b991b6a3-9d7a-41f9-adef-17ca91af9832))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "J2") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:IRLR3110Z")
+    (at 264.16 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 9a913296-4a89-4246-abe4-47a8d5b33567)
+    (property "Reference" "Q2"
+      (at 267.462 75.946 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "IRLR3110ZPbF"
+      (at 267.462 78.486 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:TO-252-2"
+      (at 264.16 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 264.16 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "MPN" "IRLR3110ZPbF"
+      (at 264.16 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Manufacturer" "Infineon"
+      (at 264.16 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 264.16 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 1b12badb-052f-41fa-ab82-abcf0114429e))
+    (pin "2" (uuid 7d492aa1-2763-40b3-a216-0ce22dea6454))
+    (pin "3" (uuid b5fc78f6-5abc-4fd1-a164-b50b3c46bf7c))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "Q2") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:RES_0603")
+    (at 25.4 68.58 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid a849c671-49ff-4052-ae0a-9b3b92ee653a)
+    (property "Reference" "R3"
+      (at 20.574 68.326 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "100k"
+      (at 18.796 70.866 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:R0603"
+      (at 25.4 68.58 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 25.4 68.58 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Tolerance" "1%"
+      (at 25.4 68.58 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 25.4 68.58 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 11c9592e-97ab-4db9-ab54-dbc56786c286))
+    (pin "2" (uuid 56c8cfcb-1389-4878-a894-4893e7e7e16c))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "R3") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:RES_0402")
+    (at 25.4 83.82 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 382b1796-786b-4c96-acbb-277f11f1ca24)
+    (property "Reference" "R4"
+      (at 20.574 83.566 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "2.43k"
+      (at 18.034 86.106 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:R0402"
+      (at 25.4 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 25.4 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Tolerance" "1%"
+      (at 25.4 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 25.4 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 1a764db4-44fc-4979-a4a8-da4de936b680))
+    (pin "2" (uuid 5780c438-fc8f-4642-acf3-dfb1ccfe52f7))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "R4") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:RES_0402")
+    (at 106.68 58.42 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 8a7326b7-4668-42f7-ab48-da604614fc14)
+    (property "Reference" "R5"
+      (at 106.276282 53.719476 90)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Value" "249k"
+      (at 106.380564 56.259476 90)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" "LEG-DRV2:R0402"
+      (at 106.68 58.42 90)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" "~"
+      (at 106.68 58.42 90)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Tolerance" "1%"
+      (at 106.68 58.42 90)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Block" "BR"
+      (at 106.68 58.42 90)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (pin "1" (uuid 567effb4-808e-43a8-aa56-09e9d39477f9))
+    (pin "2" (uuid 75a0c218-785e-456c-a43e-a863840509b9))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "R5") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:RES_0402")
+    (at 165.1 86.36 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid bf6205d4-93bf-4e28-a741-cd0403c02bbd)
+    (property "Reference" "R6"
+      (at 160.274 86.106 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "10k"
+      (at 159.766 88.646 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:R0402"
+      (at 165.1 86.36 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 165.1 86.36 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Tolerance" "1%"
+      (at 165.1 86.36 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 165.1 86.36 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 582eb192-f956-4490-a581-3ca22a0f430b))
+    (pin "2" (uuid 644b8644-e1f8-49fe-a924-3ae4a5bc09f8))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "R6") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:RES_0603")
+    (at 236.22 76.2 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 199335f5-50bc-42d0-a857-fc085e858cb8)
+    (property "Reference" "R7"
+      (at 235.816282 74.039476 90)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Value" "10"
+      (at 236.070282 78.865476 90)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" "LEG-DRV2:R0603"
+      (at 236.22 76.2 90)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Datasheet" "~"
+      (at 236.22 76.2 90)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Tolerance" "1%"
+      (at 236.22 76.2 90)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Block" "BR"
+      (at 236.22 76.2 90)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (pin "1" (uuid 541007b4-0053-4a27-a473-1100cafcd4a1))
+    (pin "2" (uuid 1f05876c-cf89-488a-a6f1-97ed28f8d87d))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "R7") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:TLV3012")
+    (at 78.74 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid b2c56e03-b7be-4521-ad02-053382829219)
+    (property "Reference" "U4"
+      (at 71.12 68.072 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "TLV3012AIDBVR"
+      (at 71.12 86.614 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23-6"
+      (at 78.74 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 78.74 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "MPN" "TLV3012AIDBVR"
+      (at 78.74 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Manufacturer" "TI"
+      (at 78.74 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Vmin" "1.8V"
+      (at 78.74 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Vmax" "5.5V"
+      (at 78.74 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 78.74 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 05d665ae-ed22-4d44-ae23-1117bb2b55f5))
+    (pin "2" (uuid 1f1e4adc-baf9-4574-a2d1-72df753fb51c))
+    (pin "3" (uuid 0f122dc5-a62c-4b6c-a997-7c013986d183))
+    (pin "4" (uuid 7b6247c4-9b6e-4b8c-aa22-151c52d37278))
+    (pin "5" (uuid 1ffc6168-3272-4b88-adff-3878a943bf39))
+    (pin "6" (uuid 161c2f40-3786-41c8-ae52-6cd27984ce32))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "U4") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:UCC27517A")
+    (at 203.2 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 23946e4e-065a-4c0a-aed1-3510e4c2884a)
+    (property "Reference" "U5"
+      (at 195.58 68.072 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Value" "UCC27517ADBVR"
+      (at 195.58 84.074 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom))
+    )
+    (property "Footprint" "LEG-DRV2:SOT23-5"
+      (at 203.2 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" "~"
+      (at 203.2 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "MPN" "UCC27517ADBVR"
+      (at 203.2 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Manufacturer" "TI"
+      (at 203.2 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Vmin" "4.5V"
+      (at 203.2 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Vmax" "18V"
+      (at 203.2 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "InputTol" "3.3V tolerant input"
+      (at 203.2 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Block" "BR"
+      (at 203.2 76.2 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 03a52779-d516-4e72-af1c-ae02b0b8b80b))
+    (pin "2" (uuid d7d75b25-e208-49e6-a6bf-4ac3813e0b3d))
+    (pin "3" (uuid 63c03ff2-7a60-4cb4-a853-021b3f063960))
+    (pin "4" (uuid a157df90-2b24-4d51-a177-bd52ab062dd8))
+    (pin "5" (uuid 4b4af824-d409-4bc3-aa33-fd4c3c095941))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "U5") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_bar_5V")
+    (at 58.42 71.12 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 4d796528-d138-40df-a80d-b13606c7dfa0)
+    (property "Reference" "#PWR135"
+      (at 58.42 71.12 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "5V"
+      (at 53.997718 71.12 90)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 58.42 71.12 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 58.42 71.12 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid db347427-2741-44a0-a694-4f3ac17dbce6))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR135") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_bar_VM")
+    (at 25.4 63.5 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid f0abacff-ede4-48a8-a056-aac931fb4b57)
+    (property "Reference" "#PWR136"
+      (at 25.4 63.5 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "VM"
+      (at 25.4 59.69 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 25.4 63.5 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 25.4 63.5 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 2423731a-f8ff-4b0e-a96c-70309893f267))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR136") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_gnd_GND")
+    (at 25.4 88.9 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 5d50f9db-0427-49da-a41b-90b4115bc19e)
+    (property "Reference" "#PWR137"
+      (at 25.4 88.9 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "GND"
+      (at 25.4 93.98 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 25.4 88.9 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 25.4 88.9 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid c5b2e5e5-5cf8-477d-a216-cc18e5bd0bc0))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR137") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_gnd_GND")
+    (at 38.1 88.9 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid b9bb0221-809e-4fb3-a7ac-1e65eab66556)
+    (property "Reference" "#PWR138"
+      (at 38.1 88.9 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "GND"
+      (at 38.1 93.98 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 38.1 88.9 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 38.1 88.9 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid f8d5ffb2-16df-40e3-ae1b-0b1d036f9e41))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR138") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_gnd_GND")
+    (at 96.52 83.82 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 4d49ddbc-8dd3-4914-a1ea-c9fc1ab4bb06)
+    (property "Reference" "#PWR139"
+      (at 96.52 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "GND"
+      (at 96.52 88.9 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 96.52 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 96.52 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 736489e1-fd5e-4634-a1d7-b206479e82d4))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR139") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_gnd_GND")
+    (at 165.1 91.44 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 347f2a13-1e66-49db-aca2-bf0af69404bb)
+    (property "Reference" "#PWR140"
+      (at 165.1 91.44 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "GND"
+      (at 165.1 96.52 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 165.1 91.44 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 165.1 91.44 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 555aad49-45c5-4548-a026-648b4dbcef7c))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR140") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_bar_5V")
+    (at 182.88 71.12 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid c2925126-0390-4519-ad1b-fba6cfd0386a)
+    (property "Reference" "#PWR141"
+      (at 182.88 71.12 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "5V"
+      (at 178.457718 71.12 90)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 182.88 71.12 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 182.88 71.12 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 156bdefd-93d7-4306-afde-5d7e3a9b3a05))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR141") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_gnd_GND")
+    (at 185.42 83.82 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid cbe76065-eff3-498b-a533-c33c02e0919b)
+    (property "Reference" "#PWR142"
+      (at 185.42 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "GND"
+      (at 185.42 88.9 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 185.42 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 185.42 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid beca0fde-9304-4160-accf-81d80d352388))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR142") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_gnd_GND")
+    (at 220.98 83.82 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 2b9aeb16-e9a3-4b5e-aee7-3e020c6f438e)
+    (property "Reference" "#PWR143"
+      (at 220.98 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "GND"
+      (at 220.98 88.9 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 220.98 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 220.98 83.82 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid d689505b-68a7-49c7-aeb4-bb665860b24a))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR143") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_gnd_GND")
+    (at 264.16 86.36 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid a8642395-42b5-470d-ae66-8d79c534e8be)
+    (property "Reference" "#PWR144"
+      (at 264.16 86.36 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "GND"
+      (at 264.16 91.44 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 264.16 86.36 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 264.16 86.36 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 44d858ea-9271-4ebc-ae27-ef26de257c7d))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR144") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_bar_VM")
+    (at 289.56 33.02 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid ec6228bc-d382-48b9-aed0-5257afdd6d0e)
+    (property "Reference" "#PWR145"
+      (at 289.56 33.02 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "VM"
+      (at 289.56 29.21 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 289.56 33.02 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 289.56 33.02 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 67e9a824-585a-4b4b-a3ae-3518e354ac29))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR145") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_bar_5V")
+    (at 134.62 114.3 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid a0576d3b-2a1c-406b-ac7f-951362a488f6)
+    (property "Reference" "#PWR146"
+      (at 134.62 114.3 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "5V"
+      (at 134.62 110.49 0)
+      (effects (font (size 1.273048 1.273048)))
+    )
+    (property "Footprint" ""
+      (at 134.62 114.3 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 134.62 114.3 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 9bbb339b-ff79-440b-a511-80989d185aeb))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR146") (unit 1)))
+    )
+  )
+  (symbol
+    (lib_id "LEG-DRV2:PWR_gnd_GND")
+    (at 134.62 124.46 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid b4c46b3a-dbec-4f4d-a10b-0273080d585a)
+    (property "Reference" "#PWR147"
+      (at 134.62 124.46 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Value" "GND"
+      (at 134.62 129.54 0)
+      (effects (font (size 1.273048 1.273048)) hide)
+    )
+    (property "Footprint" ""
+      (at 134.62 124.46 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (property "Datasheet" ""
+      (at 134.62 124.46 0)
+      (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
+    )
+    (pin "1" (uuid 41950c01-c394-4304-aebd-c1ae4328fffb))
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34/92958246-bc88-4c95-a290-bcebbee7daa2" (reference "#PWR147") (unit 1)))
+    )
+  )
+)

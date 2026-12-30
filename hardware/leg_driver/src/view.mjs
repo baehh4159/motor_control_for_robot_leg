@@ -1,0 +1,2 @@
+import fs from 'fs';import {createRequire} from 'module';const {chromium}=createRequire(import.meta.url)('playwright');const b=await chromium.launch(),p=await b.newPage({viewport:{width:1100,height:1000},deviceScaleFactor:2});
+for(const s of ['top','bottom']){await p.setContent('<body style="margin:0;background:#fff">'+fs.readFileSync(`out/fab/view_${s}.svg`,'utf8')+'</body>');await (await p.$('svg')).screenshot({path:`docs/board_${s}.png`})}await b.close();

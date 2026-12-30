@@ -1,0 +1,123 @@
+(kicad_sch
+  (version 20230121)
+  (generator circuit_studio)
+  (uuid 329985b3-eba4-4c41-a2d4-b92140ee0e34)
+  (paper "User" 297 210)
+  (title_block (title "Two-motor FOC driver for a one-leg robot") (date "") (rev "A"))
+  (lib_symbols)
+  (sheet
+    (at 25 30)
+    (size 50 20)
+    (fields_autoplaced)
+    (stroke (width 0.15) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 92958246-4b16-474e-af7f-b6b1679e69e8)
+    (property "Sheetname" "01_POWER"
+      (at 25 29.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "01_POWER.kicad_sch"
+      (at 25 50.6 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "2")))
+    )
+  )
+  (sheet
+    (at 90 30)
+    (size 50 20)
+    (fields_autoplaced)
+    (stroke (width 0.15) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 92958246-5ba8-4c21-ac2f-d0fd201c2508)
+    (property "Sheetname" "02_MCU"
+      (at 90 29.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "02_MCU.kicad_sch"
+      (at 90 50.6 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "3")))
+    )
+  )
+  (sheet
+    (at 155 30)
+    (size 50 20)
+    (fields_autoplaced)
+    (stroke (width 0.15) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 92958246-16fd-4c10-afe7-a66f7b26aad8)
+    (property "Sheetname" "03_MOTOR1_HIP"
+      (at 155 29.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "03_MOTOR1_HIP.kicad_sch"
+      (at 155 50.6 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "4")))
+    )
+  )
+  (sheet
+    (at 220 30)
+    (size 50 20)
+    (fields_autoplaced)
+    (stroke (width 0.15) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 92958246-becb-4c5b-af50-c7401a380922)
+    (property "Sheetname" "04_MOTOR2_KNEE"
+      (at 220 29.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "04_MOTOR2_KNEE.kicad_sch"
+      (at 220 50.6 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "5")))
+    )
+  )
+  (sheet
+    (at 25 70)
+    (size 50 20)
+    (fields_autoplaced)
+    (stroke (width 0.15) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 92958246-82c5-4262-a3b8-eaf30e5e9c92)
+    (property "Sheetname" "05_IO"
+      (at 25 69.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "05_IO.kicad_sch"
+      (at 25 90.6 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "6")))
+    )
+  )
+  (sheet
+    (at 90 70)
+    (size 50 20)
+    (fields_autoplaced)
+    (stroke (width 0.15) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 92958246-bc88-4c95-a290-bcebbee7daa2)
+    (property "Sheetname" "06_BRAKE"
+      (at 90 69.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "06_BRAKE.kicad_sch"
+      (at 90 90.6 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "7")))
+    )
+  )
+  (sheet_instances (path "/" (page "1")))
+)
