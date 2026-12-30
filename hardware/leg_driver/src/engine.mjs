@@ -6,7 +6,8 @@ export const imp = p => import(pathToFileURL(path.join(ENGINE, 'js', p)).href);
 function patched(src, dst, reps) {
   let t = fs.readFileSync(path.join(ENGINE, 'js/blocks', src), 'utf8');
   for (const [a, b] of reps) { if (!t.includes(a)) throw new Error(`${src}: 바꿀 글자가 없음: ${a}`); t = t.split(a).join(b); }
-  fs.writeFileSync(path.join(ENGINE, 'js/blocks', dst), t);
+  const f = path.join(ENGINE, 'js/blocks', dst); if (fs.existsSync(f) && fs.readFileSync(f, 'utf8') === t) return; // 여러 개를 한꺼번에 돌려도 반쯤 쓰인 파일을 읽지 않게 한다
+  fs.writeFileSync(f + '.' + process.pid, t); fs.renameSync(f + '.' + process.pid, f);
 }
 const FET = "mosfet('CSD19502Q5B', { g: 4, d: 5, s: [1, 2, 3], desc: '80V 4.1mohm N-MOSFET', src: 'TI SLPS413B', fps: ['SON8_TI_Q5B'] })";
 patched('drive.js', '_drive80.js', [

@@ -68,7 +68,9 @@ XT30 → TVS → 이상 다이오드(LM74700) → VM → 벅 5 V → LDO 3.3 V. 
 | 검사 | 결과 |
 |---|---|
 | 회로도 ERC | 오류 0, 경고 15 |
-| 배선 | 미배선 0 |
+| 배선 | 미배선 0. 신호 길이 2923 mm(최단의 1.16배), 신호 비아 175개, 3층을 지나는 신호 없음 |
+| 안쪽 면의 목 (`check/neck.mjs`) | GND 1.2 mm, VM 1.0 mm, 5V 0.8 mm. 3V3 비아 3개는 따로 떨어진 섬이고 바깥층 선으로 이어진다 |
+| 감지선 옆 0.3 mm 안을 나란히 가는 PWM, SPI | 0 mm |
 | 거버 되읽기 도통 검사 | 뜻하지 않은 합선 0, 끊김 0 |
 | KiCad 7.0.11 에서 면을 다시 채운 DRC | 미배선 0. 간격 6건은 넷 타이의 GND 쪽 목과 GND 면이 닿는 곳(같은 넷). 나머지는 실크 |
 | KiCad, 알티움 파일 되읽기 | 부품 206, 넷 146, 핀 묶음 같음 |
@@ -93,4 +95,9 @@ VM 면의 전류 폭 지적 1건(7.9 A)은 제동 저항으로 가는 가지다.
 node src/schematic.mjs && node src/layout.mjs && node src/finish.mjs && node src/export.mjs && python3 check/kicad_drc.py out/kicad/LEG-DRV2.kicad_pcb check
 ```
 
-자동 배선을 새로 할 때만 `src/route.mjs` 를 쓴다. `finish.mjs` 는 배선이 끝난 `design/routed.edm.json` 에서 시작한다.
+배선을 바꿀 때만 아래를 쓴다. `finish.mjs` 는 다듬은 배선 `design/optimized.edm.json` 에서 시작한다.
+
+1. `src/route.mjs`: 자동 배선 → `design/routed.edm.json`
+2. `STAGE=prep node src/finish.mjs`: 손본 곳을 얹음 → `design/prepared.edm.json`
+3. `node src/opt.mjs <들어갈 파일> <나올 파일> <시작값> <초>`: 넷을 뜯어 더 짧은 길로 다시 깐다. `NEG=0.3 NT=480` 을 주면 먼저 전체를 한꺼번에 협상시킨다. 시작값을 바꿔 여러 번 돌리고 가장 나은 것을 `design/optimized.edm.json` 으로 둔다
+4. `node check/neck.mjs`: 비아가 안쪽 전원 면을 자르지 않았는지 본다

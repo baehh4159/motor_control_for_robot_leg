@@ -1,11 +1,13 @@
 // 마무리: 끝이 뜬 선 정리, 접지 면 꿰매기(가장자리 5 mm, 안쪽 8 mm), 실크, 규칙 검사
 import fs from 'node:fs'; import { imp } from './engine.mjs'; import { W, H } from './place.mjs'; import { silk } from './silk.mjs';
 const { apply } = await imp('core/ops.js'), { runDrc } = await imp('core/drc.js'), { fillZones } = await imp('route/pour.js'), { ratsnest } = await imp('route/ratsnest.js'), { boardItems, gap, shape, inPoly } = await imp('route/shape.js');
-const src = process.argv[2] || 'design/routed.edm.json', out = 'design/leg_driver_pcb.edm.json', e = JSON.parse(fs.readFileSync(src));
+const PREP = process.env.STAGE === 'prep', src = process.argv[2] || (PREP ? 'design/routed.edm.json' : 'design/optimized.edm.json'), out = 'design/leg_driver_pcb.edm.json', e = JSON.parse(fs.readFileSync(src));
 e.zones = JSON.parse(fs.readFileSync('design/placed.edm.json')).zones; // 면은 언제나 지금 규칙으로
 for (const n of ['M1_A', 'M1_B', 'M1_C', 'M2_A', 'M2_B', 'M2_C']) e.nets[n].amps = 9;
 const run = ops => { const r = apply(e, ops); if (!r.ok) throw new Error(JSON.stringify(r.errors.slice(0, 4)).slice(0, 900)); return r; };
 const drc = f => { const d = runDrc(e, { fills: f }); return Array.isArray(d) ? d : d.items || d.issues; };
+// STAGE=prep: 자동 배선(routed)에 손본 것을 얹어 design/prepared.edm.json 을 쓴다. 그것을 src/opt.mjs 로 다듬은 것이 optimized.edm.json 이고, 평소에는 거기서 시작해 마무리만 한다
+if (PREP) {
 // 그림을 보고 고친 곳: 비교기 5V 가 판을 한 바퀴 돌던 것을 바로 옆 콘덴서에서 받고, 뒷면 스너버 접지 비아를 상 구리 밖으로 옮긴다
 { const keep5 = t => t.lock || (t.x1 ?? t.x) < 28 , c = e.copper, ids = [...c.tracks, ...c.vias].filter(t => t.net === '5V' && !keep5(t)).map(t => t.id);
   for (const r of ['C52', 'C72']) { const q = e.parts[r].pcb, s = q.x > 50 ? 1 : -1, x = q.x + 0.775 * s; for (const t of [...c.tracks, ...c.vias]) if (t.net === 'GND' && Math.hypot((t.x1 ?? t.x) - x, (t.y1 ?? t.y) - q.y) < 0.8) ids.push(t.id); }
@@ -28,14 +30,21 @@ e.board.keepouts = Object.values(e.parts).filter(q => q.ref.startsWith('NT')).ma
     if (!ok) { left.push(P[0].ref + '.' + P[0].n); continue; }
     run([{ op: 'pcb.del', ids: [v.id] }, { op: 'pcb.via', net: v.net, x: ok[0], y: ok[1], d: 0.56, h: 0.3, lock: true }, ...[...bits].map(l => ({ op: 'pcb.track', l, net: v.net, p: [v.x, v.y, ...ok], w: 0.3, lock: true }))]); moved++; }
   console.log('패드 밖으로 옮긴 비아', moved, '못 옮긴 것', left.join(' ') || '없음'); }
+}
+if (PREP) { fs.writeFileSync('design/prepared.edm.json', JSON.stringify(e)); process.exit(); }
+// 한 층에만 붙어 할 일이 없는 신호 비아를 지운다
+{ const B = boardItems(e), P = new Set(e.zones.filter(z => z.net).map(z => z.net)), ids = e.copper.vias.filter(v => { if (P.has(v.net)) return false; const s = shape([v.x, v.y], 0.27, false); let m = 0; for (const q of B.items) if (q.net === v.net && q.k !== 'via' && gap(q, s) < 0) m |= q.lm; return [1, 2, 4, 8].filter(b => m & b).length < 2; }).map(v => v.id); if (ids.length) run([{ op: 'pcb.del', ids }]); console.log('지운 빈 비아', ids.length); }
 let fills = fillZones(e); const inside = (f, l, x, y) => f.some(z => z.l === l && z.net === 'GND' && z.polys.some(p => inPoly(p.outer.flat(), x, y) && !(p.holes || []).some(h => inPoly(h.flat(), x, y))));
 let n = 0; const spot = []; for (let x = 2.2; x < W - 2; x += 5) for (const y of [1.3, H - 1.3]) spot.push([x, y]); for (let y = 6; y < H - 5; y += 5) for (const x of [1.3, W - 1.3]) spot.push([x, y]); for (let x = 5; x < W; x += 7) for (let y = 5; y < H; y += 7) spot.push([x, y]);
 for (const [x0, y0] of spot) { let ok; const B = boardItems(e); for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1.5, 1.5], [-1.5, 1.5], [1.5, -1.5], [-1.5, -1.5]]) { const x = +(x0 + (y0 < 2 || y0 > H - 2 ? dx : x0 < 2 || x0 > W - 2 ? 0 : dx)).toFixed(3), y = +(y0 + (y0 < 2 || y0 > H - 2 ? 0 : dy)).toFixed(3);
-  if (!inside(fills, 'F.Cu', x, y) && !inside(fills, 'B.Cu', x, y)) continue; if (e.zones.some(z => z.net !== 'GND' && [].concat(z.l).includes('F.Cu') && inPoly(z.poly.flat(), x, y))) continue;
+  if (x > 33.5 && x < 69.8 && y > 22.6 && y < 28.1) continue; if (!inside(fills, 'F.Cu', x, y) && !inside(fills, 'B.Cu', x, y)) continue; if (e.zones.some(z => z.net !== 'GND' && [].concat(z.l).includes('F.Cu') && inPoly(z.poly.flat(), x, y))) continue;
   const s = shape([x, y], 0.3, false), h = shape([x, y], 0.15, false); if (B.items.every(q => q.k !== 'pad' && q.net === 'GND' ? Math.hypot((q.x ?? 1e3) - x, (q.y ?? 1e3) - y) > 1.5 : gap(q, s) >= 0.22) && B.holes.every(o => gap(o, h) >= 0.3) && x > 0.8 && y > 0.8 && x < W - 0.8 && y < H - 0.8) { ok = [x, y]; break; } }
   if (ok) { run([{ op: 'pcb.via', net: 'GND', x: ok[0], y: ok[1], d: 0.6, h: 0.3, lock: true }]); n++; } }
+// 위의 네모(33.5~69.8, 22.6~28.1)는 3층 5V 띠라 접지 비아로 자르지 않는다
 fills = fillZones(e); // 끝이 뜬 선은 마지막으로 닿는 곳까지 줄인다
 let gone = 0; for (let k = 0; k < 8; k++) { const d = drc(fills).filter(q => q.code === 'dangling' && q.at); let did = 0; for (const q of d) { const B = boardItems(e), t = e.copper.tracks.find(t => t.net === q.nets[0] && [[t.x1, t.y1], [t.x2, t.y2]].some(p => Math.hypot(p[0] - q.at.x, p[1] - q.at.y) < 0.01)); if (!t) continue; const flip = Math.hypot(t.x1 - q.at.x, t.y1 - q.at.y) < 0.01, [ax, ay, bx, by] = flip ? [t.x2, t.y2, t.x1, t.y1] : [t.x1, t.y1, t.x2, t.y2], L = Math.hypot(bx - ax, by - ay) || 1;
+    const tip = shape([bx, by], t.w / 2 - 0.02, false), lb = t.l === 'F.Cu' ? 1 : t.l === 'B.Cu' ? 8 : 4; const on = B.items.filter(o => o.net === t.net && o.id !== t.id && (o.lm & lb) && gap(o, tip) <= 0); // 구리가 겹쳐 이어진 끝은 뜬 끝이 아니다. 중심끼리 짧게 이어 맞춘다
+    if (on.length) { const c = on.flatMap(o => { const r = []; for (let i = 0; i + 1 < o.p.length; i += 2) r.push([Math.hypot(o.p[i] - bx, o.p[i + 1] - by), o.p[i], o.p[i + 1]]); return r; }).sort((a, b) => a[0] - b[0])[0]; if (c && c[0] > 0.005 && c[0] < 0.2) { run([{ op: 'pcb.track', l: t.l, net: t.net, p: [bx, by, c[1], c[2]], w: Math.min(t.w, 0.2), lock: true }]); did++; } continue; }
     let u = 0; for (const o of B.items) if (o.net === t.net && o.id !== t.id && (o.k === 'via' || o.k === 'track' || o.k === 'pad')) for (let i = 0; i < o.p.length; i += 2) { const v = ((o.p[i] - ax) * (bx - ax) + (o.p[i + 1] - ay) * (by - ay)) / L; if (v > 0 && v <= L && Math.hypot(ax + v * (bx - ax) / L - o.p[i], ay + v * (by - ay) / L - o.p[i + 1]) < t.w / 2) u = Math.max(u, v); }
     if (u >= L - 0.02) continue; const nt = { op: 'pcb.track', l: t.l, net: t.net, p: [ax, ay, +(ax + u * (bx - ax) / L).toFixed(3), +(ay + u * (by - ay) / L).toFixed(3)], w: t.w, lock: true }; run([{ op: 'pcb.del', ids: [t.id] }, ...(u > 0.05 ? [nt] : [])]); did++; gone++; } if (!did) break; }
-fills = fillZones(e); silk(e, run); console.log('꿰맨 접지 비아', n, '줄인 뜬 끝', gone); fs.writeFileSync(out, JSON.stringify(e)); fs.writeFileSync(out.replace('.edm', '.fills'), JSON.stringify(fills));
+fills = fillZones(e); silk(e, run); { const o = ratsnest(e, fills); if (o.length) throw new Error('마무리에서 끊긴 곳: ' + o.map(q => q.net).join(' ')); } console.log('꿰맨 접지 비아', n, '줄인 뜬 끝', gone); fs.writeFileSync(out, JSON.stringify(e)); fs.writeFileSync(out.replace('.edm', '.fills'), JSON.stringify(fills));

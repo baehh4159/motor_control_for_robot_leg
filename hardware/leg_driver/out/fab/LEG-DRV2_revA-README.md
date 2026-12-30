@@ -1,6 +1,6 @@
 # Two-motor FOC driver for a one-leg robot 제조 파일
 
-Rev A · 2026-12-30T17:09:27+00:00 · 회로 스튜디오
+Rev A · 2026-12-30T23:54:32+00:00 · 회로 스튜디오
 
 제작 전 검사: 의도하지 않은 합선 0, 끊긴 넷 0. 션트 감지선 넷 타이 12개(NT1~NT12)는 일부러 이은 곳입니다.
 
@@ -13,7 +13,7 @@ Rev A · 2026-12-30T17:09:27+00:00 · 회로 스튜디오
 | 두께 | 1.6 mm |
 | 최소 선폭 / 규칙 간격 | 0.2 / 0.2 mm (한계 0.09 / 0.09) |
 | 최소 홀 | 0.3 mm (한계 0.15), 종횡비 5.3:1 |
-| 홀 | 878개 (비아 813, 슬롯 0) |
+| 홀 | 851개 (비아 786, 슬롯 0) |
 | 비아 | 솔더마스크로 덮음 |
 | 실장 | 윗면 178, 아랫면 0 (SMD 165, 홀 13), 미실장 13: C51, C52, C53, C71, C72, C73, R20, R21, R22, R33, R34, R35, R36 |
 | BOM | 109항목 |
@@ -45,7 +45,7 @@ Rev A · 2026-12-30T17:09:27+00:00 · 회로 스튜디오
 - `LEG-DRV2_revA-F_Silkscreen.gto` 실크 윗면
 - `LEG-DRV2_revA-B_Silkscreen.gbo` 실크 아랫면
 - `LEG-DRV2_revA-Edge_Cuts.gm1` 기판 외곽
-- `LEG-DRV2_revA-PTH.drl` 드릴 도금 875홀
+- `LEG-DRV2_revA-PTH.drl` 드릴 도금 848홀
 - `LEG-DRV2_revA-NPTH.drl` 드릴 비도금 3홀
 - `LEG-DRV2_revA-job.gbrjob` 거버 작업 파일 (적층, 파일 목록)
 - `LEG-DRV2_revA-BOM.csv` BOM 109항목
