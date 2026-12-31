@@ -4,7 +4,7 @@
 import json, sys, numpy as np
 from scipy.sparse import lil_matrix, csr_matrix
 from scipy.sparse.linalg import spsolve
-e = json.load(open('design/leg_driver_pcb.edm.json')); f = json.load(open('design/leg_driver_pcb.fills.json')); W, H = 100, 90
+SRC = next((a for a in sys.argv[1:] if a.endswith('.edm.json')), 'design/leg_driver_pcb.edm.json'); e = json.load(open(SRC)); f = json.load(open(SRC.replace('.edm', '.fills'))); W, H = 100, 90
 def inside(p, X, Y):
     r = np.zeros(X.shape, bool); x, y = p[0::2], p[1::2]; n = len(x); j = n - 1
     for i in range(n):
@@ -47,9 +47,9 @@ def solve(I, V, Ta, plate, motors=2):
             if plate:
                 pad = 51 < Y[i, j] < 69; gp = (3 / 3e-3 if pad else 0.03 / 3e-3) * a; n2 = n + N; A[n, n] += gp; A[n2, n2] += gp; A[n, n2] -= gp; A[n2, n] -= gp; G = h * a * 1.3; A[n2, n2] += G; b[n2] += G * Ta
     t = spsolve(csr_matrix(A), b); tb = t[:N].reshape(H, W); fets = [r for r in P if r[0] == 'Q' and r != 'Q1']; Rloc = 3.0   # 접합-케이스 0.8 + 격자보다 작은 곳의 퍼짐 약 2 K/W
-    tj = max(tb[P[r][1]].mean() + Rloc * P[r][0] for r in fets); td = max(tb[P[r][1]].mean() + 3 * P[r][0] for r in ('U7', 'U8')); return sum(p[0] for p in P.values()), P[fets[0]][0], tj, td, tb.max(), tb
+    tj = max(tb[P[r][1]].mean() + Rloc * P[r][0] for r in fets); td = max(tb[P[r][1]].mean() + 3 * P[r][0] for r in ('U7', 'U8')); return sum(p[0] for p in P.values()), P[fets[0]][0], tj, td, tb[P['U6'][1]].mean(), tb
 if __name__ == '__main__':
-    print('  I[Arms] V  판  전체W  FET W  Tj  DRV  (주위 25 C, 두 모터 동시, 계속)')
+    print('  I[Arms] V  판  전체W  FET W  Tj  DRV  MCU밑  (주위 25 C, 두 모터 동시, 계속)')
     for V in (24, 48):
-        for I in (3, 5, 7, 9):
-            for pl in (0, 1): s = solve(I, V, 25, pl); print(f'  {I:4} {V:4}  {"O" if pl else "X"} {s[0]:6.1f} {s[1]:6.2f} {s[2]:6.0f} {s[3]:5.0f}')
+        for I in ((9,) if 'quick' in sys.argv else (3, 5, 7, 9)):
+            for pl in (0, 1): s = solve(I, V, 25, pl); print(f'  {I:4} {V:4}  {"O" if pl else "X"} {s[0]:6.1f} {s[1]:6.2f} {s[2]:6.0f} {s[3]:5.0f} {s[4]:5.0f}')

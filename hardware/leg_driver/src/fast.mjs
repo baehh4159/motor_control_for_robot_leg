@@ -4,6 +4,8 @@ const { boardItems, gap, shape, polyFlat, inPoly } = await imp('route/shape.js')
 export const P = 0.1, O = 0.05; const CLR = 0.1995, RV = 0.28, RH = 0.15;
 const digital = /^(M[12]_(INH[ABC]|INL|IS[ABC]|CS|EN|NFAULT|TEMP|MTEMP|ENC_CS)|DRV_(SCK|MISO|MOSI)|ENC\w*|IO_J\w*|CAN_[TR]X|SW\w+|UART\w*|LED\w*|FOOT|BRAKE|VBUS)$/;
 const skip = /^(GND|VIN_RAW|BR_SW|BUCK_SW|M[12]_[ABC]|DRV2?_S[ABC])$/, quiet = /^(M[12]_IS[ABC]|3V3A|M[12]_M?TEMP|VBUS|BR_(REF|VSNS|OVP)|ENC\w*_NTC)$/, noisy = /^M[12]_(INH[ABC]|INL)$|SCK|MOSI|MISO/, loud = /^(DRV2?_(G[HL][ABC]|CP[HL])|M[12]_[ABC]|BUCK_SW|BR_SW|MO2?_SN\w*)$/;
+/** 바뀌는 데 1 us 보다 오래 걸리는 신호 */
+export const slow = /TEMP|_EN$|NFAULT|^LED|^L\d|VBUS|NTC|BRAKE|FOOT|NRST|^5V$|^3V3A$/;
 /** 배선기가 다룰 선: 잠기지 않은 신호 선 전부 */
 export const isFree = (t, pw) => (!t.lock || digital.test(t.net)) && !skip.test(t.net) && !pw.has(t.net);
 export function strip(e) { const pw = new Set(e.zones.filter(z => z.net).map(z => z.net)); e.copper.tracks = e.copper.tracks.filter(t => !isFree(t, pw)); e.copper.vias = e.copper.vias.filter(v => !isFree(v, pw)); return e; }
@@ -18,6 +20,8 @@ export function dump(e, file, { init = false, band = [] } = {}) {
   const F = fillZones(b), open = new Set(ratsnest(b, F).map(o => o.net)), N = {}; for (const s of B.items) { const A = s.lm & 1 ? near(s, CLR + 0.1) : [], K = s.lm & 8 ? near(s, CLR + 0.1) : [], V = near(s, CLR + RV); put(a[0], A); put(a[1], K); put(v, V); if (s.net && !skip.test(s.net) && open.has(s.net) && (s.lm & 9)) (N[s.net] ||= []).push([s, A, K, V]); }
   for (const h of B.holes) { put(v, cells(h, 0.255 + RH)); if (!h.plated) { const c = cells(h, 0.45); put(a[0], c); put(a[1], c); } }
   for (const z of e.zones) if (z.net && z.net !== 'GND') { const s = shape(polyFlat(z.poly), 0, true), L = [].concat(z.l), hot = loud.test(z.net); for (const [l, k] of [['F.Cu', 0], ['B.Cu', 1]]) if (L.includes(l)) { const c = cells(s, 0.2); put(a[k], c); put(v, c); if (hot) put(sn[k], cells(s, 0.6)); } }
+  // 3층 전원 면의 경계: 뒷면 선이 넘으면 되돌아오는 전류의 길이 끊긴다. 넘지 못하게 막는다
+const EDGE = []; for (const z of e.zones) if (z.net && [].concat(z.l).includes('In2.Cu') && z.prio === 3) { const q = polyFlat(z.poly); for (let i = 0; i < q.length; i += 2) { const j = (i + 2) % q.length; EDGE.push(...cells(shape([q[i], q[i + 1], q[j], q[j + 1]], 0.1, false), 0.3)); } } put(a[1], EDGE); for (const n in N) if (slow.test(n)) for (const c of EDGE) N[n][0][2].push(c); // 느린 신호(온도, 켜기, 고장)는 되돌이 전류가 작아 넘어도 된다
   for (const s of B.items) if (s.k === 'track' && loud.test(s.net)) { const c = cells(s, 0.6); if (s.lm & 1) put(sn[0], c); if (s.lm & 8) put(sn[1], c); }
   for (const [x0, y0, x1, y1, r = 0.2] of band) put(v, cells(shape([x0, y0, x1, y1], r, false), 0.25 + RV)); // 안쪽 전원 띠의 가운데
   for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) if (Math.min(x + 0.5, y + 0.5, NX - x - 0.5, NY - y - 0.5) * P < 0.65) { const i = y * NX + x; v[i]++; a[0][i]++; a[1][i]++; }

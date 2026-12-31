@@ -48,6 +48,10 @@
 1nF,C83,C0805,,1,,,,Block=IO; Dielectric=C0G; Rating=100V
 10nF,C84,C0402,,1,,,,Block=SNS; Dielectric=X7R; Rating=50V
 100nF,"C85,C86",C0402,,2,,,,Block=SNS; Dielectric=X7R; Rating=16V
+10nF,"C87,C89,C91",C0603,,3,,,,Block=LC; Dielectric=X7R; Rating=100V
+1nF,"C88,C90,C92",C0402,,3,,,,Block=LC; Dielectric=C0G; Rating=50V
+10nF,"C93,C95,C97",C0603,,3,,,,Block=LC2; Dielectric=X7R; Rating=100V
+1nF,"C94,C96,C98",C0402,,3,,,,Block=LC2; Dielectric=C0G; Rating=50V
 SMBJ51CA,D1,SMB,,1,SMBJ51CA,Littelfuse,,Block=IN; Vclamp=82.4V; Vrwm=51V
 BAT54C,D2,SOT23,,1,BAT54C,Nexperia,,Block=BR
 SS510C 100V 5A,D3,SMC,,1,SS510C,,,Block=BR; Spec=Schottky 100V 5A SMC

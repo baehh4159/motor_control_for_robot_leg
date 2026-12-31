@@ -17,6 +17,9 @@ patched('drive.js', '_drive80.js', [
   [".tap('U.VREF', p.rail, 200).net(p.rail, 'U.VREF')", ".def_('3V3A', 'power', 3.3).tap('U.VREF', '3V3A', 200).net('3V3A', 'U.VREF')"], [".bank([['CR', 100e-9, 16]], p.rail", ".bank([['CR', 100e-9, 16]], '3V3A'"],
   ['3 x 53 nC', '3 x 62 nC'], ['p.i * 3.96e-3', 'p.i * 7.38e-3'], ['x 2.2 mohm x 1.8', 'x 4.1 mohm x 1.8'], ['60 V N-FET 6개', '80 V N-FET 6개'],
   ["'CAPPOL_D10', '470uF', X, y, { Rating: Math.max(35, vRate(p.vm, 1.5)) + 'V'", "'CAPPOL_D10', '220uF', X, y, { Rating: '63V'"],
+  // VDRAIN 은 VM 핀에 묶지 않고 위쪽 FET 드레인에서 켈빈으로 가져온다(TI BOOSTXL-DRV8323RS 의 NT1 과 같다). 넷 타이는 custom.mjs 의 loopcaps 에 있다
+  ["k.w('U.VM', [x - 200, Y('VM')])", "k.w('U.VM', [x - 1000, Y('VM')])"], [".pwr(p.railM, x - 200, Y('VM'), 180)", ".pwr(p.railM, x - 1000, Y('VM'), 180)"],
+  [".w('U.VDRAIN', [x - 100, Y('VDRAIN')], [x - 100, Y('VM')])", ".w('U.VDRAIN', [x - 700, Y('VDRAIN')]).lab(k.n('VDRAIN'), x - 700, Y('VDRAIN')).net(k.n('VDRAIN'), 'U.VDRAIN')"], [".net(p.railM, 'U.VM U.VDRAIN')", ".net(p.railM, 'U.VM')"],
   ['회생으로 전원 전압이 60 V 를 넘지 않는지 확인하세요', '회생은 보드의 제동 회로가 53 V 에서 받아 냅니다'],
 ]);
 patched('power.js', '_power80.js', [

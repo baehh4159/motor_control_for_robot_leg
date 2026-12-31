@@ -1,9 +1,9 @@
 (kicad_sch
   (version 20230121)
   (generator circuit_studio)
-  (uuid 3a400d2b-40a3-4e3e-ac7c-c97435352e0e)
+  (uuid 779abcc6-1f00-4f81-a66f-80e4423230be)
   (paper "User" 297 210)
-  (title_block (title "Two-motor FOC driver for a one-leg robot") (date "") (rev "A"))
+  (title_block (title "Two-motor FOC driver for a one-leg robot") (date "") (rev "v3"))
   (lib_symbols)
   (sheet
     (at 25 30)
@@ -11,7 +11,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 2ef74a30-afe8-43d2-a5a7-18c2adde1031)
+    (uuid f5dcb5e7-b955-4f4d-a083-c7c8688ee604)
     (property "Sheetname" "01_POWER"
       (at 25 29.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -21,7 +21,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "2")))
+      (project "LEG-DRV2" (path "/779abcc6-1f00-4f81-a66f-80e4423230be" (page "2")))
     )
   )
   (sheet
@@ -30,7 +30,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 2ef74a30-9396-4555-af88-b82c38731084)
+    (uuid f5dcb5e7-c8c7-4a66-abeb-ab1ab19462f4)
     (property "Sheetname" "02_MCU"
       (at 90 29.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -40,7 +40,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "3")))
+      (project "LEG-DRV2" (path "/779abcc6-1f00-4f81-a66f-80e4423230be" (page "3")))
     )
   )
   (sheet
@@ -49,7 +49,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 2ef74a30-3fc5-4af0-a070-5f9422d1ed3f)
+    (uuid f5dcb5e7-0e2d-4cab-a5ab-114de35f63df)
     (property "Sheetname" "03_MOTOR1_HIP"
       (at 155 29.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -59,7 +59,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "4")))
+      (project "LEG-DRV2" (path "/779abcc6-1f00-4f81-a66f-80e4423230be" (page "4")))
     )
   )
   (sheet
@@ -68,7 +68,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 2ef74a30-160d-4c73-a313-eeb819a1d2be)
+    (uuid f5dcb5e7-939d-4aec-af63-b9e359d79944)
     (property "Sheetname" "04_MOTOR2_KNEE"
       (at 220 29.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -78,7 +78,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "5")))
+      (project "LEG-DRV2" (path "/779abcc6-1f00-4f81-a66f-80e4423230be" (page "5")))
     )
   )
   (sheet
@@ -87,7 +87,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 2ef74a30-b3ec-40ae-a0ef-e92b241adb96)
+    (uuid f5dcb5e7-4171-4fb1-ab44-8e8737976e56)
     (property "Sheetname" "05_IO"
       (at 25 69.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -97,7 +97,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "6")))
+      (project "LEG-DRV2" (path "/779abcc6-1f00-4f81-a66f-80e4423230be" (page "6")))
     )
   )
   (sheet
@@ -106,7 +106,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 2ef74a30-47ae-4f91-aa05-42033629a01d)
+    (uuid f5dcb5e7-d7ff-497a-a932-da5a631f91fa)
     (property "Sheetname" "06_BRAKE"
       (at 90 69.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -116,7 +116,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "7")))
+      (project "LEG-DRV2" (path "/779abcc6-1f00-4f81-a66f-80e4423230be" (page "7")))
     )
   )
   (sheet_instances (path "/" (page "1")))

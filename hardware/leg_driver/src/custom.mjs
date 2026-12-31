@@ -114,3 +114,12 @@ export const isense = { id: 'isense', tag: 'ISF', title: 'CURRENT SENSE FILTER (
     k.r('R' + i, 330, X, y, { rot: 90, lab: 't' }).w([X - 700, y], `R${i}.1`).port(n, X - 700, y, 180, 'in').w(`R${i}.2`, [X + 900, y]).port(n + 'F', X + 900, y, 0, 'out').cap('C' + i, 220e-12, 50, X + 500, y - 300, { lab: 'r' }).w(`C${i}.1`, [X + 500, y]).gnd(X + 500, y - 500).net(n, `R${i}.1`).net(n + 'F', `R${i}.2 C${i}.1`).net('GND', `C${i}.2`); }
   k.basis('330R + 220pF: 2.2 MHz corner, settles to 0.1 % in 0.5 us. Sample at the PWM centre (all low-side FETs on).');
 } };
+
+/** TI BOOSTXL-DRV8323RS 에서 가져온 것: 상마다 위쪽 드레인과 아래쪽 소스 사이 10 nF(션트를 지나지 않는 가장 짧은 스위칭 고리), 감지 입력 1 nF, VDRAIN 켈빈 */
+export const loopcaps = { id: 'loopcaps', tag: 'LC', title: 'SWITCHING LOOP + KELVIN SENSE PARTS', params: {}, fps, draw(k, p) { k.def_('VM', 'power', 48); const q = p.pre;
+  ['A', 'B', 'C'].forEach((h, i) => { const X = 1500 * i, s = `${q}_S${h}`, sp = `${q}_SP${h}`, sn = `${q}_SN${h}`;
+    k.cap('CX' + h, 10e-9, 100, X, 0, { lab: 'r' }).pwr('VM', X, 200).w(`CX${h}.1`, [X, 200]).w(`CX${h}.2`, [X, -400], [X + 400, -400]).lab(s, X, -400).net('VM', `CX${h}.1`).net(s, `CX${h}.2`);
+    k.cap('CF' + h, 1e-9, 50, X, -1400, { size: '0402', lab: 'r' }).w(`CF${h}.1`, [X, -1000], [X + 400, -1000]).lab(sp, X, -1000).w(`CF${h}.2`, [X, -1800], [X + 400, -1800]).lab(sn, X, -1800).net(sp, `CF${h}.1`).net(sn, `CF${h}.2`); });
+  k.part('NT', N, 'NET-TIE closed', 4900, 0, { rot: 90 }); const L = k.at('NT.1'), R = k.at('NT.2'), [a, b] = L[0] < R[0] ? ['NT.1', 'NT.2'] : ['NT.2', 'NT.1'], xa = Math.min(L[0], R[0]), xb = Math.max(L[0], R[0]); k.w(a, [xa - 200, L[1]]).pwr('VM', xa - 200, L[1]).w(b, [xb + 700, L[1]]).lab(q + '_VDRAIN', xb + 100, L[1]).net('VM', a).net(q + '_VDRAIN', b);
+  k.basis('CX: closes the commutation loop at the FETs without passing the shunt. CF: 1 nF at the DRV8323 sense pins.').basis('NT: VDRAIN is sensed at the phase A high-side drain, so VDS monitoring does not see the VM plane drop.');
+} };

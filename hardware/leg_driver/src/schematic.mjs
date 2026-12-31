@@ -3,7 +3,7 @@ import fs from 'node:fs'; import { imp, place } from './engine.mjs'; import * as
 const { newEdm } = await imp('core/edm.js'), { apply } = await imp('core/ops.js'), { runErc } = await imp('core/erc.js');
 const e = newEdm('LEG-DRV2'), out = process.argv[2] || new URL('../design/leg_driver.edm.json', import.meta.url).pathname;
 const run = ops => { const r = apply(e, ops); if (!r.ok) throw new Error(JSON.stringify(r.errors).slice(0, 900)); return r; };
-run([{ op: 'meta.set', name: 'LEG-DRV2', title: 'Two-motor FOC driver for a one-leg robot', rev: 'A' }]);
+run([{ op: 'meta.set', name: 'LEG-DRV2', title: 'Two-motor FOC driver for a one-leg robot', rev: 'v3' }]);
 for (const id of e.sheets.map(s => s.id)) run([{ op: 'sheet.del', sheet: id, force: true }]);
 const SH = [['s1', '01_POWER', 'POWER  INPUT  BRAKE', 'A3'], ['s2', '02_MCU', 'MCU  STM32G474RET6', 'A3'], ['s3', '03_MOTOR1_HIP', 'MOTOR 1  HIP', 'A3'], ['s4', '04_MOTOR2_KNEE', 'MOTOR 2  KNEE', 'A3'], ['s5', '05_IO', 'SENSORS  CAN  DEBUG', 'A2'], ['s6', '06_BRAKE', 'REGENERATIVE BRAKE', 'A3']];
 run(SH.map(([id, name, title, size]) => ({ op: 'sheet.add', id, name, title, size })));
@@ -36,6 +36,7 @@ for (const [i, s] of [[1, 's3'], [2, 's4']]) {
 }
 await add('CAN', 's5', 'can', { phy: '3.3V', rate: 5, conn: 'none', stb: 'gnd', term: 'split' });
 await add('IO', 's5', C.io); await add('SNS', 's5', C.sense);
+for (const [i, s] of [[1, 's3'], [2, 's4']]) await add(`M${i}LC`, s, C.loopcaps, { pre: i === 1 ? 'DRV' : 'DRV2' });
 // DRV8323 의 SDO 풀업은 두 칩이 한 버스를 쓰므로 하나만 단다
 run([{ op: 'part.set', ref: info.M2.refs.RSO, dnp: true }]);
 const erc = runErc(e); const L = Array.isArray(erc) ? erc : erc.items || erc.list || erc.issues;

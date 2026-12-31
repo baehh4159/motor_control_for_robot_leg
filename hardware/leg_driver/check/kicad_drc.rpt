@@ -1,685 +1,760 @@
 ** Drc report for out/kicad/LEG-DRV2.kicad_pcb **
-** Created on 2026-12-31 00:49:35 **
+** Created on 2026-12-31 01:51:42 **
 
-** Found 178 DRC violations **
+** Found 198 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(76.3078 mm, 116.7600 mm): Line on F.Silkscreen
-    @(76.2000 mm, 117.2500 mm): Reference 'U1'
+    @(104.6200 mm, 64.4000 mm): PCB Text '-' on F.Silkscreen
+    @(104.8625 mm, 64.3500 mm): Footprint Text '-' of J1
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.6400 mm, 86.9200 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.6400 mm, 51.7380 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.6800 mm, 86.9200 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.0410 mm, 51.7890 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.7200 mm, 86.9210 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.9610 mm, 51.7760 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.7600 mm, 86.9220 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.0010 mm, 51.7820 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.8400 mm, 86.9250 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.7200 mm, 51.7460 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.8800 mm, 86.9270 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.0810 mm, 51.7960 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.8000 mm, 86.9230 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.1210 mm, 51.8030 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.6000 mm, 86.9200 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.2810 mm, 51.8350 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.9200 mm, 86.9300 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.1610 mm, 51.8100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(56.9600 mm, 86.9320 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.2010 mm, 51.8180 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.5610 mm, 87.0100 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.2410 mm, 51.8260 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.2400 mm, 86.9600 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.3210 mm, 51.8440 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.0400 mm, 86.9380 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.9210 mm, 51.7700 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.0800 mm, 86.9420 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.8400 mm, 51.7600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.0000 mm, 86.9350 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.6800 mm, 51.7420 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.1200 mm, 86.9460 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.8800 mm, 51.7650 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.2800 mm, 86.9650 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.7600 mm, 51.7500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.1600 mm, 86.9500 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(113.8000 mm, 51.7550 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.2000 mm, 86.9550 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
+    @(114.3610 mm, 51.8530 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.6810 mm, 87.0350 mm): Line on F.Silkscreen
+    @(113.2400 mm, 51.7200 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.5210 mm, 87.0030 mm): Line on F.Silkscreen
+    @(113.2800 mm, 51.7200 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.3210 mm, 86.9700 mm): Line on F.Silkscreen
+    @(113.3200 mm, 51.7210 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.4410 mm, 86.9890 mm): Line on F.Silkscreen
+    @(113.3600 mm, 51.7220 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.3610 mm, 86.9760 mm): Line on F.Silkscreen
+    @(113.4400 mm, 51.7250 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.4010 mm, 86.9820 mm): Line on F.Silkscreen
+    @(113.4000 mm, 51.7230 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.4810 mm, 86.9960 mm): Line on F.Silkscreen
+    @(113.2000 mm, 51.7200 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.6010 mm, 87.0180 mm): Line on F.Silkscreen
+    @(113.5200 mm, 51.7300 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.6410 mm, 87.0260 mm): Line on F.Silkscreen
+    @(113.6000 mm, 51.7350 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(56.6000 mm, 92.0000 mm): Reference 'C63'
-    @(57.7210 mm, 87.0440 mm): Line on F.Silkscreen
+    @(113.4800 mm, 51.7270 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(143.8800 mm, 89.1200 mm): Line on F.Silkscreen
+    @(113.5600 mm, 51.7320 mm): Line on F.Silkscreen
+    @(113.2000 mm, 56.8000 mm): Reference 'C44'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(143.9200 mm, 89.1210 mm): Line on F.Silkscreen
+    @(93.8625 mm, 64.3500 mm): Footprint Text '+' of J1
+    @(94.0200 mm, 64.4000 mm): PCB Text '+' on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(143.9600 mm, 89.1220 mm): Line on F.Silkscreen
+    @(108.5600 mm, 134.7900 mm): Line on F.Silkscreen
+    @(95.5900 mm, 134.9500 mm): PCB Text 'CS' on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.0400 mm, 89.1250 mm): Line on F.Silkscreen
+    @(108.5600 mm, 134.7900 mm): Line on F.Silkscreen
+    @(97.5900 mm, 134.9500 mm): PCB Text 'CK' on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.0800 mm, 89.1270 mm): Line on F.Silkscreen
+    @(147.0000 mm, 76.3000 mm): Reference 'NT13'
+    @(146.1700 mm, 71.6000 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.0000 mm, 89.1230 mm): Line on F.Silkscreen
+    @(144.0400 mm, 90.9200 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(143.8400 mm, 89.1200 mm): Line on F.Silkscreen
+    @(144.0800 mm, 90.9200 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(143.8000 mm, 89.1200 mm): Line on F.Silkscreen
+    @(144.1200 mm, 90.9210 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.1200 mm, 89.1300 mm): Line on F.Silkscreen
+    @(144.1600 mm, 90.9220 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.2000 mm, 89.1350 mm): Line on F.Silkscreen
+    @(144.2400 mm, 90.9250 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.1600 mm, 89.1320 mm): Line on F.Silkscreen
+    @(144.2800 mm, 90.9270 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.7210 mm, 89.2030 mm): Line on F.Silkscreen
+    @(144.2000 mm, 90.9230 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.5210 mm, 89.1700 mm): Line on F.Silkscreen
+    @(144.0000 mm, 90.9200 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.6410 mm, 89.1890 mm): Line on F.Silkscreen
+    @(144.4400 mm, 90.9380 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.5610 mm, 89.1760 mm): Line on F.Silkscreen
+    @(144.3200 mm, 90.9300 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.6010 mm, 89.1820 mm): Line on F.Silkscreen
+    @(144.4800 mm, 90.9420 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.6810 mm, 89.1960 mm): Line on F.Silkscreen
+    @(144.4000 mm, 90.9350 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.4400 mm, 89.1600 mm): Line on F.Silkscreen
+    @(144.3600 mm, 90.9320 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.4800 mm, 89.1650 mm): Line on F.Silkscreen
+    @(144.6400 mm, 90.9600 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.7610 mm, 89.2100 mm): Line on F.Silkscreen
+    @(144.5200 mm, 90.9460 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.3200 mm, 89.1460 mm): Line on F.Silkscreen
+    @(144.6800 mm, 90.9650 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.3600 mm, 89.1500 mm): Line on F.Silkscreen
+    @(144.5600 mm, 90.9500 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.4000 mm, 89.1550 mm): Line on F.Silkscreen
+    @(144.6000 mm, 90.9550 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.2400 mm, 89.1380 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(144.9210 mm, 91.0030 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.2800 mm, 89.1420 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(145.0810 mm, 91.0350 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.8810 mm, 89.2350 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(144.8810 mm, 90.9960 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.8010 mm, 89.2180 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(144.9610 mm, 91.0100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.8410 mm, 89.2260 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(145.0010 mm, 91.0180 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.8000 mm, 94.2000 mm): Reference 'C43'
-    @(144.9210 mm, 89.2440 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(145.0410 mm, 91.0260 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(108.0922 mm, 100.0600 mm): Line on F.Silkscreen
-    @(108.2000 mm, 100.6100 mm): Reference 'C30'
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(145.1210 mm, 91.0440 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.0800 mm, 89.1200 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(144.8410 mm, 90.9890 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.1200 mm, 89.1210 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(144.8010 mm, 90.9820 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.1600 mm, 89.1220 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(144.7610 mm, 90.9760 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.2000 mm, 89.1230 mm): Line on F.Silkscreen
+    @(99.2800 mm, 109.7000 mm): Reference 'C26'
+    @(99.8536 mm, 110.1700 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.2400 mm, 89.1250 mm): Line on F.Silkscreen
+    @(97.3000 mm, 113.7100 mm): Reference 'C35'
+    @(97.1922 mm, 113.1600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.2800 mm, 89.1270 mm): Line on F.Silkscreen
+    @(86.1000 mm, 125.1100 mm): Reference 'C28'
+    @(85.9922 mm, 124.5600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.0400 mm, 89.1200 mm): Line on F.Silkscreen
+    @(87.8700 mm, 118.5000 mm): Reference 'C30'
+    @(88.1000 mm, 119.4000 mm): Reference 'R9'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.0000 mm, 89.1200 mm): Line on F.Silkscreen
+    @(91.6700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
+    @(92.2000 mm, 134.5900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.3200 mm, 89.1300 mm): Line on F.Silkscreen
+    @(91.6700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
+    @(92.2000 mm, 134.7900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.4000 mm, 89.1350 mm): Line on F.Silkscreen
+    @(91.6700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
+    @(92.2000 mm, 134.6900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.3600 mm, 89.1320 mm): Line on F.Silkscreen
+    @(91.6700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
+    @(91.9000 mm, 134.5900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.9610 mm, 89.2100 mm): Line on F.Silkscreen
+    @(91.6700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
+    @(92.8922 mm, 133.8600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(134.0010 mm, 89.2180 mm): Line on F.Silkscreen
+    @(84.5200 mm, 134.5400 mm): PCB Text 'G' on F.Silkscreen
+    @(85.0000 mm, 133.5600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.9210 mm, 89.2030 mm): Line on F.Silkscreen
+    @(84.5200 mm, 134.5400 mm): PCB Text 'G' on F.Silkscreen
+    @(85.0000 mm, 133.5600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.8410 mm, 89.1890 mm): Line on F.Silkscreen
+    @(81.7350 mm, 120.9850 mm): Line on F.Silkscreen
+    @(81.0000 mm, 121.4300 mm): Reference 'D10'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(134.0410 mm, 89.2260 mm): Line on F.Silkscreen
+    @(84.9000 mm, 119.6600 mm): Reference 'C18'
+    @(84.8000 mm, 120.0500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.8810 mm, 89.1960 mm): Line on F.Silkscreen
+    @(79.0000 mm, 119.4100 mm): Reference 'C81'
+    @(79.1078 mm, 118.8600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.7210 mm, 89.1700 mm): Line on F.Silkscreen
+    @(80.2650 mm, 118.7000 mm): Line on F.Silkscreen
+    @(81.0000 mm, 121.4300 mm): Reference 'D10'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.6400 mm, 89.1600 mm): Line on F.Silkscreen
+    @(80.5000 mm, 115.8200 mm): Reference 'D8'
+    @(81.9850 mm, 116.2650 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.7610 mm, 89.1760 mm): Line on F.Silkscreen
+    @(81.0000 mm, 121.4300 mm): Reference 'D10'
+    @(80.2650 mm, 120.9850 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.4400 mm, 89.1380 mm): Line on F.Silkscreen
+    @(72.1700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
+    @(72.6078 mm, 133.8600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.4800 mm, 89.1420 mm): Line on F.Silkscreen
+    @(72.4000 mm, 134.5900 mm): Line on F.Silkscreen
+    @(72.1700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.5200 mm, 89.1460 mm): Line on F.Silkscreen
+    @(72.7000 mm, 134.7900 mm): Line on F.Silkscreen
+    @(72.1700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.5600 mm, 89.1500 mm): Line on F.Silkscreen
+    @(89.0600 mm, 134.7900 mm): Line on F.Silkscreen
+    @(74.6600 mm, 134.8000 mm): PCB Text 'G' on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.6000 mm, 89.1550 mm): Line on F.Silkscreen
+    @(144.0000 mm, 96.0000 mm): Reference 'C43'
+    @(144.7210 mm, 90.9700 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.8010 mm, 89.1820 mm): Line on F.Silkscreen
+    @(72.1700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
+    @(72.7000 mm, 134.6900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(133.6800 mm, 89.1650 mm): Line on F.Silkscreen
+    @(72.1700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
+    @(72.7000 mm, 134.5900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(106.7400 mm, 108.6000 mm): Reference 'D8'
-    @(107.4650 mm, 107.1150 mm): Line on F.Silkscreen
+    @(66.6600 mm, 134.8000 mm): PCB Text 'S' on F.Silkscreen
+    @(69.0600 mm, 134.7900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(110.7000 mm, 108.9800 mm): Reference 'D10'
-    @(109.9000 mm, 108.5350 mm): Line on F.Silkscreen
+    @(92.0000 mm, 76.3000 mm): Reference 'NT14'
+    @(91.1700 mm, 71.6000 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(111.1300 mm, 106.1000 mm): Reference 'D9'
-    @(110.6850 mm, 106.8350 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(86.8400 mm, 51.7200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(111.4000 mm, 104.8500 mm): Reference 'Y1'
-    @(109.7500 mm, 104.3000 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(86.8800 mm, 51.7200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(114.1000 mm, 108.7200 mm): Reference 'R57'
-    @(113.9464 mm, 108.1800 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(86.9200 mm, 51.7210 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(104.5000 mm, 92.5100 mm): Reference 'C81'
-    @(104.3922 mm, 91.9600 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(86.8000 mm, 51.7200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(92.4000 mm, 104.7100 mm): Reference 'C21'
-    @(92.5078 mm, 104.1600 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(86.9600 mm, 51.7220 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(90.0400 mm, 56.1000 mm): PCB Text 'CK' on F.Silkscreen
-    @(82.5400 mm, 55.5100 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.0000 mm, 51.7230 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(99.5600 mm, 63.1000 mm): Reference 'R24'
-    @(99.1464 mm, 62.5800 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.0400 mm, 51.7250 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(111.2400 mm, 56.1000 mm): PCB Text 'MI' on F.Silkscreen
-    @(101.7400 mm, 55.5100 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.0800 mm, 51.7270 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(103.8000 mm, 65.4200 mm): Reference 'R25'
-    @(103.9536 mm, 64.8800 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.9610 mm, 51.8530 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(100.7200 mm, 62.9464 mm): Line on F.Silkscreen
-    @(99.5600 mm, 63.1000 mm): Reference 'R24'
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.8010 mm, 51.8180 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(101.6000 mm, 65.8200 mm): Reference 'R39'
-    @(101.4464 mm, 65.2800 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.8410 mm, 51.8260 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(134.0810 mm, 89.2350 mm): Line on F.Silkscreen
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.9210 mm, 51.8440 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(134.1610 mm, 89.2530 mm): Line on F.Silkscreen
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.7210 mm, 51.8030 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(133.0000 mm, 94.2000 mm): Reference 'C44'
-    @(134.1210 mm, 89.2440 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.8810 mm, 51.8350 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.4400 mm, 86.9200 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.5210 mm, 51.7700 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.4000 mm, 86.9200 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.7610 mm, 51.8100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.4800 mm, 86.9200 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.4400 mm, 51.7600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.5200 mm, 86.9210 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.6410 mm, 51.7890 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.5600 mm, 86.9220 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.5610 mm, 51.7760 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.6000 mm, 86.9230 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.6010 mm, 51.7820 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.6400 mm, 86.9250 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.6810 mm, 51.7960 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.6800 mm, 86.9270 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.4800 mm, 51.7650 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.8800 mm, 86.9420 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.2400 mm, 51.7380 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.9200 mm, 86.9460 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.2800 mm, 51.7420 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.1210 mm, 86.9700 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.3200 mm, 51.7460 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.2410 mm, 86.9890 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.3600 mm, 51.7500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.1610 mm, 86.9760 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.4000 mm, 51.7550 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.2010 mm, 86.9820 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.1200 mm, 51.7300 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.0400 mm, 86.9600 mm): Line on F.Silkscreen
+    @(86.8000 mm, 56.8000 mm): Reference 'C64'
+    @(87.1600 mm, 51.7320 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.0800 mm, 86.9650 mm): Line on F.Silkscreen
+    @(88.5000 mm, 103.4100 mm): Reference 'C84'
+    @(88.6078 mm, 102.8600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.9600 mm, 86.9500 mm): Line on F.Silkscreen
+    @(99.8536 mm, 113.9300 mm): Line on F.Silkscreen
+    @(99.7000 mm, 114.4700 mm): Reference 'R13'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.0000 mm, 86.9550 mm): Line on F.Silkscreen
+    @(101.5000 mm, 116.4200 mm): Reference 'R28'
+    @(101.3464 mm, 115.8800 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.8400 mm, 86.9380 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.5400 mm, 90.9200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(68.3610 mm, 87.0100 mm): Line on F.Silkscreen
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.5000 mm, 90.9200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(68.4010 mm, 87.0180 mm): Line on F.Silkscreen
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.5800 mm, 90.9200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(68.4410 mm, 87.0260 mm): Line on F.Silkscreen
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.6200 mm, 90.9210 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(68.5210 mm, 87.0440 mm): Line on F.Silkscreen
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.6600 mm, 90.9220 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.7200 mm, 86.9300 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.7000 mm, 90.9230 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(67.7600 mm, 86.9320 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.7400 mm, 90.9250 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.2810 mm, 86.9960 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.7800 mm, 90.9270 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.3210 mm, 87.0030 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.8200 mm, 90.9300 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.4810 mm, 87.0350 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.8600 mm, 90.9320 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(67.4000 mm, 92.0000 mm): Reference 'C64'
-    @(68.5610 mm, 87.0530 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.5810 mm, 91.0350 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(100.2500 mm, 88.0700 mm): Reference 'R11'
-    @(100.1000 mm, 87.7900 mm): Reference 'C26'
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.4610 mm, 91.0100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(100.1000 mm, 87.7900 mm): Reference 'C26'
-    @(100.2000 mm, 86.9000 mm): Reference 'C27'
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.3410 mm, 90.9890 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(100.2000 mm, 86.9000 mm): Reference 'C27'
-    @(99.8922 mm, 86.3600 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.5410 mm, 91.0260 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(93.9000 mm, 92.5100 mm): Reference 'C56'
-    @(94.0078 mm, 91.9600 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.3810 mm, 90.9960 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(104.0000 mm, 88.1100 mm): Reference 'C76'
-    @(104.1078 mm, 87.5600 mm): Line on F.Silkscreen
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.4210 mm, 91.0030 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.5010 mm, 91.0180 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.2610 mm, 90.9760 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.3010 mm, 90.9820 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.2210 mm, 90.9700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.0200 mm, 90.9460 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.1400 mm, 90.9600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.1800 mm, 90.9650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.0600 mm, 90.9500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.1000 mm, 90.9550 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.9800 mm, 90.9420 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.9400 mm, 90.9380 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(56.9000 mm, 90.9350 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(56.5000 mm, 96.0000 mm): Reference 'C63'
+    @(57.6210 mm, 91.0440 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(89.6200 mm, 127.1536 mm): Line on F.Silkscreen
+    @(88.5000 mm, 127.1200 mm): Reference 'R42'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(98.1900 mm, 86.0000 mm): Reference 'C85'
+    @(94.0200 mm, 64.4000 mm): PCB Text '+' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(61.2375 mm, 125.6500 mm): Footprint Text '-' of J1
+    @(91.6700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(78.4000 mm, 134.7000 mm): Arc on F.Silkscreen
+    @(72.1700 mm, 134.7700 mm): PCB Text '3V' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(133.9000 mm, 79.7000 mm): Reference 'NT1'
+    @(63.1900 mm, 132.5700 mm): PCB Text 'FOOT' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(133.9000 mm, 82.2000 mm): Reference 'NT2'
+    @(76.0000 mm, 132.6200 mm): PCB Text 'ENC2 KNEE' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(128.1000 mm, 79.7000 mm): Reference 'NT3'
+    @(134.0000 mm, 134.7000 mm): Arc on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(128.1000 mm, 82.2000 mm): Reference 'NT4'
+    @(136.9000 mm, 79.7000 mm): Reference 'NT1'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(107.9000 mm, 79.7000 mm): Reference 'NT5'
+    @(136.9000 mm, 82.2000 mm): Reference 'NT2'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(107.9000 mm, 82.2000 mm): Reference 'NT6'
+    @(131.1000 mm, 79.7000 mm): Reference 'NT3'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(84.9000 mm, 79.7000 mm): Reference 'NT7'
+    @(131.1000 mm, 82.2000 mm): Reference 'NT4'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(84.9000 mm, 82.2000 mm): Reference 'NT8'
+    @(110.9000 mm, 79.7000 mm): Reference 'NT5'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(79.1000 mm, 79.7000 mm): Reference 'NT9'
+    @(110.9000 mm, 82.2000 mm): Reference 'NT6'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(79.1000 mm, 82.2000 mm): Reference 'NT10'
+    @(81.9000 mm, 79.7000 mm): Reference 'NT7'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(58.9000 mm, 79.7000 mm): Reference 'NT11'
+    @(81.9000 mm, 82.2000 mm): Reference 'NT8'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(58.9000 mm, 82.2000 mm): Reference 'NT12'
+    @(76.1000 mm, 79.7000 mm): Reference 'NT9'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(76.2000 mm, 117.2500 mm): Reference 'U1'
-[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    @(76.1000 mm, 82.2000 mm): Reference 'NT10'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(55.9000 mm, 79.7000 mm): Reference 'NT11'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(55.9000 mm, 82.2000 mm): Reference 'NT12'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(146.1700 mm, 71.6000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.1700 mm, 71.6000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(97.9600 mm, 74.5600 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(98.4400 mm, 74.5600 mm): Line on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(136.9000 mm, 79.7000 mm): Reference 'NT1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(136.9000 mm, 82.2000 mm): Reference 'NT2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(131.1000 mm, 79.7000 mm): Reference 'NT3'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(131.1000 mm, 82.2000 mm): Reference 'NT4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(110.9000 mm, 79.7000 mm): Reference 'NT5'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(110.9000 mm, 82.2000 mm): Reference 'NT6'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(81.9000 mm, 79.7000 mm): Reference 'NT7'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(81.9000 mm, 82.2000 mm): Reference 'NT8'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(76.1000 mm, 79.7000 mm): Reference 'NT9'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(76.1000 mm, 82.2000 mm): Reference 'NT10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(55.9000 mm, 79.7000 mm): Reference 'NT11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(55.9000 mm, 82.2000 mm): Reference 'NT12'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(147.0000 mm, 76.3000 mm): Reference 'NT13'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(92.0000 mm, 76.3000 mm): Reference 'NT14'
+[lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
+    Local override; Severity: warning
+    @(54.0000 mm, 136.0000 mm): Footprint Hh1011
+[lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
+    Local override; Severity: warning
+    @(54.0000 mm, 54.0000 mm): Footprint Hh1012
+[lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
+    Local override; Severity: warning
+    @(146.0000 mm, 54.0000 mm): Footprint Hh1013
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
+    Rule: netclass 'Power'; Severity: error
+    @(-0.5000 mm, -0.2500 mm): Polygon on Top
+    @(108.3000 mm, 86.8000 mm): Zone [GND] on Top
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
+    Rule: netclass 'Power'; Severity: error
+    @(-0.5000 mm, -0.2500 mm): Polygon on Top
+    @(108.3000 mm, 86.8000 mm): Zone [GND] on Top
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
+    Rule: netclass 'Power'; Severity: error
+    @(-0.5000 mm, -0.2500 mm): Polygon on Top
+    @(108.3000 mm, 86.8000 mm): Zone [GND] on Top
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
+    Rule: netclass 'Power'; Severity: error
+    @(-0.5000 mm, -0.2500 mm): Polygon on Top
+    @(53.3000 mm, 86.8000 mm): Zone [GND] on Top
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
+    Rule: netclass 'Power'; Severity: error
+    @(-0.5000 mm, -0.2500 mm): Polygon on Top
+    @(53.3000 mm, 86.8000 mm): Zone [GND] on Top
+[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
+    Rule: netclass 'Power'; Severity: error
+    @(-0.5000 mm, -0.2500 mm): Polygon on Top
+    @(53.3000 mm, 86.8000 mm): Zone [GND] on Top
+[clearance]: Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)
     Local override; Severity: error
-    @(50.4000 mm, 139.6000 mm): Zone [GND] on Top
-    @(103.5200 mm, 87.2000 mm): Pad 2 [GND] of C76 on Top
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(90.0400 mm, 56.1000 mm): PCB Text 'CK' on F.Silkscreen
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(111.2400 mm, 56.1000 mm): PCB Text 'MI' on F.Silkscreen
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(133.9000 mm, 79.7000 mm): Reference 'NT1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(133.9000 mm, 82.2000 mm): Reference 'NT2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(128.1000 mm, 79.7000 mm): Reference 'NT3'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(128.1000 mm, 82.2000 mm): Reference 'NT4'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.9000 mm, 79.7000 mm): Reference 'NT5'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.9000 mm, 82.2000 mm): Reference 'NT6'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(84.9000 mm, 79.7000 mm): Reference 'NT7'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(84.9000 mm, 82.2000 mm): Reference 'NT8'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(79.1000 mm, 79.7000 mm): Reference 'NT9'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(79.1000 mm, 82.2000 mm): Reference 'NT10'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(58.9000 mm, 79.7000 mm): Reference 'NT11'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(58.9000 mm, 82.2000 mm): Reference 'NT12'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(100.2500 mm, 88.0700 mm): Reference 'R11'
-[lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
-    Local override; Severity: warning
-    @(54.0000 mm, 136.0000 mm): Footprint Hh957
-[lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
-    Local override; Severity: warning
-    @(54.0000 mm, 54.0000 mm): Footprint Hh958
-[lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
-    Local override; Severity: warning
-    @(146.0000 mm, 54.0000 mm): Footprint Hh959
-[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Power'; Severity: error
     @(-0.5000 mm, -0.2500 mm): Polygon on Top
-    @(105.0000 mm, 86.1500 mm): Zone [GND] on Top
-[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Power'; Severity: error
+    @(140.8000 mm, 80.9500 mm): Zone [VM] on Top
+[clearance]: Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)
+    Local override; Severity: error
     @(-0.5000 mm, -0.2500 mm): Polygon on Top
-    @(105.0000 mm, 86.1500 mm): Zone [GND] on Top
-[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Power'; Severity: error
-    @(-0.5000 mm, -0.2500 mm): Polygon on Top
-    @(105.0000 mm, 86.1500 mm): Zone [GND] on Top
-[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Power'; Severity: error
-    @(-0.5000 mm, -0.2500 mm): Polygon on Top
-    @(50.4000 mm, 86.1500 mm): Zone [GND] on Top
-[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Power'; Severity: error
-    @(-0.5000 mm, -0.2500 mm): Polygon on Top
-    @(50.4000 mm, 86.1500 mm): Zone [GND] on Top
-[clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
-    Rule: netclass 'Power'; Severity: error
-    @(-0.5000 mm, -0.2500 mm): Polygon on Top
-    @(50.4000 mm, 86.1500 mm): Zone [GND] on Top
+    @(85.8000 mm, 80.9500 mm): Zone [VM] on Top
 
 ** Found 0 unconnected pads **
 

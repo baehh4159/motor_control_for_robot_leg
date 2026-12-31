@@ -806,5 +806,33 @@
   "pcb": [],
   "checks": [],
   "notes": []
+ },
+ "M1LC": {
+  "refs": {
+   "CXA": "C87",
+   "CFA": "C88",
+   "CXB": "C89",
+   "CFB": "C90",
+   "CXC": "C91",
+   "CFC": "C92",
+   "NT": "NT13"
+  },
+  "pcb": [],
+  "checks": [],
+  "notes": []
+ },
+ "M2LC": {
+  "refs": {
+   "CXA": "C93",
+   "CFA": "C94",
+   "CXB": "C95",
+   "CFB": "C96",
+   "CXC": "C97",
+   "CFC": "C98",
+   "NT": "NT14"
+  },
+  "pcb": [],
+  "checks": [],
+  "notes": []
  }
 }
