@@ -18,7 +18,8 @@ MN4004 두 개(엉덩이 M1, 무릎 M2)를 STM32G474 하나로 돌리는 보드.
 | 설계 의도, 비아와 선 하나하나의 까닭 | `docs/intent.md`, `check/intent.csv` |
 | KiCad, 알티움 | `out/kicad/`, `out/altium/` |
 | 방열 구조 | `docs/3_cooling.png`(단면, 조립 순서, 살 것), `mechanical/adapter_plate.dxf`(판), `mechanical/fan_duct.stl`(인쇄할 덕트), `out/3d/LEG-DRV2_v3_cooled_step.zip`(보드까지 조립한 STEP) |
-| MOSFET 비교 | `src/fet_select.py` → `check/fet_select.txt`(후보 11개의 손실과 온도. 바꾼다면 ISC019N08NM7 + 게이트 전류 120 mA) |
+| MOSFET 비교 | `src/fet_select.py` → `check/fet_select.txt`(후보 11개의 손실과 온도) |
+| 최적 조합 | `src/optimize_drive.py` → `check/optimize_drive.txt`(FET, 게이트 전류, PWM 방식을 튀는 전압과 전압 기울기 한계 안에서 탐색. 1위 ISC019N08NM7 170/280 mA, 값싼 대안 ISC025N08NM6 190/240 mA, 지금 FET 는 140/240 mA. 계산값) |
 | 검사 결과 | `check/kicad_drc.rpt`, `check/thermal.txt`, `check/cooling.txt`(방열판과 팬), `check/hot.txt`(부품마다 온도 여유), `check/neck.txt` |
 
 ## 버전
