@@ -1,1 +1,5 @@
 build/
+hardware/leg_driver/design/ref.edm.json
+hardware/leg_driver/design/stitched.edm.json
+hardware/leg_driver/design/prepared.edm.json
+__pycache__/

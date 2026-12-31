@@ -1,4 +1,4 @@
-# LEG-DRV2 rev A: 한 다리 로봇용 2모터 FOC 드라이버
+# LEG-DRV2 v2: 한 다리 로봇용 2모터 FOC 드라이버
 
 MN4004 두 개(엉덩이 M1, 무릎 M2)를 STM32G474 하나로 돌리는 보드. 100 x 90 mm, 4층, 바깥 구리 70 µm(2 oz), 안쪽 35 µm.
 
@@ -11,11 +11,26 @@ MN4004 두 개(엉덩이 M1, 무릎 M2)를 STM32G474 하나로 돌리는 보드.
 | 회로도 6장 | `docs/LEG-DRV2_schematic.pdf` |
 | 전장 배선도, 부착 도면 | `docs/LEG-DRV2_wiring.pdf` |
 | 기판 그림 | `docs/board_top.png`, `board_bottom.png`, `board_routing.png`, `board_layers.png`(L1 L2 / L3 L4) |
-| 제조 파일(거버, 드릴) | `out/fab/LEG-DRV2_revA_gerber.zip` |
-| 조립 파일(BOM, 좌표) | `out/fab/LEG-DRV2_revA_assembly.zip` |
+| 제조 파일(거버, 드릴) | `out/fab/LEG-DRV2_v2_gerber.zip` |
+| 조립 파일(BOM, 좌표) | `out/fab/LEG-DRV2_v2_assembly.zip` |
 | KiCad, 알티움 | `out/kicad/`, `out/altium/` |
 | 알루미늄 판 | `mechanical/adapter_plate.dxf` |
 | 검사 결과 | `check/kicad_drc.rpt`, `check/thermal.txt` |
+
+## 버전
+
+| | v1.0 | v2 |
+|---|---|---|
+| 무엇이 다른가 | 손으로 놓고 배선한 첫 판 | 회로는 같다. 부품을 옮겨 배선을 줄였다 |
+| 신호 길이(최단의 몇 배) | 2923 mm (1.16) | 2375 mm (1.16) |
+| 신호 비아 | 175개 | 173개 |
+| 뒷면을 지나는 신호 | 1313 mm | 1090 mm |
+| ADC 기준 콘덴서에서 핀까지 | 3.1~3.2 mm | 3.3~3.4 mm |
+| 모터 전류가 MCU 밑 접지에 만드는 전압(10 A) | 3.4 mV | 0.8 mV |
+| VM 저항, Q1 에서 M1 FET 까지 | 2.2 mΩ | 2.6 mΩ |
+| 파일 | `releases/v1.0/` | 이 폴더 |
+
+v2 가 진 것도 있다. MCU 가 브리지 쪽으로 올라가 VM 면이 좁아졌고, 48 V 9 A 를 계속 낼 때 MCU 자리의 기판이 알루미늄 판이 있으면 3 °C, 없으면 6 °C 더 뜨겁다.
 
 ## 구성
 
@@ -57,19 +72,19 @@ XT30 → TVS → 이상 다이오드(LM74700) → VM → 벅 5 V → LDO 3.3 V. 
 
 | 상 전류 | 24 V, 판 없음 | 24 V, 알루미늄 판 | 48 V, 판 없음 | 48 V, 알루미늄 판 |
 |---|---|---|---|---|
-| 5 Arms | 60 °C | 53 °C | 79 °C | 69 °C |
+| 5 Arms | 60 °C | 54 °C | 80 °C | 69 °C |
 | 7 Arms | 77 °C | 67 °C | 101 °C | 86 °C |
-| 9 Arms | 97 °C | 83 °C | 126 °C | 106 °C |
+| 9 Arms | 98 °C | 83 °C | 127 °C | 106 °C |
 
-`src/thermal.py` 의 2차원 어림이라 ±20 °C 는 틀릴 수 있다. 보드의 NTC 로 90 °C 부터 전류를 줄이고 110 °C 에서 멈추게 한다.
+`src/thermal.py` 의 2차원 어림이라 ±20 °C 는 틀릴 수 있다. STM32G474RET6 은 주위 85 °C 까지라 48 V 에서 두 모터에 9 A 를 계속 흘리면 MCU 가 먼저 한계를 넘는다(기판이 약 99 °C). 이 조건은 짧게만 쓴다. 보드의 NTC 로 90 °C 부터 전류를 줄이고 110 °C 에서 멈추게 한다.
 
 ## 검사
 
 | 검사 | 결과 |
 |---|---|
 | 회로도 ERC | 오류 0, 경고 15 |
-| 배선 | 미배선 0. 신호 길이 2923 mm(최단의 1.16배), 신호 비아 175개, 3층을 지나는 신호 없음 |
-| 안쪽 면의 목 (`check/neck.mjs`) | GND 1.2 mm, VM 1.0 mm, 5V 0.8 mm. 3V3 비아 3개는 따로 떨어진 섬이고 바깥층 선으로 이어진다 |
+| 배선 | 미배선 0. 신호 길이 2375 mm(최단의 1.16배), 신호 비아 173개, 3층을 지나는 신호 없음 |
+| 안쪽 면의 목 (`check/neck.mjs`) | GND 0.9 mm, VM 1.0 mm, 5V 0.9 mm. 3V3 비아 3개는 따로 떨어진 섬이고 바깥층 선으로 이어진다 |
 | 감지선 옆 0.3 mm 안을 나란히 가는 PWM, SPI | 0 mm |
 | 거버 되읽기 도통 검사 | 뜻하지 않은 합선 0, 끊김 0 |
 | KiCad 7.0.11 에서 면을 다시 채운 DRC | 미배선 0. 간격 6건은 넷 타이의 GND 쪽 목과 GND 면이 닿는 곳(같은 넷). 나머지는 실크 |
@@ -84,7 +99,7 @@ VM 면의 전류 폭 지적 1건(7.9 A)은 제동 저항으로 가는 가지다.
 1. 커넥터(XT30PW, MR30PW, JST PH, 단자대)와 인덕터 등 풋프린트를 제조사 도면과 1:1 로 견준다. 9종은 데이터시트와 대조하지 않았다.
 2. BOM 의 저항, 콘덴서에 주문 번호를 정한다. 전해 콘덴서는 지름 10 mm, 리드 간격 5 mm, 63 V, 저 ESR.
 3. 제조사의 2 oz 최소 선폭과 간격을 확인한다. 이 판은 선 0.2 mm, 간격 0.2 mm, 비아 0.3/0.56 mm.
-4. 패드에 구멍이 걸친 비아 7개(R3, U7, U8, C49, C69, D5, D7)는 납을 조금 더 준다.
+4. 패드에 구멍이 걸친 비아 4개(U7, U8, C49, C69)는 납을 조금 더 준다.
 5. 알티움에서 한 번 열어 본다. 알티움 파일은 실제 프로그램으로 열어 보지 못했다.
 
 ## 다시 만들기
@@ -95,9 +110,9 @@ VM 면의 전류 폭 지적 1건(7.9 A)은 제동 저항으로 가는 가지다.
 node src/schematic.mjs && node src/layout.mjs && node src/finish.mjs && node src/export.mjs && python3 check/kicad_drc.py out/kicad/LEG-DRV2.kicad_pcb check
 ```
 
-배선을 바꿀 때만 아래를 쓴다. `finish.mjs` 는 다듬은 배선 `design/optimized.edm.json` 에서 시작한다.
+`finish.mjs` 는 다듬은 배선 `design/optimized.edm.json` 에서 시작한다. 부품을 옮길 때만 아래를 쓴다.
 
-1. `src/route.mjs`: 자동 배선 → `design/routed.edm.json`
-2. `STAGE=prep node src/finish.mjs`: 손본 곳을 얹음 → `design/prepared.edm.json`
-3. `node src/opt.mjs <들어갈 파일> <나올 파일> <시작값> <초>`: 넷을 뜯어 더 짧은 길로 다시 깐다. `NEG=0.3 NT=480` 을 주면 먼저 전체를 한꺼번에 협상시킨다. 시작값을 바꿔 여러 번 돌리고 가장 나은 것을 `design/optimized.edm.json` 으로 둔다
-4. `node check/neck.mjs`: 비아가 안쪽 전원 면을 자르지 않았는지 본다
+1. `REF=1 node src/layout.mjs && node src/placeopt.mjs design/ref.edm.json design/place.json <시작값> <초> 90`: 배치를 담금질로 찾는다. 함께 움직이는 묶음과 끌림은 `src/units.mjs` 에 있다. 시작값을 바꿔 여러 번 돌린다
+2. `bash src/reroute.sh <협상 초> <다듬기 초>`: 전원 비아부터 다시 깔고, 네 시작값으로 동시에 배선해 가장 나은 것을 `design/optimized.edm.json` 으로 둔다
+3. `node check/neck.mjs`: 비아가 안쪽 전원 면을 자르지 않았는지 본다
+4. `node src/dump_copper.mjs <판> <구리.json> && python3 src/dc_drop.py <구리.json>`: 전원과 접지의 저항, MCU 밑 접지 전압을 잰다

@@ -16,7 +16,7 @@ if (want === 'all' || want === 'cad') {
   pf.data = pf.data.replace(/\)\s*$/, '\n' + ka + '\n)\n'); save('kicad', k.files); console.log('키캐드 경고', k.warnings); cmp('키캐드', await importKicad(k.files));
 }
 if (want === 'all' || want === 'cam') {
-  const c = cam.exportCam(e, { fills, name: 'LEG-DRV2_revA', fab: 'jlc' });
+  const c = cam.exportCam(e, { fills, name: 'LEG-DRV2_v2', fab: 'jlc' });
   const v = c.report.verify, tie = n => (/_SP[ABC]$/.test(n) ? n.replace('_SP', '_S') : /_SN[ABC]$/.test(n) ? 'GND' : n), bad = v.shorts.filter(q => new Set(q.nets.map(tie)).size > 1);   // 넷 타이로 일부러 이은 것만 빼고 본다
   console.log('거버 되읽기: 넷', v.nets, '패드', v.pads, '넷 타이로 이은 묶음', v.shorts.length - bad.length, '진짜 합선', bad.length, bad.map(q => q.nets.join(' ')).join(' | '), '끊김', v.opens.length, '빠진 패드', v.missing.length); 
   if (!bad.length && !v.opens.length) { const r = c.files.find(f => /README/.test(f.name)); r.data = String(r.data).split('\n').filter(l => !/거버에서 합선|넷 이름과 실제 구리가 다름/.test(l)).join('\n').replace(/\*\*제작 전 검사: 오류.*\*\*/, '제작 전 검사: 의도하지 않은 합선 0, 끊긴 넷 0. 션트 감지선 넷 타이 12개(NT1~NT12)는 일부러 이은 곳입니다.').replace(/패드 (\d+)개, 합선 \d+,/, (_, n) => `패드 ${n}개, ` + `넷 타이로 이은 묶음 ${v.shorts.length}, 진짜 합선 0,`); }

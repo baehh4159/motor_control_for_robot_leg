@@ -1,7 +1,7 @@
 (kicad_sch
   (version 20230121)
   (generator circuit_studio)
-  (uuid 329985b3-eba4-4c41-a2d4-b92140ee0e34)
+  (uuid 3a400d2b-40a3-4e3e-ac7c-c97435352e0e)
   (paper "User" 297 210)
   (title_block (title "Two-motor FOC driver for a one-leg robot") (date "") (rev "A"))
   (lib_symbols)
@@ -11,7 +11,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 92958246-4b16-474e-af7f-b6b1679e69e8)
+    (uuid 2ef74a30-afe8-43d2-a5a7-18c2adde1031)
     (property "Sheetname" "01_POWER"
       (at 25 29.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -21,7 +21,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "2")))
+      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "2")))
     )
   )
   (sheet
@@ -30,7 +30,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 92958246-5ba8-4c21-ac2f-d0fd201c2508)
+    (uuid 2ef74a30-9396-4555-af88-b82c38731084)
     (property "Sheetname" "02_MCU"
       (at 90 29.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -40,7 +40,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "3")))
+      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "3")))
     )
   )
   (sheet
@@ -49,7 +49,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 92958246-16fd-4c10-afe7-a66f7b26aad8)
+    (uuid 2ef74a30-3fc5-4af0-a070-5f9422d1ed3f)
     (property "Sheetname" "03_MOTOR1_HIP"
       (at 155 29.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -59,7 +59,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "4")))
+      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "4")))
     )
   )
   (sheet
@@ -68,7 +68,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 92958246-becb-4c5b-af50-c7401a380922)
+    (uuid 2ef74a30-160d-4c73-a313-eeb819a1d2be)
     (property "Sheetname" "04_MOTOR2_KNEE"
       (at 220 29.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -78,7 +78,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "5")))
+      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "5")))
     )
   )
   (sheet
@@ -87,7 +87,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 92958246-82c5-4262-a3b8-eaf30e5e9c92)
+    (uuid 2ef74a30-b3ec-40ae-a0ef-e92b241adb96)
     (property "Sheetname" "05_IO"
       (at 25 69.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -97,7 +97,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "6")))
+      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "6")))
     )
   )
   (sheet
@@ -106,7 +106,7 @@
     (fields_autoplaced)
     (stroke (width 0.15) (type solid))
     (fill (color 0 0 0 0))
-    (uuid 92958246-bc88-4c95-a290-bcebbee7daa2)
+    (uuid 2ef74a30-47ae-4f91-aa05-42033629a01d)
     (property "Sheetname" "06_BRAKE"
       (at 90 69.3 0)
       (effects (font (size 1.27 1.27)) (justify left bottom))
@@ -116,7 +116,7 @@
       (effects (font (size 1.27 1.27)) (justify left top))
     )
     (instances
-      (project "LEG-DRV2" (path "/329985b3-eba4-4c41-a2d4-b92140ee0e34" (page "7")))
+      (project "LEG-DRV2" (path "/3a400d2b-40a3-4e3e-ac7c-c97435352e0e" (page "7")))
     )
   )
   (sheet_instances (path "/" (page "1")))

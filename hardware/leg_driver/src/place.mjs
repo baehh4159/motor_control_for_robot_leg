@@ -1,5 +1,10 @@
+import fs from 'node:fs';
 // 부품 배치. 좌표는 mm, 왼쪽 아래 원점. 위쪽 모서리 = 다리 쪽, 왼쪽 = 로봇에서 아래(무릎), 오른쪽 = 위(고관절)
 export const W = 100, H = 90, YF = 65.4, PITCH = 13, DX = 3.05, HALF = { M2: 25.5, M1: 74.5 }, MCU = [50, 33];
+/** 배치 최적화 결과(src/placeopt.mjs). REF=1 이면 손으로 놓은 v1.0 자리, 곧 최적화의 기준 판을 만든다 */
+export const PLACE = !process.env.REF && fs.existsSync('design/place.json') ? JSON.parse(fs.readFileSync('design/place.json')) : null;
+/** 게이트 드라이버 중심. v1.0 은 하프 브리지 가운데였고, v1.1 은 MCU 쪽으로 당기고 전해 콘덴서를 바깥으로 보냈다 */
+export const DRV = { M1: [PLACE?.U7?.[0] ?? 66, 46.6], M2: [PLACE?.U8?.[0] ?? 29.4, 46.6] }, BULK = { y: { M1: 45.8, M2: 48 }, M1: [PLACE?.C43?.[0] ?? 90, PLACE?.C44?.[0] ?? 79.4], M2: [PLACE?.C63?.[0] ?? 4.9, PLACE?.C64?.[0] ?? 15.6] };
 /** 상마다 [상, 중심 x, 위쪽 FET x, 아래쪽 FET x]. DRV8323 핀 순서에 맞춰 왼쪽부터 C, B, A */
 export const phases = m => ['C', 'B', 'A'].map((h, i) => { const x = HALF[m] + PITCH * (i - 1), s = h === 'B' ? -1 : 1; return { h, x, hs: x + s * DX, ls: x - s * DX }; });
 export function placement(I) {
@@ -11,13 +16,13 @@ export function placement(I) {
       P(r['CV' + h + '2'], hs - 0.95, YF - 7.2, 270); P(r['CV' + h + '1'], hs + 1.75, YF - 6.4, 270);
       const s = h === 'B' ? -1 : 1; P(r['NP' + h], ls - s * 0.55, YF - 6.5, 270); P(r['NN' + h], ls - s * 0.55, YF - 9.0, 90);
     }
-    const dx = cx - 1, dy = 46.6; P(r.U, dx, dy, 180);
+    const [dx, dy] = DRV[m]; P(r.U, dx, dy, 180);
     P(r.CP, dx + 5.1, dy - 3.4, 270); P(r.CU1, dx + 6.0, dy - 0.75, 0); P(r.CC, dx + 8.3, dy - 2.4, 90); P(r.CU2, dx + 6.7, dy - 6.9, 0);
     P(r.CD, dx - 2.6, dy - 4.9, 180); P(r.CR, dx - 5.6, dy + 1.0, 180); P(r.RFL, left ? 42.2 : 63.4, 40.2, left ? 180 : 0); P(r.RSO, left ? 42.2 : 63.4, 39.0, left ? 180 : 0);
-    P(r.CE1, left ? 7.6 : dx + 12.2, 48, 0); P(r.CE2, left ? dx + 12.2 : 57.6, 48, 0);
+    P(r.CE1, BULK[m][0], BULK.y[m], 0); P(r.CE2, BULK[m][1], BULK.y[m], 0);
     const jx = left ? 13 : 80; P(o.J, jx, 76.5, 0); const ex = left ? 27.6 : 58.4; P(e.J, ex, 87.4, 0);
     // 스너버: 상 구리 위쪽에서 GND 로
-    const sn = left ? { C: [6.8, 73.6], B: [24.4, 71.4], A: [33.5, 78.4] } : { C: [66.5, 78.4], B: [75.6, 71.4], A: [93.2, 73.6] };
+    const sn = left ? { C: [6.8, 73.6], B: [24.4, 71.4], A: [33.5, 77.7] } : { C: [66.5, 77.7], B: [75.6, 71.4], A: [93.2, 73.6] };
     for (const h of 'AC') { const [x, y] = sn[h]; P(o['RS' + h], x, y, 90); P(o['CS' + h], x, y + 4.2, 90); }
     P(o.RSB, sn.B[0], sn.B[1], left ? 0 : 180, 'B'); P(o.CSB, sn.B[0] + (left ? -4.2 : 4.2), sn.B[1], left ? 0 : 180, 'B');
     // 엔코더: ESD, 직렬 저항, 비드는 가운데 통로 위쪽

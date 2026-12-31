@@ -1,13 +1,13 @@
 // 실크: 부품번호를 패드와 다른 글자, 이웃 부품 몸체를 피해 놓고, 커넥터 이름을 적는다
 import { imp } from './engine.mjs'; const { boardItems, gap, shape } = await imp('route/shape.js');
-export const labels = [
-  ['LEG-DRV2 rev A', 76, 33.2, 1.5], ['2x BLDC FOC  VM 12-48V  9A/phase', 76, 31.4, 0.8], ['<- KNEE (down)', 71, 17.6, 1], ['HIP (up) ->', 87, 28.6, 1],
+const fixed = [
+  ['LEG-DRV2 v2', 76, 33.2, 1.5], ['2x BLDC FOC  VM 12-48V  9A/phase', 76, 31.4, 0.8], ['<- KNEE (down)', 71, 17.6, 1], ['HIP (up) ->', 87, 28.6, 1],
   ['M1 HIP', 69.6, 77, 1.2], ['M2 KNEE', 22.2, 77, 1.2], ['C', 79.6, 78.5, 0.9], ['B', 83.1, 78.5, 0.9], ['A', 86.6, 78.5, 0.9], ['C', 12.6, 78.5, 0.9], ['B', 16.1, 78.5, 0.9], ['A', 19.6, 78.5, 0.9],
   ['VIN 12-48V 10A', 3.6, 16.6, 0.9], ['BRAKE 10R 50W', 24.4, 11.5, 0.9],
 ];
-const enc = ['3V', 'G', 'CS', 'CK', 'MI', 'MO', 'G', 'TH']; for (const x0 of [27.6, 58.4]) enc.forEach((t, i) => { const s = i === (x0 < 50 ? 3 : 4); labels.push([t, x0 + 2 * i - (s ? 0.28 : 0.34) * t.length, s ? 83.9 : 83.1, s ? 0.65 : 0.8]); });
-[['CAN', 41.6, 6.9, 0.9], ['H', 42.9, 5.75, 0.8], ['L', 44.9, 5.75, 0.8], ['G', 46.9, 5.75, 0.8], ['FOOT', 59.8, 5.9, 0.8]].forEach(l => labels.push(l));
-export function silk(e, run) {
+const enc = ['3V', 'G', 'CS', 'CK', 'MI', 'MO', 'G', 'TH']; const spot = e => { const at = r => e.parts[r].pcb.x, labels = []; for (const x0 of [at('J6'), at('J4')]) enc.forEach((t, i) => { const s = i === (x0 < 50 ? 3 : 4); labels.push([t, x0 + 2 * i - (s ? 0.28 : 0.34) * t.length, s ? 83.9 : 83.1, s ? 0.65 : 0.8]); });
+  const c = at('J8'), f = at('J7'), g = at('J9'); [['CAN', c - 1.6, 6.9, 0.9], ['H', c - 0.3, 5.75, 0.8], ['L', c + 1.7, 5.75, 0.8], ['G', c + 3.7, 5.75, 0.8], ['FOOT', f - 3.6, 5.9, 0.8]].forEach(l => labels.push(l)); ['3V', 'G', 'IO', 'CK', 'RS', 'TX', 'RX'].forEach((t, i) => labels.push([t, g + 2.54 * i - 0.34 * t.length, 5.1, 0.8])); return labels.map(([t, x, y, h]) => [t, +x.toFixed(2), y, h]); }; // 커넥터 글자는 커넥터를 따라간다
+export function silk(e, run) { const labels = [...fixed, ...spot(e)];
   e.board.texts = (e.board.texts || []).filter(t => !/Silk/.test(t.layer)); run(labels.map(([t, x, y, h]) => ({ op: 'pcb.text', layer: 'F.Silk', x, y, t, h })));
   const B = boardItems(e), pads = B.items.filter(q => q.k === 'pad'), done = [], rect = (x, y, w, h, r) => { const [a, b] = r ? [h / 2, w / 2] : [w / 2, h / 2]; return shape([x - a, y - b, x + a, y - b, x + a, y + b, x - a, y + b], 0, true); };
   for (const [t, x, y, h] of labels) done.push(rect(x + t.length * h * 0.425, y + h / 2, t.length * h * 0.85, h, 0));
