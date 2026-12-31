@@ -22,7 +22,7 @@
 220pF,"C31,C32,C33,C34,C35,C36",C0402,,6,,,,Block=ISF; Dielectric=C0G; Rating=50V; Tmax=125C Ta
 100nF,"C37,C39,C41,C49",C0603,,4,,,,Block=DRV; Dielectric=X7R; Rating=100V; Tmax=125C Ta
 4.7uF,"C38,C40,C42",C1210,,3,,,,Block=DRV; Dielectric=X7R; Rating=100V; Tmax=125C Ta
-220uF,"C43,C44,C63,C64",CP_D10_P5,,4,63PZK220M10X20,Rubycon,,"Alt=KEMET A7C3MW227M1JAAS013 (125C) / Rubycon 63YXJ220M10X20 (105C, 24V only); Block=DRV; Rating=63V; Spec=hybrid polymer 13mohm 4000h@125C; Tmax=125C Ta"
+220uF,"C43,C44,C63,C64",CP_D10_P5,,4,63PZK220M10X20,Rubycon,,"Alt=KEMET A7C3MW227M1JAAS013 (125C); ripple 3 Arms each needed, no plain electrolytic at 9 A; Block=DRV; Rating=63V; Spec=hybrid polymer 13mohm 4000h@125C; Tmax=125C Ta"
 47nF,C45,C0603,,1,,,,Block=DRV; Dielectric=X7R; Rating=100V; Tmax=125C Ta
 1uF,C46,C0603,,1,,,,Block=DRV; Dielectric=X7R; Rating=25V; Tmax=125C Ta
 1uF,C47,C0603,,1,,,,Block=DRV; Dielectric=X7R; Rating=10V; Tmax=125C Ta

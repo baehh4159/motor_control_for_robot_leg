@@ -38,7 +38,7 @@ DoDatabaseUpdate=1
 ClassGenCCAutoEnabled=1
 ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
-DocumentUniqueId=KAIYCKCX
+DocumentUniqueId=WQMZYDZA
 
 [Document2]
 DocumentPath=02_MCU.SchDoc
@@ -51,7 +51,7 @@ DoDatabaseUpdate=1
 ClassGenCCAutoEnabled=1
 ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
-DocumentUniqueId=JRYQDKCX
+DocumentUniqueId=ZSQXZDZA
 
 [Document3]
 DocumentPath=03_MOTOR1_HIP.SchDoc
@@ -64,7 +64,7 @@ DoDatabaseUpdate=1
 ClassGenCCAutoEnabled=1
 ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
-DocumentUniqueId=IIOIEKCX
+DocumentUniqueId=YIGPADZA
 
 [Document4]
 DocumentPath=04_MOTOR2_KNEE.SchDoc
@@ -77,7 +77,7 @@ DoDatabaseUpdate=1
 ClassGenCCAutoEnabled=1
 ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
-DocumentUniqueId=PUHMFKCX
+DocumentUniqueId=BKKNBDZA
 
 [Document5]
 DocumentPath=05_IO.SchDoc
@@ -90,7 +90,7 @@ DoDatabaseUpdate=1
 ClassGenCCAutoEnabled=1
 ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
-DocumentUniqueId=OLXEGKCX
+DocumentUniqueId=ABAFCDZA
 
 [Document6]
 DocumentPath=06_BRAKE.SchDoc
@@ -103,7 +103,7 @@ DoDatabaseUpdate=1
 ClassGenCCAutoEnabled=1
 ClassGenCCAutoRoomEnabled=0
 ClassGenNCAutoScope=None
-DocumentUniqueId=NBNWHKCX
+DocumentUniqueId=DCEDDDZA
 
 [Document7]
 DocumentPath=LEG-DRV2.PcbDoc

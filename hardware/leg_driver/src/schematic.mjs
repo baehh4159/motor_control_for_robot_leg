@@ -42,7 +42,7 @@ run([{ op: 'part.set', ref: info.M2.refs.RSO, dnp: true }]);
 // 온도 등급: 자리마다 기판 온도보다 높은 부품을 고르고 한계를 BOM 에 남긴다. 값은 제조사 데이터시트의 동작 온도(Ta) 또는 접합 온도(Tj). 여유는 check/hot.py 가 잰다
 const HOT = [ // [고르는 조건, 한계, 무엇의 한계, 바꿀 속성]
   [p => p.ref === info.MCU.refs.Y || p.fp === 'XTAL3225', 125, 'Ta', { MPN: 'ABM8AIG-24.000MHZ-8-2Z-T', Manufacturer: 'Abracon', CL: '8pF', Spec: null }],
-  [p => p.fp === 'CP_D10_P5', 125, 'Ta', { MPN: '63PZK220M10X20', Manufacturer: 'Rubycon', Spec: 'hybrid polymer 13mohm 4000h@125C', Alt: 'KEMET A7C3MW227M1JAAS013 (125C) / Rubycon 63YXJ220M10X20 (105C, 24V only)' }],
+  [p => p.fp === 'CP_D10_P5', 125, 'Ta', { MPN: '63PZK220M10X20', Manufacturer: 'Rubycon', Spec: 'hybrid polymer 13mohm 4000h@125C', Alt: 'KEMET A7C3MW227M1JAAS013 (125C); ripple 3 Arms each needed, no plain electrolytic at 9 A' }],
   [p => p.fp === 'FB0603', 125, 'Ta', { MPN: 'BLM18KG601SN1D', Manufacturer: 'Murata' }],
   [p => p.fp === 'LED0603', 105, 'Ta', null], [p => /^STM32/.test(p.value), 125, 'Ta', null], [p => /^DRV8323/.test(p.value), 125, 'Ta', null],
   [p => /^LMR51610/.test(p.value), 150, 'Tj', null], [p => /^TLV767/.test(p.value), 125, 'Tj', null], [p => /^TLV3012/.test(p.value), 125, 'Ta', null], [p => /^UCC27517/.test(p.value), 140, 'Tj', null],
