@@ -30,7 +30,7 @@ await add('MCU', 's2', 'stm32', { part: 'STM32G474RET3', pins: Object.entries(pi
 await add('ISF', 's2', C.isense);
 for (const [i, s] of [[1, 's3'], [2, 's4']]) {
   const m = 'M' + i, nets = { [m + '_SCK']: 'DRV_SCK', [m + '_MISO']: 'DRV_MISO', [m + '_MOSI']: 'DRV_MOSI', [m + '_INLA']: m + '_INL', [m + '_INLB']: m + '_INL', [m + '_INLC']: m + '_INL' };
-  await add(m, s, 'gate_drv8323', { vm: 48, i: 20, irms: 10, f: 20, tr: 130, railM: 'VM', rail: '3V3', name: m }, { nets });
+  await add(m, s, 'gate_drv8323', { vm: 48, i: 20, irms: 10, f: 20, tr: 80, railM: 'VM', rail: '3V3', name: m }, { nets });
   await add(m + 'OUT', s, C.motor, { motor: m });
   await add(m + 'ENC', s === 's3' ? 's5' : 's5', C.encoder, { motor: m });
 }
@@ -47,7 +47,7 @@ const HOT = [ // [고르는 조건, 한계, 무엇의 한계, 바꿀 속성]
   [p => p.fp === 'FB0603', 125, 'Ta', { MPN: 'BLM18KG601SN1D', Manufacturer: 'Murata' }],
   [p => p.fp === 'LED0603', 105, 'Ta', null], [p => /^STM32/.test(p.value), 125, 'Ta', null], [p => /^DRV8323/.test(p.value), 125, 'Ta', null],
   [p => /^LMR51610/.test(p.value), 150, 'Tj', null], [p => /^TLV767/.test(p.value), 125, 'Tj', null], [p => /^TLV3012/.test(p.value), 125, 'Ta', null], [p => /^UCC27517/.test(p.value), 140, 'Tj', null],
-  [p => /^TCAN3413/.test(p.value), 150, 'Tj', null], [p => /^LM74700/.test(p.value), 125, 'Ta', null], [p => /^TPD4E1U06/.test(p.value), 125, 'Ta', null], [p => /^CSD19502/.test(p.value), 150, 'Tj', null],
+  [p => /^TCAN3413/.test(p.value), 150, 'Tj', null], [p => /^LM74700/.test(p.value), 125, 'Ta', null], [p => /^TPD4E1U06/.test(p.value), 125, 'Ta', null], [p => /^CSD19502/.test(p.value), 150, 'Tj', null], [p => /^ISC025N08/.test(p.value), 175, 'Tj', null],
   [p => /^JST_PH/.test(p.fp), 85, 'Ta', null], [p => /^AMASS/.test(p.fp), 120, 'Ta', null], [p => p.fp === 'L_XAL6060', 125, 'Ta', null],
   [p => /^C\d/.test(p.fp), 125, 'Ta', null],   // X7R 과 C0G 만 쓴다. X5R 로 바꾸면 85 C
 ];
