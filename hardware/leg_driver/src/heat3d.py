@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""3D 뷰어에 칠할 기판 온도: 전류 3/5/7/9 Arms x 24/48 V x 판 없음/있음. src/thermal.py 의 어림을 그대로 쓴다. 2 mm 격자로 줄이고 0.5 C 단위로 담는다."""
+import os, sys, json, base64, itertools; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.path.insert(0, 'src')
+import numpy as np, thermal as t; from concurrent.futures import ProcessPoolExecutor
+def one(c): s = t.solve(c[0], c[1], 25, c[2]); return f'{c[0]}-{c[1]}-{c[2]}', {'w': round(float(s[0]), 1), 'tj': round(float(s[2])), 't': base64.b64encode((s[5] * 2).clip(0, 255).round().astype('u1').reshape(45, 2, 50, 2).max((1, 3)).tobytes()).decode()}
+if __name__ == '__main__':
+    with ProcessPoolExecutor(4) as x: d = dict(x.map(one, itertools.product((3, 5, 7, 9), (24, 48), (0, 1))))
+    os.makedirs('out/3d/view', exist_ok=True); json.dump(d, open('out/3d/view/heat.json', 'w')); print({k: v['tj'] for k, v in d.items()})

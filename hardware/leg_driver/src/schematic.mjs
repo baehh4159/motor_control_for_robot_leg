@@ -5,7 +5,7 @@ const e = newEdm('LEG-DRV2'), out = process.argv[2] || new URL('../design/leg_dr
 const run = ops => { const r = apply(e, ops); if (!r.ok) throw new Error(JSON.stringify(r.errors).slice(0, 900)); return r; };
 run([{ op: 'meta.set', name: 'LEG-DRV2', title: 'Two-motor FOC driver for a one-leg robot', rev: 'v3' }]);
 for (const id of e.sheets.map(s => s.id)) run([{ op: 'sheet.del', sheet: id, force: true }]);
-const SH = [['s1', '01_POWER', 'POWER  INPUT  BRAKE', 'A3'], ['s2', '02_MCU', 'MCU  STM32G474RET6', 'A3'], ['s3', '03_MOTOR1_HIP', 'MOTOR 1  HIP', 'A3'], ['s4', '04_MOTOR2_KNEE', 'MOTOR 2  KNEE', 'A3'], ['s5', '05_IO', 'SENSORS  CAN  DEBUG', 'A2'], ['s6', '06_BRAKE', 'REGENERATIVE BRAKE', 'A3']];
+const SH = [['s1', '01_POWER', 'POWER  INPUT  BRAKE', 'A3'], ['s2', '02_MCU', 'MCU  STM32G474RET3', 'A3'], ['s3', '03_MOTOR1_HIP', 'MOTOR 1  HIP', 'A3'], ['s4', '04_MOTOR2_KNEE', 'MOTOR 2  KNEE', 'A3'], ['s5', '05_IO', 'SENSORS  CAN  DEBUG', 'A2'], ['s6', '06_BRAKE', 'REGENERATIVE BRAKE', 'A3']];
 run(SH.map(([id, name, title, size]) => ({ op: 'sheet.add', id, name, title, size })));
 const info = {}, log = [];
 async function add(key, sheet, id, params = {}, opt = {}) { const r = await place(e, apply, id, params, { sheet, ...opt }); info[key] = { refs: r.refs, pcb: r.pcb, checks: r.checks.map(c => c.text), notes: r.notes }; for (const w of r.warnings) log.push(`${key}: ${w}`); if (r.placed.sheet !== sheet) log.push(`${key}: 시트가 바뀜 ${r.placed.sheet}`); return r; }
@@ -26,7 +26,7 @@ const pins = { // 타이머와 ADC 핀은 고정, 나머지 GPIO 는 배선에 �
   PB3: 'DRV_SCK', PB4: 'DRV_MISO', PB5: 'DRV_MOSI',
   PA11: 'CAN_RX', PA12: 'CAN_TX', PB6: 'UART_TX', PB7: 'UART_RX', PB9: 'BRAKE', PC13: 'LED_RUN', PC15: 'LED_ERR', PA13: 'SWDIO', PA14: 'SWCLK',
 };
-await add('MCU', 's2', 'stm32', { part: 'STM32G474RET6', pins: Object.entries(pins).map(([p, n]) => `${p}=${n}`).join(' '), hse: 24, cl: 10, swd: 'none' });
+await add('MCU', 's2', 'stm32', { part: 'STM32G474RET3', pins: Object.entries(pins).map(([p, n]) => `${p}=${n}`).join(' '), hse: 24, cl: 8, esr: 50, swd: 'none' });
 await add('ISF', 's2', C.isense);
 for (const [i, s] of [[1, 's3'], [2, 's4']]) {
   const m = 'M' + i, nets = { [m + '_SCK']: 'DRV_SCK', [m + '_MISO']: 'DRV_MISO', [m + '_MOSI']: 'DRV_MOSI', [m + '_INLA']: m + '_INL', [m + '_INLB']: m + '_INL', [m + '_INLC']: m + '_INL' };
@@ -39,6 +39,18 @@ await add('IO', 's5', C.io); await add('SNS', 's5', C.sense);
 for (const [i, s] of [[1, 's3'], [2, 's4']]) await add(`M${i}LC`, s, C.loopcaps, { pre: i === 1 ? 'DRV' : 'DRV2' });
 // DRV8323 의 SDO 풀업은 두 칩이 한 버스를 쓰므로 하나만 단다
 run([{ op: 'part.set', ref: info.M2.refs.RSO, dnp: true }]);
+// 온도 등급: 자리마다 기판 온도보다 높은 부품을 고르고 한계를 BOM 에 남긴다. 값은 제조사 데이터시트의 동작 온도(Ta) 또는 접합 온도(Tj). 여유는 check/hot.py 가 잰다
+const HOT = [ // [고르는 조건, 한계, 무엇의 한계, 바꿀 속성]
+  [p => p.ref === info.MCU.refs.Y || p.fp === 'XTAL3225', 125, 'Ta', { MPN: 'ABM8AIG-24.000MHZ-8-2Z-T', Manufacturer: 'Abracon', CL: '8pF', Spec: null }],
+  [p => p.fp === 'CP_D10_P5', 125, 'Ta', { MPN: '63PZK220M10X20', Manufacturer: 'Rubycon', Spec: 'hybrid polymer 13mohm 4000h@125C', Alt: 'KEMET A7C3MW227M1JAAS013 (125C) / Rubycon 63YXJ220M10X20 (105C, 24V only)' }],
+  [p => p.fp === 'FB0603', 125, 'Ta', { MPN: 'BLM18KG601SN1D', Manufacturer: 'Murata' }],
+  [p => p.fp === 'LED0603', 105, 'Ta', null], [p => /^STM32/.test(p.value), 125, 'Ta', null], [p => /^DRV8323/.test(p.value), 125, 'Ta', null],
+  [p => /^LMR51610/.test(p.value), 150, 'Tj', null], [p => /^TLV767/.test(p.value), 125, 'Tj', null], [p => /^TLV3012/.test(p.value), 125, 'Ta', null], [p => /^UCC27517/.test(p.value), 140, 'Tj', null],
+  [p => /^TCAN3413/.test(p.value), 150, 'Tj', null], [p => /^LM74700/.test(p.value), 125, 'Ta', null], [p => /^TPD4E1U06/.test(p.value), 125, 'Ta', null], [p => /^CSD19502/.test(p.value), 150, 'Tj', null],
+  [p => /^JST_PH/.test(p.fp), 85, 'Ta', null], [p => /^AMASS/.test(p.fp), 120, 'Ta', null], [p => p.fp === 'L_XAL6060', 125, 'Ta', null],
+  [p => /^C\d/.test(p.fp), 125, 'Ta', null],   // X7R 과 C0G 만 쓴다. X5R 로 바꾸면 85 C
+];
+for (const p of Object.values(e.parts)) { const h = HOT.find(q => q[0](p)); if (h) run([{ op: 'part.set', ref: p.ref, params: { Tmax: `${h[1]}C ${h[2]}`, ...(h[3] || {}) } }]); }
 const erc = runErc(e); const L = Array.isArray(erc) ? erc : erc.items || erc.list || erc.issues;
 fs.mkdirSync(new URL('../design/', import.meta.url), { recursive: true }); fs.writeFileSync(out, JSON.stringify(e)); fs.writeFileSync(out.replace('.edm.json', '.info.json'), JSON.stringify(info, null, 1));
 console.log('부품', Object.keys(e.parts).length, '넷', Object.keys(e.nets).length, '시트', e.sheets.map(s => s.name).join(' ')); console.log(log.join('\n'));

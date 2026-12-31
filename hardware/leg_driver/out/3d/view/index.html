@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEG-DRV2 v3 보드 3D</title>
+<meta name="claude:search" content="모터 두 개를 돌리는 100 x 90 mm 드라이버 보드 LEG-DRV2 v3 의 3D 뷰어. 부품 190개를 얹은 보드를 손으로 돌려 보고, 부품을 눌러 이름과 온도 한계를 보고, 전류와 전압을 골라 예상 온도를 색으로 칠한다. 밝은 회색 바탕에 초록 기판이 가운데 있다. PCB 3D viewer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d8d8d4,#1a1a19);--ink:light-dark(#161615,#f0efea);--soft:light-dark(#50504c,#b3b2ab);--card:light-dark(#fff,#282826);--line:light-dark(#b9b9b3,#45453f);--mark:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk","Noto Sans KR",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+header{padding:16px 20px 0}h1{font-size:clamp(24px,4vw,34px);line-height:1.1;font-weight:500;margin:0}header p{margin:4px 0 0;color:var(--soft);font-size:15px}
+#view{flex:1;min-height:320px;position:relative}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-3px}
+#info{position:absolute;left:20px;bottom:12px;background:var(--card);padding:10px 14px;max-width:min(340px,calc(100% - 40px));font-size:15px}#info b{font-size:20px;font-weight:600;margin-right:8px}#info div{color:var(--soft)}#info[hidden]{display:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;pointer-events:none}
+#key{position:absolute;right:20px;top:12px;width:190px;font-size:13px}#key[hidden]{display:none}#key i{display:block;height:12px;background:linear-gradient(90deg,#f7f3d6,#f8d35a 25%,#ee8a2a 50%,#cf3a24 75%,#5e0f2b)}#key span{display:flex;justify-content:space-between}
+footer{background:var(--card);padding:12px 20px 14px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:8px}legend{float:left;font-size:14px;color:var(--soft);padding:0}
+button,input{font:inherit;min-height:44px;border:1px solid var(--line);background:none;color:inherit;padding:0 13px;border-radius:0}button{cursor:pointer;margin-left:-1px}button[aria-pressed=true]{background:var(--mark);color:#161615;border-color:var(--mark)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.g{display:flex;padding-left:1px}input{width:118px}#sum{font-size:15px;flex-basis:100%;margin:0}
+@media(max-width:600px){footer{gap:8px 14px;padding:10px 14px}button{padding:0 10px;font-size:15px}header{padding:12px 14px 0}#key{right:14px;width:150px}#info{left:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<header><h1>LEG-DRV2 v3 보드 3D</h1><p>끌어서 돌리고, 부품을 누르면 이름과 온도 한계가 나온다. 100 × 90 mm, 부품 190개</p></header>
+<div id="view"><canvas id="c" tabindex="0" aria-label="부품을 얹은 보드의 3D 모형"></canvas><div id="wait" role="status">모형을 불러오는 중</div>
+<div id="key" hidden><i></i><span><b>25</b><b>60</b><b>95</b><b>130 °C</b></span></div><div id="info" hidden aria-live="polite"></div></div>
+<footer>
+<fieldset><legend>보기</legend><div class="g" id="cam"><button data-v="iso">비스듬히</button><button data-v="top">위</button><button data-v="side">옆</button><button data-v="bot">아래</button></div></fieldset>
+<fieldset><legend>색</legend><div class="g" id="mode"><button data-v="0" aria-pressed="true">실물</button><button data-v="1" aria-pressed="false">온도</button></div></fieldset>
+<fieldset><legend>상 전류</legend><div class="g" id="amp"><button data-v="3">3 A</button><button data-v="5">5 A</button><button data-v="7">7 A</button><button data-v="9">9 A</button></div></fieldset>
+<fieldset><legend>전원</legend><div class="g" id="volt"><button data-v="24">24 V</button><button data-v="48">48 V</button></div></fieldset>
+<fieldset><legend>알루미늄 판</legend><div class="g" id="plate"><button data-v="0">없음</button><button data-v="1">있음</button></div></fieldset>
+<fieldset><legend><label for="q">부품 찾기</label></legend><input id="q" placeholder="U6" autocomplete="off" spellcheck="false"></fieldset>
+<p id="sum"></p></footer>
+<script type="module">
+import * as THREE from 'three'; import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const $ = i => document.getElementById(i), wait = $('wait');
+try {
+const get = async (u, all) => { const r = await fetch(u); if (!r.ok) throw new Error(u); const rd = r.body.getReader(), L = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; L.push(value); n += value.length; if (all) wait.textContent = `모형을 불러오는 중 ${(n / 1024).toFixed(0)} KB`; } return JSON.parse(await new Blob(L).text()); };
+const D = await get('model.json', 1), H = await get('heat.json'), TL = new THREE.TextureLoader(), [tt, tb] = await Promise.all(['top.jpg', 'bottom.jpg'].map(u => TL.loadAsync(u)));
+const raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), geo = g => { const q = new Int16Array(raw(g.p).buffer), p = Float32Array.from(q, v => v / 200), i = g.w === 2 ? new Uint16Array(raw(g.i).buffer) : new Uint32Array(raw(g.i).buffer); const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.BufferAttribute(p, 3)); o.setIndex(new THREE.BufferAttribute(i, 1)); o.computeVertexNormals(); return o; };
+const cv = $('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }), S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 5, 1500), O = new OrbitControls(cam, cv); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.NoToneMapping;
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .42; cam.up.set(0, 0, 1); O.target.set(50, 45, 2); O.minDistance = 25; O.maxDistance = 700;
+const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(-30, 130, 170); sun.target.position.set(50, 45, 0); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 400 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .05; S.add(sun, sun.target); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const under = new THREE.DirectionalLight(0xffffff, 1.5); under.position.set(90, -20, -150); S.add(under);
+for (const t of [tt, tb]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); }
+// 기판: 윗면, 아랫면, 옆면을 나눠 거버 그림을 입힌다
+const bg = geo(D.board), P = bg.attributes.position, uv = new Float32Array(P.count * 2), I = [[], [], []]; for (let k = 0; k < P.count; k++) { uv[2 * k] = P.getX(k) / 100; uv[2 * k + 1] = P.getY(k) / 90; } bg.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+for (let k = 0; k < bg.index.count; k += 3) { const t = [0, 1, 2].map(j => bg.index.getX(k + j)), z = t.map(q => P.getZ(q)); I[z.every(v => v > -.01) ? 0 : z.every(v => v < -1.59) ? 1 : 2].push(...t); }
+bg.setIndex(I.flat()); let at = 0; I.forEach((a, j) => { bg.addGroup(at, a.length, j); at += a.length; });
+tb.wrapS = THREE.RepeatWrapping; tb.repeat.x = -1; const face = t => new THREE.MeshStandardMaterial({ map: t, roughness: .6, metalness: 0 }), bm = [face(tt), face(tb), new THREE.MeshStandardMaterial({ color: '#7d8a4e', roughness: .8 })]; const board = new THREE.Mesh(bg, bm); board.receiveShadow = true; S.add(board);
+// 부품: 같은 모양끼리 묶어 한 번에 그린다
+const by = {}; D.parts.forEach(p => (by[p[1]] ??= []).push(p)); const inst = [], M = new THREE.Matrix4(), ry = new THREE.Matrix4().makeRotationY(Math.PI), white = new THREE.Color(1, 1, 1);
+const mat = p => { const m = new THREE.Matrix4().makeRotationZ(p[4] * Math.PI / 180).setPosition(p[2], p[3], p[5] ? -1.6 : 0); return p[5] ? m.multiply(ry) : m; }, LED = { GREEN: '#4fd36a', RED: '#e0402f', YELLOW: '#f2c522' };
+for (const [fp, ps] of Object.entries(by)) for (const g of D.models[fp]) { const c = new THREE.Color(g.c), h = c.getHSL({}), metal = h.l > .5 && (h.s < .12 || (c.r > c.b * 1.3 && !/JST|XT30|MR30/.test(fp)) || g.c === '#d9b24c'), m = new THREE.MeshStandardMaterial({ color: c, metalness: metal ? .75 : 0, roughness: metal ? .32 : .55 }), o = new THREE.InstancedMesh(geo(g), m, ps.length); ps.forEach((p, k) => { o.setMatrixAt(k, mat(p)); o.setColorAt(k, white); }); o.castShadow = o.receiveShadow = true; o.userData = { ps, c, metal }; S.add(o); inst.push(o); }
+// 온도
+const st = { amp: 9, volt: 24, plate: 0, mode: 0 }, ramp = [[25, '#f7f3d6'], [51, '#f8d35a'], [77.5, '#ee8a2a'], [104, '#cf3a24'], [130, '#5e0f2b']].map(([t, c]) => [t, new THREE.Color(c)]), col = t => { t = Math.min(130, Math.max(25, t)); const k = ramp.findIndex(q => q[0] >= t); if (k < 1) return ramp[0][1].clone(); const [a, b] = [ramp[k - 1], ramp[k]]; return a[1].clone().lerp(b[1], (t - a[0]) / (b[0] - a[0])); };
+const cur = () => H[`${st.amp}-${st.volt}-${st.plate}`], temp = p => { const t = raw(cur().t), x = Math.min(49, p[2] / 2 | 0), y = Math.min(44, p[3] / 2 | 0); return t[y * 50 + x] / 2; };
+const hc = document.createElement('canvas'); hc.width = 50; hc.height = 45; const ht = new THREE.CanvasTexture(hc); ht.colorSpace = THREE.SRGBColorSpace; const hb = ht.clone(); let sel = null; const boxl = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: '#ffe600', depthTest: false })); boxl.visible = false; boxl.matrixAutoUpdate = false; boxl.renderOrder = 9; S.add(boxl);
+function paint() {
+  const d = cur(); if (st.mode) { const t = raw(d.t), x = hc.getContext('2d'), im = x.createImageData(50, 45); for (let r = 0; r < 45; r++) for (let q = 0; q < 50; q++) { const c = col(t[r * 50 + q] / 2).convertLinearToSRGB(), k = ((44 - r) * 50 + q) * 4; im.data.set([c.r * 255, c.g * 255, c.b * 255, 255], k); } x.putImageData(im, 0, 0); ht.needsUpdate = hb.needsUpdate = true; }
+  bm[0].map = st.mode ? ht : tt; bm[1].map = st.mode ? hb : tb; bm[0].needsUpdate = bm[1].needsUpdate = true;
+  for (const o of inst) { o.material.color.copy(st.mode ? white : o.userData.c); o.material.metalness = st.mode ? 0 : o.userData.metal ? .75 : 0; o.userData.ps.forEach((p, k) => o.setColorAt(k, st.mode ? col(temp(p)) : p[1] === 'LED0603' ? new THREE.Color(LED[p[6]]) : white)); o.instanceColor.needsUpdate = true; }
+  $('key').hidden = !st.mode; for (const k of ['amp', 'volt', 'plate', 'mode']) for (const b of $(k).children) { b.setAttribute('aria-pressed', +b.dataset.v === st[k]); if (k !== 'mode') b.disabled = !st.mode; }
+  $('sum').textContent = st.mode ? `두 모터에 ${st.amp} A(실효값)를 쉬지 않고 흘릴 때: 보드 발열 ${d.w} W, FET 접합 ${d.tj} °C. 주위 25 °C, 바람 없음. 계산 어림이라 ±20 °C 틀릴 수 있다.` : '온도를 누르면 전류와 전압에 따라 어디가 뜨거워지는지 색으로 보인다.'; show(); draw();
+}
+function show() { const o = $('info'); o.hidden = !sel; boxl.visible = !!sel; if (!sel) return; const b = D.box[sel[1]]; boxl.matrix.copy(mat(sel)).multiply(M.makeTranslation((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (Math.max(b[2], 0) + b[5]) / 2)).scale(new THREE.Vector3(b[3] - b[0] + .3, b[4] - b[1] + .3, b[5] - Math.max(b[2], 0) + .3)); boxl.matrixWorldNeedsUpdate = true;
+  const l = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; }, r = [l('b', sel[0]), l('span', sel[6])]; if (sel[7] && sel[7] !== sel[6]) r.push(l('div', sel[7])); if (sel[8]) r.push(l('div', '한계 ' + sel[8].replace('C Ta', ' °C (주위 온도)').replace('C Tj', ' °C (칩 접합 온도)'))); if (st.mode) r.push(l('div', `이 자리의 기판 약 ${temp(sel).toFixed(0)} °C`)); o.replaceChildren(...r); }
+let due = 0; const draw = () => { if (!due) due = requestAnimationFrame(() => { due = 0; if (O.update()) draw(); R.render(S, cam); }); }; O.addEventListener('change', draw);
+const views = { iso: [.38, -1, .92], top: [0, -.001, 1], side: [0, -1, .16], bot: [0, -.001, -1] }, look = v => { const a = cam.aspect, d = Math.max(76 / Math.min(1, a / 1.12), 0) / Math.tan(cam.fov * Math.PI / 360) * (v === 'top' || v === 'bot' ? .68 : .8); O.target.set(50, 45, 2); cam.position.set(...views[v]).normalize().multiplyScalar(d).add(O.target); O.update(); draw(); };
+new ResizeObserver(() => { const b = $('view').getBoundingClientRect(), f = !cam.userData.ok; cam.aspect = b.width / b.height; cam.updateProjectionMatrix(); R.setSize(b.width, b.height, false); if (f) { cam.userData.ok = 1; look('iso'); } draw(); }).observe($('view'));
+for (const b of $('cam').children) b.onclick = () => look(b.dataset.v); for (const k of ['amp', 'volt', 'plate', 'mode']) for (const b of $(k).children) b.onclick = () => { st[k] = +b.dataset.v; paint(); };
+const ray = new THREE.Raycaster(); let dn; cv.onpointerdown = e => { dn = [e.clientX, e.clientY]; }; cv.onpointerup = e => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 6) return; const b = cv.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam); const h = ray.intersectObjects([board, ...inst])[0]; sel = h && h.object !== board ? h.object.userData.ps[h.instanceId] : null; show(); draw(); };
+$('q').oninput = e => { const v = e.target.value.trim().toUpperCase(); sel = v ? D.parts.find(p => p[0] === v) || null : null; if (sel?.[5] && cam.position.z > 0) look('bot'); if (sel && !sel[5] && cam.position.z < 0) look('iso'); show(); draw(); };
+cv.onkeydown = e => { const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12] }[e.key]; if (!k) return; e.preventDefault(); const s = new THREE.Spherical(), v = cam.position.clone().sub(O.target), q = new THREE.Quaternion().setFromUnitVectors(cam.up, new THREE.Vector3(0, 1, 0)); s.setFromVector3(v.applyQuaternion(q)); s.theta += k[0]; s.phi += k[1]; s.makeSafe(); cam.position.copy(v.setFromSpherical(s).applyQuaternion(q.invert())).add(O.target); O.update(); draw(); };
+paint(); wait.remove(); window.ready = 1;
+} catch (err) { wait.textContent = '3D를 그리지 못했다. 브라우저의 WebGL 이 꺼져 있거나 파일을 받지 못했다.'; console.error(err); }
+</script></body></html>

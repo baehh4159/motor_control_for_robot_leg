@@ -6,3 +6,4 @@ __pycache__/
 hardware/leg_driver/design/ref.fills.json
 hardware/leg_driver/design/optimized.edm.json
 hardware/leg_driver/design/placed.edm.json
+hardware/leg_driver/out/3d/*.step

@@ -1414,7 +1414,7 @@
       )
     )
   )
-  (symbol "STM32G474RET6"
+  (symbol "STM32G474RET3"
     (pin_names (offset 1))
     (in_bom yes)
     (on_board yes)
@@ -1422,7 +1422,7 @@
       (at 0 0 0)
       (effects (font (size 1.273048 1.273048)) (justify left bottom))
     )
-    (property "Value" "STM32G474RET6"
+    (property "Value" "STM32G474RET3"
       (at 0 0 0)
       (effects (font (size 1.273048 1.273048)) (justify left bottom))
     )
@@ -1442,10 +1442,10 @@
       (at 0 0 0)
       (effects (font (size 1.273048 1.273048)) (justify left bottom) hide)
     )
-    (symbol "STM32G474RET6_0_1"
+    (symbol "STM32G474RET3_0_1"
       (rectangle (start -20.32 55.88) (end 20.32 -55.88) (stroke (width 0.254) (type default) (color 128 0 0 1)) (fill (type color) (color 255 255 176 1)))
     )
-    (symbol "STM32G474RET6_1_1"
+    (symbol "STM32G474RET3_1_1"
       (pin power_in line
         (at -27.94 53.34 0)
         (length 7.62)

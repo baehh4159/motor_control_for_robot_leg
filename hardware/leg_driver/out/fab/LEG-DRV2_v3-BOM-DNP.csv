@@ -1,6 +1,6 @@
 ﻿Comment,Designator,Footprint,LCSC Part #,Quantity,MPN,Manufacturer,Description,Specs
-1nF,"C51,C52,C53",C0603,,3,,,,Block=MO; Dielectric=C0G; Rating=100V
-1nF,"C71,C72,C73",C0603,,3,,,,Block=MO2; Dielectric=C0G; Rating=100V
+1nF,"C51,C52,C53",C0603,,3,,,,Block=MO; Dielectric=C0G; Rating=100V; Tmax=125C Ta
+1nF,"C71,C72,C73",C0603,,3,,,,Block=MO2; Dielectric=C0G; Rating=100V; Tmax=125C Ta
 4.7,"R20,R21,R22",R1206,,3,,,,Block=MO; Tolerance=1%
 5.1k,R33,R0402,,1,,,,Block=DRV2; Tolerance=1%
 4.7,"R34,R35,R36",R1206,,3,,,,Block=MO2; Tolerance=1%

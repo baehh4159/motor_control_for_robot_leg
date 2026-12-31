@@ -292,12 +292,12 @@
    }
   ],
   "checks": [
-   "확인됨: 크리스털 부하 용량. 12pF/2 + 기생 2~7 pF = 8~13 pF, 규격 10 pF",
-   "확인됨: HSE 기동 여유. gm_crit 0.92 mA/V < 1.5 mA/V (C0 3 pF 가정)",
+   "확인됨: 크리스털 부하 용량. 8.2pF/2 + 기생 2~7 pF = 6.1~11.1 pF, 규격 8 pF",
+   "확인됨: HSE 기동 여유. gm_crit 0.55 mA/V < 1.5 mA/V (C0 3 pF 가정)",
    "확인됨: 전원 전압. 3.3 V, 허용 1.71~3.6 V"
   ],
   "notes": [
-   "STM32G474RET6: Cortex-M4 170 MHz, 플래시 512 KB, RAM 128 KB, LQFP64. 넷 이름은 pins 매개변수나 sch.connect 로 붙이세요."
+   "STM32G474RET3: Cortex-M4 170 MHz, 플래시 512 KB, RAM 128 KB, LQFP64. 넷 이름은 pins 매개변수나 sch.connect 로 붙이세요."
   ]
  },
  "ISF": {

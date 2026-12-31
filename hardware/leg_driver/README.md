@@ -10,6 +10,7 @@ MN4004 두 개(엉덩이 M1, 무릎 M2)를 STM32G474 하나로 돌리는 보드.
 |---|---|
 | 회로도 6장 | `docs/LEG-DRV2_schematic.pdf` |
 | 전장 배선도, 부착 도면 | `docs/LEG-DRV2_wiring.pdf` |
+| 부품을 얹은 3D | `out/3d/LEG-DRV2_v3_step.zip`(STEP), `docs/board_3d.png`, `docs/board_3d_heat.png`, 뷰어 `out/3d/view/` |
 | 기판 그림 | `docs/board_top.png`, `board_bottom.png`, `board_routing.png`, `board_layers.png`(L1 L2 / L3 L4) |
 | 제조 파일(거버, 드릴) | `out/fab/LEG-DRV2_v3_gerber.zip` |
 | 조립 파일(BOM, 좌표) | `out/fab/LEG-DRV2_v3_assembly.zip` |
@@ -17,7 +18,7 @@ MN4004 두 개(엉덩이 M1, 무릎 M2)를 STM32G474 하나로 돌리는 보드.
 | 설계 의도, 비아와 선 하나하나의 까닭 | `docs/intent.md`, `check/intent.csv` |
 | KiCad, 알티움 | `out/kicad/`, `out/altium/` |
 | 알루미늄 판 | `mechanical/adapter_plate.dxf` |
-| 검사 결과 | `check/kicad_drc.rpt`, `check/thermal.txt`, `check/neck.txt` |
+| 검사 결과 | `check/kicad_drc.rpt`, `check/thermal.txt`, `check/hot.txt`(부품마다 온도 여유), `check/neck.txt` |
 
 ## 버전
 
@@ -83,7 +84,25 @@ XT30 → TVS → 이상 다이오드(LM74700) → VM → 벅 5 V → LDO 3.3 V. 
 | 7 Arms | 77 °C | 67 °C | 100 °C | 86 °C |
 | 9 Arms | 98 °C | 83 °C | 126 °C | 106 °C |
 
-`src/thermal.py` 의 2차원 어림이라 ±20 °C 는 틀릴 수 있다. STM32G474RET6 은 주위 85 °C 까지라 48 V 에서 두 모터에 9 A 를 계속 흘리면 MCU 가 먼저 한계를 넘는다(MCU 자리의 기판이 알루미늄 판이 있으면 약 95 °C, 없으면 98 °C). 이 조건은 짧게만 쓴다. 보드의 NTC 로 90 °C 부터 전류를 줄이고 110 °C 에서 멈추게 한다.
+`src/thermal.py` 의 2차원 어림이라 ±20 °C 는 틀릴 수 있다. 보드의 NTC 로 90 °C 부터 전류를 줄이고 110 °C 에서 멈추게 한다.
+
+48 V 9 A 에서 보드 발열은 14.4 W 다. FET 하나의 0.83 W 가운데 도통이 0.27, 스위칭이 0.42, 역회복과 출력 용량이 0.15 W 다. 전류보다 전압과 스위칭이 크다. 게이트 전류를 올려 스위칭 시간을 반으로 줄이면 FET 접합이 126 → 107 °C 로 내려간다(대신 링잉과 노이즈가 는다. 파형을 보고 정한다).
+
+### 온도 등급
+
+자리의 기판 온도보다 한계가 높은 부품으로 골랐다. 한계는 BOM 의 `Tmax`, 여유는 `check/hot.txt`(`python3 check/hot.py`)에 있다.
+
+| 부품 | 전 | 지금 | 한계 |
+|---|---|---|---|
+| U6 | STM32G474RET6, 85 °C | STM32G474RET3 | 125 °C |
+| C43 C44 C63 C64 | 등급 없음 | Rubycon 63PZK220M10X20 (하이브리드, 125 °C 4000 시간) | 125 °C |
+| Y1, C28 C29 | TXC 7M-24.000MEEQ-T, 12 pF | Abracon ABM8AIG-24.000MHZ-8-2Z-T(CL 8 pF), 8.2 pF | 125 °C |
+| D8 D9 D10 | 등급 없음 | Vishay TLMG1100, TLMS1100, TLMY1100. 전원 LED 가 파랑에서 노랑으로 바뀌었다 | 105 °C |
+| FB1~FB4 | 등급 없음 | Murata BLM18KG601SN1D | 125 °C |
+
+세라믹 콘덴서는 전부터 X7R, C0G(125 °C)다. X5R(85 °C)로 바꾸면 안 된다.
+
+**남은 약점은 J4, J6, J7, J8(JST PH, 85 °C)이다.** 48 V 두 모터 9 A 를 계속 흘리면 자리가 88~90 °C 로 3~5 °C 넘는다. 24 V 에서는 11 °C 넘게 남는다. 같은 2.0 mm 간격의 Molex Micro-Latch 53253 이 105 °C 지만 구멍 치수를 도면으로 확인하지 못해 바꾸지 않았다. 48 V 에서는 연속 7 A 까지만 쓴다.
 
 ## 검사
 
@@ -106,8 +125,8 @@ M1_A, M2_A 의 상 구리에 폭 지적이 있다(가장 좁은 곳 4.3 mm, 외�
 
 ## 주문 전에 할 일
 
-1. 커넥터(XT30PW, MR30PW, JST PH, 단자대)와 인덕터 등 풋프린트를 제조사 도면과 1:1 로 견준다. 9종은 데이터시트와 대조하지 않았다.
-2. BOM 의 저항, 콘덴서에 주문 번호를 정한다. 전해 콘덴서는 지름 10 mm, 리드 간격 5 mm, 63 V, 저 ESR.
+1. 커넥터(XT30PW, MR30PW, JST PH, 단자대)와 인덕터 등 풋프린트를 제조사 도면과 1:1 로 견준다. XT30PW 와 MR30PW 는 핀과 고정 구멍의 간격이 AMASS 도면과 맞는 것을 확인했고, 나머지 7종은 대조하지 않았다.
+2. BOM 의 저항, 콘덴서에 주문 번호를 정한다. 세라믹은 X7R 또는 C0G 만. 63PZK220M10X20 은 재고가 드물다(납기 약 22주로 나온 곳이 있다). KEMET A7C3MW227M1JAAS013 이 같은 125 °C 다. 24 V 로만 쓰면 105 °C 급 63YXJ220M10X20 도 된다.
 3. 제조사의 2 oz 최소 선폭과 간격을 확인한다. 이 판은 선 0.2 mm, 간격 0.2 mm, 비아 0.3/0.56 mm.
 4. 알티움에서 한 번 열어 본다. 알티움 파일은 실제 프로그램으로 열어 보지 못했다.
 
@@ -127,5 +146,7 @@ bash src/build.sh && bash src/release.sh
 | 전력 부품의 자리 | `src/place.mjs` |
 | 신호 부품의 자리 | `REF=1 node src/layout.mjs && node src/placeopt.mjs design/ref.edm.json design/place.json <시작값> <초> 90 2.2`. 시작값을 바꿔 여러 번 |
 | 신호 배선 | 위의 어느 것이든 바꿨으면 `bash src/reroute.sh`. 네 시작값으로 동시에 돌려 가장 나은 것을 고른다(약 6분) |
+
+3D 는 `KICAD_3D=<kicad-packages3d 의 3dmodels> <cadquery 가 있는 python> src/model3d.py` 와 `python3 src/heat3d.py`. 부품 모양은 KiCad 라이브러리의 것이고 XT30PW-M, MR30PW-M, Q5B, 전해 콘덴서는 도면 치수로 그렸다. DNP 부품은 없다.
 
 재는 도구: `python3 src/dc_drop.py build/copper.json`(저항, MCU 밑 접지 전압), `python3 src/loop_l.py build/copper.json`(스위칭 고리), `node check/neck.mjs`(안쪽 면의 목).
