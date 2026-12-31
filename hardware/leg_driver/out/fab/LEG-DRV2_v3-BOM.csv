@@ -51,6 +51,7 @@
 1nF,"C88,C90,C92",C0402,,3,,,,Block=LC; Dielectric=C0G; Rating=50V; Tmax=125C Ta
 10nF,"C93,C95,C97",C0603,,3,,,,Block=LC2; Dielectric=X7R; Rating=100V; Tmax=125C Ta
 1nF,"C94,C96,C98",C0402,,3,,,,Block=LC2; Dielectric=C0G; Rating=50V; Tmax=125C Ta
+10uF,C99,C0805,,1,,,,Block=FAN; Dielectric=X7R; Rating=16V; Tmax=125C Ta
 SMBJ51CA,D1,SMB,,1,SMBJ51CA,Littelfuse,,Block=IN; Vclamp=82.4V; Vrwm=51V
 BAT54C,D2,SOT23,,1,BAT54C,Nexperia,,Block=BR
 SS510C 100V 5A,D3,SMC,,1,SS510C,,,Block=BR; Spec=Schottky 100V 5A SMC
@@ -66,6 +67,7 @@ MR30PW-M,"J3,J5",AMASS_MR30PW-M_1x03_P3.50mm_Horizontal,,2,MR30PW-M,AMASS,,Block
 B8B-PH-K,"J4,J6",JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,,2,B8B-PH-K-S(LF)(SN),JST,,Block=ENC; Edge=any; Tmax=85C Ta
 B3B-PH-K,"J7,J8",JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,,2,B3B-PH-K-S(LF)(SN),JST,,Block=IO; Edge=any; Tmax=85C Ta
 HDR 1x7 2.54mm,J9,PinHeader_1x07_P2.54mm_Vertical,,1,,,,Block=IO; Edge=any
+B2B-PH-K,J10,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,,1,B2B-PH-K-S(LF)(SN),JST,,Block=FAN; Edge=any; Tmax=85C Ta
 33uH,L1,L_XAL6060,,1,XAL6060-333MEC,Coilcraft,,Block=BUCK; DCR=105mohm; Irms=3.6A; Isat=3.7A; Tmax=125C Ta
 CSD19502Q5B,"Q1,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q13,Q14",SON8_TI_Q5B,,13,CSD19502Q5B,TI,,Block=ID; Rdson=4.1mohm; ThetaJA=50; Tmax=150C Tj
 IRLR3110ZPbF,Q2,TO-252-2,,1,IRLR3110ZPbF,Infineon,,Block=BR

@@ -37,6 +37,7 @@ for (const [i, s] of [[1, 's3'], [2, 's4']]) {
 await add('CAN', 's5', 'can', { phy: '3.3V', rate: 5, conn: 'none', stb: 'gnd', term: 'split' });
 await add('IO', 's5', C.io); await add('SNS', 's5', C.sense);
 for (const [i, s] of [[1, 's3'], [2, 's4']]) await add(`M${i}LC`, s, C.loopcaps, { pre: i === 1 ? 'DRV' : 'DRV2' });
+await add('FAN', 's1', C.fan); // 맨 뒤에 넣어 다른 부품의 번호가 바뀌지 않는다
 // DRV8323 의 SDO 풀업은 두 칩이 한 버스를 쓰므로 하나만 단다
 run([{ op: 'part.set', ref: info.M2.refs.RSO, dnp: true }]);
 // 온도 등급: 자리마다 기판 온도보다 높은 부품을 고르고 한계를 BOM 에 남긴다. 값은 제조사 데이터시트의 동작 온도(Ta) 또는 접합 온도(Tj). 여유는 check/hot.py 가 잰다

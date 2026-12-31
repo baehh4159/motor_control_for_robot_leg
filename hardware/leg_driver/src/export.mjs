@@ -2,7 +2,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import { imp } from './engine.mjs';
 const e = JSON.parse(fs.readFileSync('design/leg_driver_pcb.edm.json')), fills = JSON.parse(fs.readFileSync('design/leg_driver_pcb.fills.json'));
 const { exportAltium } = await imp('altium/export.js'), { importAltium } = await imp('altium/import.js'), { exportKicad } = await imp('kicad/export.js'), { importKicad } = await imp('kicad/import.js'), cam = await imp('cam/index.js'), { extractNets } = await imp('core/nets.js');
-fs.rmSync('out', { recursive: true, force: true }); const save = (d, files) => { for (const f of files) { const p = path.join('out', d, f.name); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, f.data ?? f.bytes); } };
+for (const d of ['altium', 'fab', 'kicad']) fs.rmSync('out/' + d, { recursive: true, force: true });  // out/3d 는 다른 스크립트가 만든다
+ const save = (d, files) => { for (const f of files) { const p = path.join('out', d, f.name); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, f.data ?? f.bytes); } };
 const cu = (t) => ({ type: 'copper', t }), st = [{ type: 'mask', name: '솔더마스크', t: 0.02, mat: 'LPI', er: 3.8 }, cu(0.07), { type: 'prepreg', name: '프리프레그', t: 0.2, mat: 'FR-4', er: 4.4 }, cu(0.035), { type: 'core', name: '코어', t: 0.95, mat: 'FR-4', er: 4.6 }, cu(0.035), { type: 'prepreg', name: '프리프레그', t: 0.2, mat: 'FR-4', er: 4.4 }, cu(0.07), { type: 'mask', name: '솔더마스크', t: 0.02, mat: 'LPI', er: 3.8 }];
 e.board.stack = st; e.meta.name = 'LEG-DRV2';
 const sig = m => { const n = extractNets(m), o = new Map(); for (const [k, g] of n.nets) o.set([...g.pins].map(p => typeof p === 'string' ? p : p.join ? p.join('.') : `${p.ref}.${p.pin ?? p.n}`).sort().join(','), k); return o; }, A = sig(e);

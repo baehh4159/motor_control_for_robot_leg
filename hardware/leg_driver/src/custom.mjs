@@ -2,8 +2,8 @@
 import { imp } from './engine.mjs';
 const { icSym, mosfet, twoPin } = await imp('blocks/symbols.js'), { getFootprint } = await imp('lib/library.js'), { IC } = await imp('blocks/parts.js');
 const FP = {}; const fp = async id => (FP[id] ||= { ...(await getFootprint(id)), id });
-const [XT30, MR30, PH8, PH3, HDR7, TB2, TO252, HOLE] = await Promise.all(['AMASS_XT30PW-M_1x02_P2.50mm_Horizontal', 'AMASS_MR30PW-M_1x03_P3.50mm_Horizontal', 'JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical', 'JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical', 'PinHeader_1x07_P2.54mm_Vertical', 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal', 'TO-252-2', 'MountingHole_3.2mm_M3_Pad_Via'].map(fp));
-const fps = Object.fromEntries([XT30, MR30, PH8, PH3, HDR7, TB2, TO252, HOLE].map(f => [f.id, f]));
+const [XT30, MR30, PH8, PH3, PH2, HDR7, TB2, TO252, HOLE] = await Promise.all(['AMASS_XT30PW-M_1x02_P2.50mm_Horizontal', 'AMASS_MR30PW-M_1x03_P3.50mm_Horizontal', 'JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical', 'JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical', 'JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical', 'PinHeader_1x07_P2.54mm_Vertical', 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal', 'TO-252-2', 'MountingHole_3.2mm_M3_Pad_Via'].map(fp));
+const fps = Object.fromEntries([XT30, MR30, PH8, PH3, PH2, HDR7, TB2, TO252, HOLE].map(f => [f.id, f]));
 /** 커넥터 심볼: 핀이 오른쪽으로 나간다 */
 const conn = (id, names, f, desc) => icSym(id, Object.fromEntries(names.map((n, i) => [i + 1, [n, 'pas']])), { prefix: 'J', right: names.map((_, i) => i + 1), plen: 200, minW: 400, kind: 'CONN', fps: [f.id], desc, src: f.src });
 const P = s => Object.fromEntries(s.split(',').map(t => { const [n, name, et] = t.trim().split(/\s+/); return [n, [name, et]]; }));
@@ -99,6 +99,13 @@ export const io = { id: 'io', tag: 'IO', title: 'FOOT LOAD CELL  CAN  SWD/UART  
 } };
 
 /** 버스 전압과 브리지 온도, 상태 LED */
+export const fan = { id: 'fan', tag: 'FAN', title: 'COOLING FAN 5V', params: {}, fps, draw(k) { k.def_('GND', 'gnd', 0).def_('5V', 'power', 5);
+  k.part('J1', conn('FAN2', ['5V', 'GND'], PH2, 'JST PH 2-pin: 40x40x10 mm 5V fan'), 'B2B-PH-K', 0, 0, { MPN: 'B2B-PH-K-S(LF)(SN)', Manufacturer: 'JST', Edge: 'any' });
+  const [x, y] = k.at('J1.1'), y2 = k.at('J1.2')[1], t = y + 400; k.w('J1.1', [x + 200, y], [x + 200, t], [x + 1500, t]).pwr('5V', x + 1500, t).cap('C1', 10e-6, 16, x + 900, t - 400, { size: '0805', lab: 'r' }).w('C1.1', [x + 900, t]).gnd(x + 900, t - 600).w('J1.2', [x + 300, y2]).gnd(x + 300, y2 - 200).w([x + 300, y2], [x + 300, y2 - 200]).net('5V', 'J1.1 C1.1').net('GND', 'J1.2 C1.2');
+  k.basis('Always on with 5V: cooling does not depend on firmware. 0.2 A max, buck is sized for 0.6 A.'); k.edge('J1', '모서리').near('C1', 'J1.1', 8, '팬 모터의 전류 리플');
+} };
+
+/** VBUS, 온도, LED */
 export const sense = { id: 'sense', tag: 'SNS', title: 'VBUS  BRIDGE NTC  LED', params: {}, fps, draw(k) { k.def_('GND', 'gnd', 0);
   k.def_('VM', 'power', 48).def_('3V3A', 'power', 3.3).def_('3V3', 'power', 3.3);
   k.r('R1', 100e3, 0, 300, { size: '0603' }).r('R2', 5600, 0, -300).w('R1.2', 'R2.1').pwr('VM', 0, 500).gnd(0, -500).w([0, 0], [1500, 0]).port('VBUS', 1500, 0, 0, 'out').cap('C1', 10e-9, 50, 900, -300, { lab: 'r' }).w('C1.1', [900, 0]).gnd(900, -500).net('VM', 'R1.1').net('VBUS', 'R1.2 R2.1 C1.1').net('GND', 'R2.2 C1.2');

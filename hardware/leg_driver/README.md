@@ -10,15 +10,15 @@ MN4004 두 개(엉덩이 M1, 무릎 M2)를 STM32G474 하나로 돌리는 보드.
 |---|---|
 | 회로도 6장 | `docs/LEG-DRV2_schematic.pdf` |
 | 전장 배선도, 부착 도면 | `docs/LEG-DRV2_wiring.pdf` |
-| 부품을 얹은 3D | `out/3d/LEG-DRV2_v3_step.zip`(STEP), `docs/board_3d.png`, `docs/board_3d_heat.png`, 뷰어 `out/3d/view/` |
+| 부품을 얹은 3D | `out/3d/LEG-DRV2_v3_step.zip`(STEP), `docs/board_3d.png`, `docs/board_3d_cooled.png`(방열판과 팬), `docs/board_3d_heat.png`, 뷰어 `out/3d/view/` |
 | 기판 그림 | `docs/board_top.png`, `board_bottom.png`, `board_routing.png`, `board_layers.png`(L1 L2 / L3 L4) |
 | 제조 파일(거버, 드릴) | `out/fab/LEG-DRV2_v3_gerber.zip` |
 | 조립 파일(BOM, 좌표) | `out/fab/LEG-DRV2_v3_assembly.zip` |
 | 전력 흐름(거버 위에 그린 전류) | `docs/power_flow.png` |
 | 설계 의도, 비아와 선 하나하나의 까닭 | `docs/intent.md`, `check/intent.csv` |
 | KiCad, 알티움 | `out/kicad/`, `out/altium/` |
-| 알루미늄 판 | `mechanical/adapter_plate.dxf` |
-| 검사 결과 | `check/kicad_drc.rpt`, `check/thermal.txt`, `check/hot.txt`(부품마다 온도 여유), `check/neck.txt` |
+| 방열 구조 | `docs/3_cooling.png`(단면, 조립 순서, 살 것), `mechanical/adapter_plate.dxf`(판), `mechanical/fan_duct.stl`(인쇄할 덕트), `out/3d/LEG-DRV2_v3_cooled_step.zip`(보드까지 조립한 STEP) |
+| 검사 결과 | `check/kicad_drc.rpt`, `check/thermal.txt`, `check/cooling.txt`(방열판과 팬), `check/hot.txt`(부품마다 온도 여유), `check/neck.txt` |
 
 ## 버전
 
@@ -34,7 +34,7 @@ MN4004 두 개(엉덩이 M1, 무릎 M2)를 STM32G474 하나로 돌리는 보드.
 | 신호 비아 | 175개 | 155개 |
 | 파일 | `releases/v1.0/` | 이 폴더 |
 
-회로도 조금 바뀌었다. 상마다 10 nF 스위칭 콘덴서와 감지선 1 nF, 드라이버마다 VDRAIN 감지선을 더했다(부품 206 → 220).
+회로도 조금 바뀌었다. 상마다 10 nF 스위칭 콘덴서와 감지선 1 nF, 드라이버마다 VDRAIN 감지선을 더했다(부품 206 → 220). 뒤에 팬 커넥터 J10 과 콘덴서 C99 를 더해 222개다.
 
 v2 는 버렸다. 신호 길이를 줄이려고 MCU 를 브리지 쪽으로 올린 판이라 모터 전류가 MCU 밑을 지났고, 구리 손실도 0.68 W 로 v1.0 보다 컸다. 견준 그림은 `docs/power_flow_v2_v3.png`, 파일은 git 기록 1ea6b5b 에 있다.
 
@@ -88,6 +88,19 @@ XT30 → TVS → 이상 다이오드(LM74700) → VM → 벅 5 V → LDO 3.3 V. 
 
 48 V 9 A 에서 보드 발열은 14.4 W 다. FET 하나의 0.83 W 가운데 도통이 0.27, 스위칭이 0.42, 역회복과 출력 용량이 0.15 W 다. 전류보다 전압과 스위칭이 크다. 게이트 전류를 올려 스위칭 시간을 반으로 줄이면 FET 접합이 126 → 107 °C 로 내려간다(대신 링잉과 노이즈가 는다. 파형을 보고 정한다).
 
+### 방열 구조
+
+FET → 비아 → 무른 패드 3 mm → 알루미늄 판 3 mm → 방열판 100 x 25 x 10 mm. 위쪽 끝의 40 x 40 x 10 mm 5 V 팬이 인쇄한 덕트를 거쳐 기판 위와 방열판 핀 사이로 함께 분다. 방열판은 캐리지 옆의 빈 곳에 들어간다. 팬은 J10(5 V 0.2 A)에 꽂으며 늘 돈다.
+
+| 두 모터 연속, FET 접합 | 보드만 | + 판 | + 판, 방열판 | + 판, 방열판, 팬 |
+|---|---|---|---|---|
+| 24 V 9 A | 98 °C | 83 °C | 76 °C | 57 °C |
+| 48 V 4 A | 70 °C | 61 °C | 57 °C | 45 °C |
+| 48 V 7 A | 100 °C | 86 °C | 78 °C | 59 °C |
+| 48 V 9 A | 126 °C | 106 °C | 95 °C | 70 °C |
+
+`src/cooling.py` 의 어림이다(±20 °C). 팬은 최대 풍량의 60 % 만 흐른다고 보았다. 덕트에서 캐리지까지 1.6 mm, 기판까지 1.2 mm 이고, 3D 로 냉각 부품과 보드, 캐리지의 겹침이 없는 것을 확인했다(`src/cooler3d.py check`). 실물로 재지 않았다.
+
 ### 온도 등급
 
 자리의 기판 온도보다 한계가 높은 부품으로 골랐다. 한계는 BOM 의 `Tmax`, 여유는 `check/hot.txt`(`python3 check/hot.py`)에 있다.
@@ -102,14 +115,14 @@ XT30 → TVS → 이상 다이오드(LM74700) → VM → 벅 5 V → LDO 3.3 V. 
 
 세라믹 콘덴서는 전부터 X7R, C0G(125 °C)다. X5R(85 °C)로 바꾸면 안 된다.
 
-**남은 약점은 J4, J6, J7, J8(JST PH, 85 °C)이다.** 48 V 두 모터 9 A 를 계속 흘리면 자리가 88~90 °C 로 3~5 °C 넘는다. 24 V 에서는 11 °C 넘게 남는다. 같은 2.0 mm 간격의 Molex Micro-Latch 53253 이 105 °C 지만 구멍 치수를 도면으로 확인하지 못해 바꾸지 않았다. 48 V 에서는 연속 7 A 까지만 쓴다.
+**남은 약점은 J4, J6, J7, J8, J10(JST PH, 85 °C)이다.** 48 V 두 모터 9 A 를 계속 흘리면 자리가 88~90 °C 로 3~5 °C 넘는다. 24 V 에서는 11 °C 넘게 남는다. 같은 2.0 mm 간격의 Molex Micro-Latch 53253 이 105 °C 지만 구멍 치수를 도면으로 확인하지 못해 바꾸지 않았다. 48 V 에서는 연속 7 A 까지만 쓴다. 방열판과 팬까지 달면 이 자리가 61 °C 로 내려가 이 제한이 없어진다.
 
 ## 검사
 
 | 검사 | 결과 |
 |---|---|
 | 회로도 ERC | 오류 0, 경고 15 |
-| 까닭 없는 비아와 선 (`src/audit.mjs`) | 비아 653개, 선 1244개 가운데 0 |
+| 까닭 없는 비아와 선 (`src/audit.mjs`) | 비아 653개, 선 1247개 가운데 0 |
 | 배선 | 미배선 0. 신호 길이 2650 mm(최단의 1.15배), 신호 비아 155개, 3층을 지나는 신호 없음 |
 | 혼자 다시 깔면 나아지는 신호 | 0 |
 | 전원 비아 하나의 최대 전류 | 1.23 A (한계 1.6 A 로 잡음) |
@@ -117,7 +130,7 @@ XT30 → TVS → 이상 다이오드(LM74700) → VM → 벅 5 V → LDO 3.3 V. 
 | 감지선 옆 0.3 mm 안을 나란히 가는 선 | PWM, SPI 0 mm. 모터 온도 신호가 상 감지선 옆을 1.2 mm 지난다 |
 | 거버 되읽기 도통 검사 | 뜻하지 않은 합선 0, 끊김 0 |
 | KiCad 7.0.11 에서 면을 다시 채운 DRC | 미배선 0. 간격 8건은 넷 타이의 GND, VM 쪽 목이 같은 넷의 면과 닿는 곳. 나머지는 실크와 풋프린트 이름 |
-| KiCad, 알티움 파일 되읽기 | 부품 220, 넷 148, 핀 묶음 같음 |
+| KiCad, 알티움 파일 되읽기 | 부품 222, 넷 148, 핀 묶음 같음 |
 
 v1.0 을 만들 때 거버 되읽기에서 큰 잘못을 하나 찾아 고쳤다. 션트 감지선의 넷 타이 목에 GND 면이 닿아 션트 6개가 모두 단락될 뻔했다. DRC 는 이것을 보지 못했다. 지금은 넷 타이 둘레에 채움 금지 구역이 있다. **KiCad 나 알티움에서 면을 다시 채울 때 이 구역을 지우면 안 된다.**
 
@@ -125,7 +138,7 @@ M1_A, M2_A 의 상 구리에 폭 지적이 있다(가장 좁은 곳 4.3 mm, 외�
 
 ## 주문 전에 할 일
 
-1. 커넥터(XT30PW, MR30PW, JST PH, 단자대)와 인덕터 등 풋프린트를 제조사 도면과 1:1 로 견준다. XT30PW 와 MR30PW 는 핀과 고정 구멍의 간격이 AMASS 도면과 맞는 것을 확인했고, 나머지 7종은 대조하지 않았다.
+1. 커넥터(XT30PW, MR30PW, JST PH, 단자대)와 인덕터 등 풋프린트를 제조사 도면과 1:1 로 견준다. XT30PW 와 MR30PW 는 핀과 고정 구멍의 간격이 AMASS 도면과 맞는 것을 확인했고, 나머지 8종은 대조하지 않았다.
 2. BOM 의 저항, 콘덴서에 주문 번호를 정한다. 세라믹은 X7R 또는 C0G 만. 63PZK220M10X20 은 재고가 드물다(납기 약 22주로 나온 곳이 있다). KEMET A7C3MW227M1JAAS013 이 같은 125 °C 다. 일반 전해로 바꾸지 않는다. 모터 하나에 9 A 를 흘리면 콘덴서 하나에 리플이 최대 약 2.9 A 걸리는데 63PZK 는 4.3 A, 105 °C 급 63YXJ220M10X20 은 1.2 A 까지다(연속 약 3.7 A 로 제한하면 쓸 수 있다).
 3. 제조사의 2 oz 최소 선폭과 간격을 확인한다. 이 판은 선 0.2 mm, 간격 0.2 mm, 비아 0.3/0.56 mm.
 4. 알티움에서 한 번 열어 본다. 알티움 파일은 실제 프로그램으로 열어 보지 못했다.
@@ -147,6 +160,6 @@ bash src/build.sh && bash src/release.sh
 | 신호 부품의 자리 | `REF=1 node src/layout.mjs && node src/placeopt.mjs design/ref.edm.json design/place.json <시작값> <초> 90 2.2`. 시작값을 바꿔 여러 번 |
 | 신호 배선 | 위의 어느 것이든 바꿨으면 `bash src/reroute.sh`. 네 시작값으로 동시에 돌려 가장 나은 것을 고른다(약 6분) |
 
-3D 는 `KICAD_3D=<kicad-packages3d 의 3dmodels> <cadquery 가 있는 python> src/model3d.py` 와 `python3 src/heat3d.py`. 부품 모양은 KiCad 라이브러리의 것이고 XT30PW-M, MR30PW-M, Q5B, 전해 콘덴서는 도면 치수로 그렸다. DNP 부품은 없다.
+3D 는 `KICAD_3D=<kicad-packages3d 의 3dmodels> <cadquery 가 있는 python> src/model3d.py` 와 `python3 src/heat3d.py`, 냉각 부품은 `src/cooler3d.py`(STEP, STL, 겹침 검사). 부품 모양은 KiCad 라이브러리의 것이고 XT30PW-M, MR30PW-M, Q5B, 전해 콘덴서는 도면 치수로 그렸다. DNP 부품은 없다.
 
 재는 도구: `python3 src/dc_drop.py build/copper.json`(저항, MCU 밑 접지 전압), `python3 src/loop_l.py build/copper.json`(스위칭 고리), `node check/neck.mjs`(안쪽 면의 목).

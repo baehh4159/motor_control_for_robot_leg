@@ -1,7 +1,7 @@
 ** Drc report for out/kicad/LEG-DRV2.kicad_pcb **
-** Created on 2026-12-31 06:26:56 **
+** Created on 2026-12-31 06:41:49 **
 
-** Found 198 DRC violations **
+** Found 201 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(104.6200 mm, 64.4000 mm): PCB Text '-' on F.Silkscreen
@@ -132,12 +132,24 @@
     @(94.0200 mm, 64.4000 mm): PCB Text '+' on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
+    @(123.5600 mm, 139.5100 mm): Line on F.Silkscreen
+    @(123.1500 mm, 136.8200 mm): PCB Text '+' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
     @(108.5600 mm, 134.7900 mm): Line on F.Silkscreen
     @(95.5900 mm, 134.9500 mm): PCB Text 'CS' on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(108.5600 mm, 134.7900 mm): Line on F.Silkscreen
     @(97.5900 mm, 134.9500 mm): PCB Text 'CK' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(131.9800 mm, 137.1500 mm): Reference 'J10'
+    @(131.4000 mm, 137.3000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(131.9800 mm, 137.1500 mm): Reference 'J10'
+    @(131.4000 mm, 139.3600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(147.0000 mm, 76.3000 mm): Reference 'NT13'
@@ -716,13 +728,13 @@
     @(92.0000 mm, 76.3000 mm): Reference 'NT14'
 [lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
     Local override; Severity: warning
-    @(54.0000 mm, 136.0000 mm): Footprint Hh1011
+    @(54.0000 mm, 136.0000 mm): Footprint Hh1019
 [lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
     Local override; Severity: warning
-    @(54.0000 mm, 54.0000 mm): Footprint Hh1012
+    @(54.0000 mm, 54.0000 mm): Footprint Hh1020
 [lib_footprint_issues]: Footprint 'Hole' not found in library 'LEG-DRV2'.
     Local override; Severity: warning
-    @(146.0000 mm, 54.0000 mm): Footprint Hh1013
+    @(146.0000 mm, 54.0000 mm): Footprint Hh1021
 [clearance]: Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.0000 mm)
     Rule: netclass 'Power'; Severity: error
     @(-0.5000 mm, -0.2500 mm): Polygon on Top
