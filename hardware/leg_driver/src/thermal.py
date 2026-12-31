@@ -20,17 +20,20 @@ for l, t in T.items():
             for h in p['holes']: m &= ~inside(h, X, Y)
             cov |= m
     kt += np.where(cov, 380 * t, 0.15 * 380 * t)      # 구리가 없는 칸은 배선만 있다고 본다
+FET, GATE, QG = 'ISC025N08NM6', (.12, .24), 55e-9    # 브리지 FET, 게이트 전류(켤 때, 끌 때 A), 게이트 전하(드라이버 손실)
 def loss(I, V, fs=20e3):
-    """FET 하나의 손실 W: 도통(뜨거울 때 6.6 mohm), 스위칭(IDRIVE 60/120 mA, Qgd 8.6 nC), 역회복 275 nC, 출력 용량"""
-    ia = I * 2 ** .5 / np.pi; return I * I * 6.6e-3 / 2 + .5 * V * ia * (143e-9 + 72e-9) * fs + (275e-9 * V * fs / 2 * min(1, I / 9) if I else 0) + .5 * 700e-12 * V * V * fs
+    """브리지 FET 하나의 손실 W. 식은 src/optimize_drive.py 한 곳에만 둔다: 도통(뜨거울 때 1.6배), 스위칭, 역회복, 출력 용량, 데드타임"""
+    from optimize_drive import ev
+    return ev(FET, V, I, *GATE)[0] if I else 0
+def loss_q1(I, V): return min(10, 2 * 3 * I * I * .5 / V + 1) ** 2 * 6.1e-3      # 이상 다이오드 Q1(CSD19502Q5B)
 def solve(I, V, Ta, plate, motors=2):
     q = np.zeros(X.shape); P = {}
     for r, p in e['parts'].items():
         c, s = p['pcb'], 0.; n = int(''.join(ch for ch in r if ch.isdigit()) or 0)
         if p['fp'].startswith('SON8') and r != 'Q1': s = loss(I, V) if (motors == 2 or n <= 8) else 0
-        elif r == 'Q1': s = min(10, 2 * 3 * I * I * .5 / V + 1) ** 2 * 6.1e-3
+        elif r == 'Q1': s = loss_q1(I, V)
         elif p['fp'] == 'R2512': s = I * I * 6e-3 / 2
-        elif r in ('U7', 'U8'): s = V * .010 + V * 6 * 62e-9 * 20e3
+        elif r in ('U7', 'U8'): s = V * .010 + V * 6 * QG * 20e3
         elif r == 'U2': s = .25
         elif r == 'U3': s = 1.7 * .22
         elif r == 'U6': s = .4

@@ -14,9 +14,9 @@ def solve(I, V, Ta=25, plate=1, sink=0, fan=0, motors=2):
     for r, p in e['parts'].items():
         c, s = p['pcb'], 0.; n = int(''.join(k for k in r if k.isdigit()) or 0)
         if p['fp'].startswith('SON8') and r != 'Q1': s = t.loss(I, V) if motors == 2 or n <= 8 else 0
-        elif r == 'Q1': s = min(10, 2 * 3 * I * I * .5 / V + 1) ** 2 * 6.1e-3
+        elif r == 'Q1': s = t.loss_q1(I, V)
         elif p['fp'] == 'R2512': s = I * I * 6e-3 / 2
-        elif r in ('U7', 'U8'): s = V * .010 + V * 6 * 62e-9 * 20e3
+        elif r in ('U7', 'U8'): s = V * .010 + V * 6 * t.QG * 20e3
         elif r == 'U2': s = .25 + (.05 if fan else 0)
         elif r == 'U3': s = 1.7 * .22
         elif r == 'U6': s = .4

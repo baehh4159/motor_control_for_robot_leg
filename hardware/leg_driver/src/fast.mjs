@@ -1,13 +1,13 @@
 // C++ 배선기(src/router.cpp)와 판 파일 사이의 다리.  node src/fast.mjs dump <판> <문제> [새로|이어서]  /  node src/fast.mjs apply <판> <결과> <나올 판>
-import fs from 'node:fs'; import { pathToFileURL } from 'node:url'; import { imp } from './engine.mjs';
+import fs from 'node:fs'; import { pathToFileURL } from 'node:url'; import { imp } from './engine.mjs'; import { HAND } from './hand.mjs';
 const { boardItems, gap, shape, polyFlat, inPoly } = await imp('route/shape.js'), { fillZones } = await imp('route/pour.js'), { ratsnest } = await imp('route/ratsnest.js');
 export const P = 0.1, O = 0.05; const CLR = 0.1995, RV = 0.28, RH = 0.15;
 const digital = /^(M[12]_(INH[ABC]|INL|IS[ABC]|CS|EN|NFAULT|TEMP|MTEMP|ENC_CS)|DRV_(SCK|MISO|MOSI)|ENC\w*|IO_J\w*|CAN_[TR]X|SW\w+|UART\w*|LED\w*|FOOT|BRAKE|VBUS)$/;
 const skip = /^(GND|VIN_RAW|BR_SW|BUCK_SW|M[12]_[ABC]|DRV2?_S[ABC])$/, quiet = /^(M[12]_IS[ABC]|3V3A|M[12]_M?TEMP|VBUS|BR_(REF|VSNS|OVP)|ENC\w*_NTC)$/, noisy = /^M[12]_(INH[ABC]|INL)$|SCK|MOSI|MISO/, loud = /^(DRV2?_(G[HL][ABC]|CP[HL])|M[12]_[ABC]|BUCK_SW|BR_SW|MO2?_SN\w*)$/;
 /** 바뀌는 데 1 us 보다 오래 걸리는 신호 */
 export const slow = /TEMP|_EN$|NFAULT|^LED|^L\d|VBUS|NTC|BRAKE|FOOT|NRST|^5V$|^3V3A$/;
-/** 배선기가 다룰 선: 잠기지 않은 신호 선 전부 */
-export const isFree = (t, pw) => (!t.lock || digital.test(t.net)) && !skip.test(t.net) && !pw.has(t.net);
+/** 배선기가 다룰 선: 잠기지 않은 신호 선 전부. 손으로 그린 넷(src/hand.mjs)은 뺀다 */
+export const isFree = (t, pw) => !(t.net in HAND) && (!t.lock || digital.test(t.net)) && !skip.test(t.net) && !pw.has(t.net);
 export function strip(e) { const pw = new Set(e.zones.filter(z => z.net).map(z => z.net)); e.copper.tracks = e.copper.tracks.filter(t => !isFree(t, pw)); e.copper.vias = e.copper.vias.filter(v => !isFree(v, pw)); return e; }
 export function dump(e, file, { init = false, band = [] } = {}) {
   const NX = Math.round(e.board.w / P), NY = Math.round(e.board.h / P), NC = NX * NY, pw = new Set(e.zones.filter(z => z.net).map(z => z.net)), keep = init ? { t: e.copper.tracks.filter(t => isFree(t, pw)), v: e.copper.vias.filter(v => isFree(v, pw)) } : { t: [], v: [] };
@@ -33,6 +33,6 @@ const EDGE = []; for (const z of e.zones) if (z.net && [].concat(z.l).includes('
       I(s.lm, id.indexOf(f(i))); L(c); L(A); L(K); L(V); L(s.k === 'pad' && !(s.lm & 1 && s.lm & 8) ? cells(s, RH + 0.12) : s.k === 'via' ? cells(shape([(s.bb[0] + s.bb[2]) / 2, (s.bb[1] + s.bb[3]) / 2], RH, false), 0.255 + RH) : []); });
     const t = keep.t.filter(t => t.net === n), w = keep.v.filter(t => t.net === n); I(t.length); for (const q of t) I(q.l === 'F.Cu' ? 0 : 1, ...cell(q.x1, q.y1), ...cell(q.x2, q.y2)); I(w.length); for (const q of w) { const [x, y] = cell(q.x, q.y); I(y * NX + x); } }
   I(init ? 1 : 0); fs.writeFileSync(file, Buffer.concat(out.map(x => Buffer.from(x.buffer, x.byteOffset, x.byteLength)))); return { nets: names.length, NX, NY }; }
-export function applyRoute(e, res) { const pw = new Set(e.zones.filter(z => z.net).map(z => z.net)); strip(e); let id = 1e6; const u = v => +(v * P + O).toFixed(3), bad = [];
+export function applyRoute(e, res) { const pw = new Set(e.zones.filter(z => z.net).map(z => z.net)); strip(e); for (const n in res) if (n in HAND) delete res[n]; let id = 1e6; const u = v => +(v * P + O).toFixed(3), bad = [];
   for (const n in res) { if (!res[n].ok) bad.push(n); for (const [l, x1, y1, x2, y2] of res[n].s) e.copper.tracks.push({ id: 't' + id++, net: n, l: l ? 'B.Cu' : 'F.Cu', x1: u(x1), y1: u(y1), x2: u(x2), y2: u(y2), w: 0.2, ...(pw.has(n) ? { lock: true } : {}) }); for (const [x, y] of res[n].v) e.copper.vias.push({ id: 'v' + id++, net: n, x: u(x), y: u(y), d: 0.56, h: 0.3, ...(pw.has(n) ? { lock: true } : {}) }); } e.nextId = Math.max(+e.nextId || 0, id + 1); return bad; }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) { const [, , c, A, X, Y] = process.argv, e = JSON.parse(fs.readFileSync(A)); if (c === 'dump') console.log(dump(e, X, { init: Y === '이어서' })); else { const bad = applyRoute(e, JSON.parse(fs.readFileSync(X))); fs.writeFileSync(Y, JSON.stringify(e)); console.log('얹음', '못 이은 넷', bad.join(' ') || '없음'); } }

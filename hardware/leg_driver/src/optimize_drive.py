@@ -7,7 +7,7 @@ import sys, os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__))
 import math, thermal as t, cooling as c
 from fet_select import F
 SRC = [10, 30, 60, 80, 120, 140, 170, 190, 260, 330, 370, 440, 570, 680, 820, 1000]; SNK = [20, 60, 120, 160, 240, 280, 340, 380, 520, 660, 740, 880, 1140, 1360, 1640, 2000]   # DRV8323S 표, mA
-X = {'CSD19502Q5B (지금)': (14, 925, 1.2), 'ISC014N08NM6': (27, 1900, .8), 'ISC016N08NM8': (29, 2230, .95), 'ISC019N08NM7': (19.5, 1757, 1.3), 'NTMFS6H800N': (26, 760, 1), 'ISC025N08NM6': (16, 1100, .65),
+X = {'CSD19502Q5B (전)': (14, 925, 1.2), 'ISC014N08NM6': (27, 1900, .8), 'ISC016N08NM8': (29, 2230, .95), 'ISC019N08NM7': (19.5, 1757, 1.3), 'NTMFS6H800N': (26, 760, 1), 'ISC025N08NM6': (16, 1100, .65),
      'BSC026N08NS5': (24, 840, 1.9), 'ISC031N08NM6': (13, 880, .65), 'NTMFS6H818N': (15, 440, 3), 'BSC037N08NS5': (15, 530, 1.3), 'BSC040N08NS5': (14.3, 500, 1.1)}   # Qgs nC, Coss pF(40 V), Rg
 FS, LT, LW, SOFT = 20e3, 4.6e-9, 8e-9, .5; BUS = 53; LIM_T, LIM_W, LIM_DV = 64, 72, 1.5   # 보통 80 V 의 80 %, 나쁠 때 90 %, 전압 기울기 V/ns 목표(노이즈, 정한 값)
 def kick(L, C, i, s): w = 1 / math.sqrt(L * C); a = w * i / s / 2; return 2 * L * s * (1 if a >= math.pi / 2 else math.sin(a))
@@ -25,14 +25,14 @@ if __name__ == '__main__':
     print(f'한계: 53 V 회생 중 최대 전압 {LIM_T} V(4.6 nH), {LIM_W} V(8 nH), {LIM_DV} V/ns 이하\n손실 = 도통 + 스위칭 + 역회복 + 출력용량 + 데드타임, FET 하나')
     B = {}
     for V, I in ((48, 9), (24, 9), (48, 4)):
-        print(f'\n-- {V} V {I} A 최적 게이트 전류, 20 kHz SVPWM'); z = ev('CSD19502Q5B (지금)', V, I, .06, .12) + (60, 120); print('  기준', row('CSD19502Q5B (지금)', z))
+        print(f'\n-- {V} V {I} A 최적 게이트 전류, 20 kHz SVPWM'); z = ev('CSD19502Q5B (전)', V, I, .06, .12) + (60, 120); print('  기준', row('CSD19502Q5B (전)', z))
         for z, n in sorted(((best(n, V, I), n) for n in F if best(n, V, I)), key=lambda q: q[0][0]): B[n, V, I] = z; print('      ', row(n, z))
     print('\n-- 한계를 바꾸면 48 V 9 A 1~3 위')
     for lim in ((64, 72, .7), (64, 72, 1.0), (64, 72, 1.5), (64, 72, 3), (60, 64, 1.5), (72, 76, 6)):
-        LIM_T, LIM_W, LIM_DV = lim; s = sorted((best(n, 48, 9), n) for n in F if best(n, 48, 9)); print(f'  {lim}', ' | '.join(f'{n} {z[8]}/{z[9]} {z[0]:.2f} W' for z, n in s[:3]), '| 지금 FET', next((f'{z[8]}/{z[9]} {z[0]:.2f} W' for z, n in s if n.startswith('CSD')), '없음'))
+        LIM_T, LIM_W, LIM_DV = lim; s = sorted((best(n, 48, 9), n) for n in F if best(n, 48, 9)); print(f'  {lim}', ' | '.join(f'{n} {z[8]}/{z[9]} {z[0]:.2f} W' for z, n in s[:3]), '| 전 FET', next((f'{z[8]}/{z[9]} {z[0]:.2f} W' for z, n in s if n.startswith('CSD')), '없음'))
     LIM_T, LIM_W, LIM_DV = 64, 72, 1.5
     print('\n-- 온도 C, 두 모터 계속, 주위 25: 보드만 / 판 / 판+방열판+팬')
-    D = 'CSD19502Q5B (지금)'; a = B[D, 48, 9][8:]; w = [(D, 60, 120, 0), (D, *a, 0), (D, *a, 1)] + [(n, *B[n, 48, 9][8:], cl) for n in ('ISC019N08NM7', 'ISC025N08NM6', 'ISC031N08NM6') for cl in (0, 1)]
+    D = 'CSD19502Q5B (전)'; a = B[D, 48, 9][8:]; w = [(D, 60, 120, 0), (D, *a, 0), (D, *a, 1)] + [(n, *B[n, 48, 9][8:], cl) for n in ('ISC019N08NM7', 'ISC025N08NM6', 'ISC031N08NM6') for cl in (0, 1)]
     for V, I in ((48, 9), (24, 9), (48, 4)):
         for n, x, y, cl in w: print(f'  {V} V {I} A {n:20} {x}/{y} {"DPWM" if cl else "SVPWM":5} {ev(n, V, I, x/1e3, y/1e3, cl)[0]*12:5.1f} W  ' + ' / '.join(f'{temp(n, V, I, x, y, cl, k):.0f}' for k in ((0, 0, 0), (1, 0, 0), (1, 1, 1))))
     import random; random.seed(1); F0, X0, L0 = dict(F), dict(X), (LT, LW); win, top3, gap, N = {}, {}, {}, 150

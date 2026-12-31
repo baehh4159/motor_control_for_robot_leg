@@ -1,5 +1,5 @@
 #!/bin/bash
-# design/place.json 의 배치를 처음부터 배선해 design/route.json 을 만든다.  bash src/reroute.sh [협상 초 150] [다듬기 초 150] [비아 하나의 값 mm 5]
+# src/hand.mjs 에 없는 넷을 배선기로 이어 design/route.json 을 만든다. 지금은 모든 넷을 손으로 그려서 쓸 일이 없다. 넷 하나를 HAND 에서 지우고 돌리면 배선기의 답과 견줄 수 있다.  bash src/reroute.sh [협상 초 150] [다듬기 초 150] [비아 하나의 값 mm 5]
 set -e; cd "$(dirname "$0")/.."; mkdir -p build
 for p in placer router; do [ build/$p -nt src/$p.cpp ] || g++ -O3 -march=native -o build/$p src/$p.cpp; done
 node src/layout.mjs > build/layout.log; node src/stitch.mjs; STAGE=prep node src/finish.mjs; node src/fast.mjs dump design/prepared.edm.json build/p.bin 새로

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """부품을 얹은 보드의 3D: out/3d/LEG-DRV2_v3_step.zip 과 뷰어용 자료 out/3d/view/model.json 을 만든다.
   KICAD_3D=<kicad-packages3d 의 3dmodels 폴더> <cadquery 가 있는 python> src/model3d.py
-부품 모양은 KiCad 7.0.11 의 STEP, 없는 것(XT30PW-M, MR30PW-M, TI Q5B)은 제조사 도면 치수로 여기서 그린다. DNP 부품은 얹지 않는다."""
+부품 모양은 KiCad 7.0.11 의 STEP, 없는 것(XT30PW-M, MR30PW-M, TI Q5B, Infineon TDSON-8)은 제조사 도면 치수로 여기서 그린다. DNP 부품은 얹지 않는다."""
 import json, os, sys, zipfile, base64, numpy as np, cadquery as cq
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); LIB = os.environ['KICAD_3D']; e = json.load(open('design/leg_driver_pcb.edm.json')); T = 1.6
 C = lambda h: cq.Color(*[(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)])
@@ -21,6 +21,10 @@ def q5b():
     a = cq.Assembly(); a.add(box(-2.95, -2.45, .05, 2.95, 2.45, 1.0).faces('>Z').edges().chamfer(.08).cut(cq.Workplane('XY', origin=(-2.3, 1.8, .95)).circle(.3).extrude(1)), name='body', color=C(BLK)); l = box(-.9, -2.2, 0, 2.95, 2.2, .06)
     for y in (1.905, .635, -.635, -1.905): l = l.union(box(-3.05, y - .2, 0, -2.4, y + .2, .25)).union(box(2.6, y - .2, 0, 3.05, y + .2, .25))
     a.add(l, name='leads', color=C(TIN)); return a
+def tdson8():   # Infineon PG-TDSON-8: 데이터시트 Rev 1.0 Figure 1 의 가운데 값, 몸통 5.08 x 5.9, 높이 1.05
+    a = cq.Assembly(); a.add(box(-2.95, -2.54, .05, 2.95, 2.54, 1.05).faces('>Z').edges().chamfer(.08).cut(cq.Workplane('XY', origin=(-2.3, 1.9, 1.0)).circle(.3).extrude(1)), name='body', color=C(BLK)); l = box(-1.1, -2.1, 0, 2.95, 2.1, .06)
+    for y in (1.905, .635, -.635, -1.905): l = l.union(box(-3.08, y - .2, 0, -2.4, y + .2, .25)).union(box(2.6, y - .2, 0, 3.08, y + .2, .25))
+    a.add(l, name='leads', color=C(TIN)); return a
 def cap10():   # Rubycon 63PZK220M10X20: 지름 10, 높이 20(최대 21.5), 다리 0.6
     a = cq.Assembly(); a.add(cq.Workplane('XY', origin=(2.5, 0, .2)).circle(5).extrude(20.3).faces('>Z').edges().fillet(.8).cut(cq.Workplane('XY', origin=(2.5, 0, 1.9)).circle(5.2).circle(4.75).extrude(.7)), name='can', color=C('#3a2f5c'))
     a.add(cq.Workplane('XY', origin=(2.5, 0, 3)).circle(5.03).circle(4.9).extrude(16.5).intersect(box(6, -2.2, 0, 9, 2.2, 30)), name='minus', color=C('#d9d9e2')); a.add(cq.Workplane('XY', origin=(2.5, 0, 20.4)).circle(4).extrude(.13), name='top', color=C(TIN))
@@ -29,7 +33,7 @@ S = 'Capacitor_SMD/C_%s_%sMetric Resistor_SMD/R_%s_%sMetric'.split(); SZ = {'040
 M = {**{'C' + a: S[0] % (a, b) for a, b in SZ.items()}, **{'R' + a: S[1] % (a, b) for a, b in SZ.items()}, 'FB0603': 'Inductor_SMD/L_0603_1608Metric', 'LED0603': 'LED_SMD/LED_0603_1608Metric', 'SMB': 'Diode_SMD/D_SMB', 'SMC': 'Diode_SMD/D_SMC',
      'SOT23': 'Package_TO_SOT_SMD/SOT-23', 'SOT23-5': 'Package_TO_SOT_SMD/SOT-23-5', 'SOT23-6': 'Package_TO_SOT_SMD/SOT-23-6', 'TO-252-2': 'Package_TO_SOT_SMD/TO-252-2', 'SOIC8': 'Package_SO/SOIC-8_3.9x4.9mm_P1.27mm', 'WSON6_DRV0006A': 'Package_SON/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm',
      'LQFP-64_10x10mm_P0.5mm': 'Package_QFP/LQFP-64_10x10mm_P0.5mm', 'WQFN40_RTA0040B': 'Package_DFN_QFN/QFN-40-1EP_6x6mm_P0.5mm_EP4.6x4.6mm', 'XTAL3225': 'Crystal/Crystal_SMD_3225-4Pin_3.2x2.5mm', 'L_XAL6060': 'Inductor_SMD/L_Coilcraft_XAL6060-XXX'}
-MADE = {'AMASS_XT30PW-M_1x02_P2.50mm_Horizontal': lambda: amass([-5, 0], 9.9, 9, [-8, 3], 5.0), 'AMASS_MR30PW-M_1x03_P3.50mm_Horizontal': lambda: amass([0, 3.5, 7], 11.5, 9, [-3, 10], 4.9), 'SON8_TI_Q5B': q5b, 'CP_D10_P5': cap10}
+MADE = {'AMASS_XT30PW-M_1x02_P2.50mm_Horizontal': lambda: amass([-5, 0], 9.9, 9, [-8, 3], 5.0), 'AMASS_MR30PW-M_1x03_P3.50mm_Horizontal': lambda: amass([0, 3.5, 7], 11.5, 9, [-3, 10], 4.9), 'SON8_TI_Q5B': q5b, 'SON8_PG-TDSON-8': tdson8, 'CP_D10_P5': cap10}
 NOBODY = ('NETTIE', 'SJ_OPEN', 'MountingHole'); made = {}; FACE = {}
 def load(path):   # STEP 의 입체마다 색을 붙여 읽는다. KiCad 모델은 색이 입체나 면에 붙어 있다
     from OCP.STEPCAFControl import STEPCAFControl_Reader; from OCP.TDocStd import TDocStd_Document; from OCP.TCollection import TCollection_ExtendedString as X; from OCP.XCAFDoc import XCAFDoc_DocumentTool as D, XCAFDoc_ColorType as K

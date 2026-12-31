@@ -6,7 +6,7 @@ e.zones = JSON.parse(fs.readFileSync('design/placed.edm.json')).zones; // 면은
 for (const n of ['M1_A', 'M1_B', 'M1_C', 'M2_A', 'M2_B', 'M2_C']) e.nets[n].amps = 9;
 const run = ops => { const r = apply(e, ops); if (!r.ok) throw new Error(JSON.stringify(r.errors.slice(0, 4)).slice(0, 900)); return r; };
 const drc = f => { const d = runDrc(e, { fills: f }); return Array.isArray(d) ? d : d.items || d.issues; };
-// STAGE=prep: 접지, 전원 비아까지 놓인 판(stitched)을 손봐 design/prepared.edm.json 을 쓴다. 그것을 src/router.cpp 로 배선한 것이 optimized.edm.json 이고(src/reroute.sh), 평소에는 거기서 시작해 마무리만 한다
+// STAGE=prep: 접지, 전원 비아까지 놓인 판(stitched)을 손봐 design/prepared.edm.json 을 쓴다. 거기에 design/route.json(손으로 그리지 않은 넷, 지금은 없음)을 얹은 것이 optimized.edm.json 이고 거기서 시작해 마무리한다
 if (PREP) {
 // 넷 타이의 목은 풋프린트 안의 구리 그림이라 면 채움과 DRC 가 보지 못한다. 그대로 두면 GND 면이 목에 닿아 션트가 단락된다(거버 되읽기에서 찾음). 둘레에 채움 금지를 둔다
 e.board.keepouts = Object.values(e.parts).filter(q => q.ref.startsWith('NT')).map(q => { const a = q.pcb.rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), k = 0.47, u0 = -0.5, u1 = 0.5;

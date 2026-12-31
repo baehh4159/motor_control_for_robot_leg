@@ -12,11 +12,13 @@ const okVia = (x, y, net, d = 0.56, h = 0.3) => x > 1 && y > 1 && x < W - 1 && y
 refresh();
 const add = (net, x, y, tr) => { const o = [{ op: 'pcb.via', net, x, y, d: 0.56, h: 0.3, lock: true }]; if (tr) o.push({ op: 'pcb.track', l: 'F.Cu', net, p: tr, w: 0.3, lock: true }); run(o); refresh(); };
 // ---- 1. SMD 패드마다 가까운 비아
+/** 짧은 선 몇 토막(4 mm 안)을 따라가 같은 넷의 비아에 닿는가: 손으로 그린 가지 */
+const reaches = q => { const near = IT.filter(o => (o.k === 'track' || o.k === 'via') && o.net === q.net && gap(o, q) < 4), seen = new Set(), go = [q]; while (go.length) { const a = go.pop(); for (const o of near) if (!seen.has(o) && gap(o, a) < 0) { if (o.k === 'via') return true; seen.add(o); go.push(o); } } return false; };
 const miss = []; let made = 0; const inner = { GND: null, VM: 'In2.Cu', '3V3': 'In2.Cu' }, why = JSON.parse(fs.readFileSync('design/why.json'));
 const pads = IT.filter(q => q.k === 'pad' && q.net in inner && !q.q?.d).sort((a, b) => (a.ref === 'U6' ? 0 : 1) - (b.ref === 'U6' ? 0 : 1));
 for (const q of pads) {
   const x0 = q.x ?? (q.bb[0] + q.bb[2]) / 2, y0 = q.y ?? (q.bb[1] + q.bb[3]) / 2; const solid = e.zones.some(z => z.net === q.net && z.conn === 'solid' && [].concat(z.l).includes('F.Cu') && inPoly(polyFlat(z.poly), x0, y0)); if (solid) continue;
-  if (IT.some(v => v.k === 'via' && v.net === q.net && (gap(v, q) < -0.05 || gap(v, q) < 1.2 && IT.some(t => t.k === 'track' && t.net === q.net && gap(t, q) < 0 && gap(t, v) < 0)))) continue; // 이미 비아가 붙어 있다
+  if (reaches(q)) continue; // 이미 비아가 붙어 있다
   if (q.ref && /^U[78]$/.test(q.ref) && q.net === 'GND') continue; // 드라이버의 접지 핀은 방열 패드로 간다
   const lay = q.lm & 1 ? 'F.Cu' : 'B.Cu';
   const mcu = q.ref === 'U6', C = []; for (let r = 0.5; r <= 2.2; r += 0.1) for (let a = 0; a < 360; a += 15) C.push([r, a]);

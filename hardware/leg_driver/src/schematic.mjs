@@ -16,15 +16,16 @@ await add('BUCK', 's1', 'buck_6s', { vin: 60, vmin: 18, vout: 5, iout: 0.6, rail
 await add('LDO', 's1', 'ldo', { vin: 5, vmin: 4.8, iout: 350, railIn: '5V', railOut: '3V3' });
 await add('BR', 's6', C.brake);
 
-const pins = { // 타이머와 ADC 핀은 고정, 나머지 GPIO 는 배선에 맞춰 바꿀 수 있다
+const pins = { // 타이머 핀은 고정. ADC 핀과 GPIO 는 배선이 엇갈리지 않게 골랐다(채널은 STM32G474 데이터시트의 핀 표에서 확인)
   // DRV8323 는 3x PWM 모드: INH 가 PWM, INL 셋은 한 선으로 묶은 출력 허용. 오른쪽(고관절)은 TIM8, 왼쪽(무릎)은 TIM1. 채널과 상의 짝은 선이 엇갈리지 않게 뒤집었다
   PC8: 'M1_INHA', PC7: 'M1_INHB', PC6: 'M1_INHC', PB15: 'M1_INL', PB13: 'M1_EN', PB12: 'M1_NFAULT', PB11: 'M1_CS',
-  PA10: 'M2_INHA', PA9: 'M2_INHB', PA8: 'M2_INHC', PC10: 'M2_INL', PC11: 'M2_EN', PC12: 'M2_CS', PA15: 'M2_NFAULT',
-  PA0: 'M1_ISAF', PA1: 'M1_ISBF', PB1: 'M1_ISCF', PA2: 'M2_ISAF', PC4: 'M2_ISBF', PB0: 'M2_ISCF',
-  PC0: 'VBUS', PA4: 'FOOT', PB2: 'M1_TEMP', PC1: 'M2_TEMP', PB14: 'M1_MTEMP', PC3: 'M2_MTEMP',
-  PA5: 'ENC_SCK', PA6: 'ENC_MISO', PA7: 'ENC_MOSI', PC9: 'M1_ENC_CS', PD2: 'M2_ENC_CS',
+  PA10: 'M2_INHA', PA9: 'M2_INHB', PA8: 'M2_INHC', PC9: 'M2_INL', PC11: 'M2_EN', PC12: 'M2_CS', PA15: 'M2_NFAULT',
+  // 전류: 오른쪽 모터는 오른쪽 핀, 왼쪽 모터는 아래쪽 핀. M1 은 ADC1 / ADC3 / ADC2 로 셋을 한꺼번에, M2 는 어느 두 상이든 ADC1 과 ADC2 로 한꺼번에 잰다
+  PB0: 'M1_ISAF', PB1: 'M1_ISBF', PB2: 'M1_ISCF', PA0: 'M2_ISAF', PA1: 'M2_ISBF', PA2: 'M2_ISCF',
+  PC0: 'M2_TEMP', PC1: 'VBUS', PC2: 'FOOT', PC3: 'M2_MTEMP', PB14: 'M1_TEMP', PC4: 'M1_MTEMP',
+  PA4: 'M1_ENC_CS', PA5: 'ENC_SCK', PA6: 'ENC_MISO', PA7: 'ENC_MOSI', PB9: 'M2_ENC_CS', PA3: 'BRAKE',
   PB3: 'DRV_SCK', PB4: 'DRV_MISO', PB5: 'DRV_MOSI',
-  PA11: 'CAN_RX', PA12: 'CAN_TX', PB6: 'UART_TX', PB7: 'UART_RX', PB9: 'BRAKE', PC13: 'LED_RUN', PC15: 'LED_ERR', PA13: 'SWDIO', PA14: 'SWCLK',
+  PA11: 'CAN_RX', PA12: 'CAN_TX', PB6: 'UART_TX', PB7: 'UART_RX', PC13: 'LED_RUN', PC14: 'LED_ERR', PA13: 'SWDIO', PA14: 'SWCLK',
 };
 await add('MCU', 's2', 'stm32', { part: 'STM32G474RET3', pins: Object.entries(pins).map(([p, n]) => `${p}=${n}`).join(' '), hse: 24, cl: 8, esr: 50, swd: 'none' });
 await add('ISF', 's2', C.isense);

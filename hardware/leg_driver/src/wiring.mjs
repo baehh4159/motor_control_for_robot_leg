@@ -19,7 +19,7 @@ const svg = () => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="
 // ---------------------------------------------------------------- 1장
 frame('전장 배선도 — 한 다리 로봇, 모터 2개', 1);
 const bx = 470, by = 440, bw = 740, bh = 330; R(bx, by, bw, bh, { f: '#eef6f0', s: '#2e6b45', sw: 2.5, r: 8 });
-T(bx + bw / 2, by + 150, 'LEG-DRV2 모터 드라이버 보드 (100 x 90 mm)', { sz: 19, a: 'middle', b: 1 }); T(bx + bw / 2, by + 174, 'STM32G474RET3 · DRV8323S x2 · CSD19502Q5B x12 · 이상 다이오드 · 회생 제동', { sz: 13, a: 'middle', c: C.sub }); T(bx + bw / 2, by + 194, '커넥터는 실제 기판의 자리 순서대로 그렸다 (위 = 다리 쪽, 왼쪽 = 땅 쪽, 오른쪽 = 하늘 쪽)', { sz: 12.5, a: 'middle', c: C.sub });
+T(bx + bw / 2, by + 150, 'LEG-DRV2 모터 드라이버 보드 (100 x 90 mm)', { sz: 19, a: 'middle', b: 1 }); T(bx + bw / 2, by + 174, 'STM32G474RET3 · DRV8323S x2 · ISC025N08NM6 x12 · 이상 다이오드 · 회생 제동', { sz: 13, a: 'middle', c: C.sub }); T(bx + bw / 2, by + 194, '커넥터는 실제 기판의 자리 순서대로 그렸다 (위 = 다리 쪽, 왼쪽 = 땅 쪽, 오른쪽 = 하늘 쪽)', { sz: 12.5, a: 'middle', c: C.sub });
 const con = (x, w, top, n, t, c) => { const y = top ? by + 8 : by + bh - 60; R(x, y, w, 52, { f: '#fff', s: c, sw: 2.2, r: 4 }); T(x + w / 2, y + 21, n, { sz: 15, a: 'middle', b: 1, c }); T(x + w / 2, y + 40, t, { sz: 12, a: 'middle', c: C.sub }); return x + w / 2; };
 { const q = ['J7', 'J6', 'J4', 'J8', 'J10', 'J2', 'H1'].map(PX); if (q.some((v, i) => i && v < q[i - 1])) throw new Error('아래쪽 커넥터의 차례가 그림과 다르다: ' + q); } // 그림의 차례 = 기판의 차례
 const J5 = con(490, 130, 1, 'J5  MR30', '1=C 2=B 3=A', C.mot), J1 = con(785, 110, 1, 'J1  XT30', '+ 왼쪽, − 오른쪽', C.pwr), J3 = con(1060, 130, 1, 'J3  MR30', '1=C 2=B 3=A', C.mot);
